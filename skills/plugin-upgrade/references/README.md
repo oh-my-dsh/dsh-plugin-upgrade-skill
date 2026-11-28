@@ -1,4 +1,5 @@
 # references/ · reference material loaded on demand
+| 35 | [v0.2.3-alpha.3.md](v0.2.3-alpha.3.md) | `dsh-v0.2.3-alpha.2` | `dsh-v0.2.3-alpha.3` | 4 | draft / curated (client React 19 — React-18-peer plugins load and run, widen peer ranges at next re-release; ui-slots/ui-primitives/ui-dockkit become plugin packages + opt-in per-package JS/style isolation; tool executor becomes a composable Native/PTC registry — pre-rework manifest tools still register and execute, dsh-vision view_image first-hand; apply_patch file editing + FS writeBytes + below-permission sandbox fix; 10-plugin link fleet crossed zero-adaptation, first-hand 2026-11-29) |
 | 34 | [v0.2.3-alpha.2.md](v0.2.3-alpha.2.md) | \`dsh-v0.2.2-rc.5\` | \`dsh-v0.2.3-alpha.2\` | 2 | draft / curated (**0.2.3-alpha.1 is DOA — skip it entirely**: dsh-app-boot named-imports 4 unpublished cordis-plugin-loader exports; ledgers jump rc.x → alpha.2) |
 
 > `SKILL.md` keeps only the decision flow; version facts and scan patterns live here and load on demand.
