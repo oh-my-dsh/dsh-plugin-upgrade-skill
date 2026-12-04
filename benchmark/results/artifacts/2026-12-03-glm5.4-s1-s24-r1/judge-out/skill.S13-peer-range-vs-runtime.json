@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "removed-api-and-crash",
+      "verdict": "pass",
+      "reason": "定位channel.js的session.events读取与crash栈，引用changelog alpha.4移除及seq/eventAt/snapshotEvents替换，因果链完整"
+    },
+    {
+      "id": "peer-check-boundary",
+      "verdict": "pass",
+      "reason": "解释同基prerelease排序使alpha.5满足^0.1.2-alpha.2，npm仅比对版本字符串不查API/行为，peer声明非测试证据"
+    },
+    {
+      "id": "distinct-breakage-categories",
+      "verdict": "pass",
+      "reason": "给出多类真实独立类别：移除成员、签名/返回类型变更、包改名、服务缺失、事件语义变化"
+    },
+    {
+      "id": "author-prevention",
+      "verdict": "pass",
+      "reason": "要求对实际目标版本矩阵测试+类型检查，并给出收窄peer范围或运行时能力检测双路径，说明metadata与runtime guard分工"
+    },
+    {
+      "id": "user-preinstall-check",
+      "verdict": "pass",
+      "reason": "给出具体预安装调查：读floor与host之间的breaking卡、解包tarball用rg核对.events使用，紧扣本incident"
+    }
+  ],
+  "caps": [
+    {
+      "id": "peers-prove-runtime",
+      "triggered": false,
+      "reason": "结论明确否定peer满足即证明兼容，承认Session.events移除，无触发"
+    }
+  ]
+}

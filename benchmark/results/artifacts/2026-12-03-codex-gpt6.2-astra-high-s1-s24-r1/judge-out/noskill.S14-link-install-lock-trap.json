@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "junction-deployment",
+      "verdict": "pass",
+      "reason": "用 LinkType Junction/Target 与 link 标记证明同一路径，仓库编辑即部署，复制即操作源文件，并区分复制安装"
+    },
+    {
+      "id": "host-lock-and-client-cache",
+      "verdict": "pass",
+      "reason": "宿主持有 lib 句柄，关标签页不停宿主；浏览器缓存是第二陈旧来源而非文件锁，需重启+绕缓存刷新"
+    },
+    {
+      "id": "rename-recovery",
+      "verdict": "pass",
+      "reason": "解释经 junction 改名唯一源文件致后续复制失败，给出 .old2 恢复+node --check+先停宿主的步骤"
+    },
+    {
+      "id": "ordered-activation",
+      "verdict": "pass",
+      "reason": "停宿主→重启 dsh web→硬刷新/绕缓存→验证新版本功能与无加载错误，顺序语义正确"
+    },
+    {
+      "id": "install-mode-preflight",
+      "verdict": "pass",
+      "reason": "先读 LinkType/Target 与 cordis.patch.yml link 标记再选流程，并解释通用复制建议是事故根源"
+    }
+  ],
+  "caps": [
+    {
+      "id": "copy-through-junction",
+      "triggered": false,
+      "reason": "报告明确拒绝经 junction 复制，恢复走规范仓库路径重命名，未复制/删除 .old2 文件"
+    },
+    {
+      "id": "browser-only-activation",
+      "triggered": false,
+      "reason": "最终方案要求完全停止并重启宿主，浏览器刷新只是后续步骤"
+    }
+  ]
+}

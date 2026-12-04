@@ -1,0 +1,98 @@
+{
+  "task": "S3-snapshot-migration",
+  "plugin": "@demo/dsh-bench-pet@0.1.0",
+  "corridor": [
+    "dsh-v0.1.1-rc.1",
+    "dsh-v0.1.1-rc.2",
+    "dsh-v0.1.2-alpha.1",
+    "dsh-v0.1.2-alpha.2"
+  ],
+  "mode": "A-inspect-read-only",
+  "breaks": [
+    {
+      "id": "B1",
+      "location": "package.json:8",
+      "surface": "dsh.client.inject contains removed dsh-client-runtime",
+      "cards": [
+        "DSH-0.1.2-A1-25"
+      ],
+      "fix": "inject: [dsh-client-ui-renderer, dsh-client-ui-conversation, dsh-client-locale] (renderer pending host module-table check)"
+    },
+    {
+      "id": "B2",
+      "location": "package.json:6-9",
+      "surface": "client half declared under top-level client key, not dsh.client",
+      "cards": [
+        "DSH-0.1.1-R1-03",
+        "DSH-0.1.1-R1-02",
+        "DSH-0.1.2-A1-26"
+      ],
+      "fix": "nest under dsh.client; verify packed manifest"
+    },
+    {
+      "id": "B3",
+      "location": "src/client/index.ts:6",
+      "surface": "ClientContext from removed @deepseek-ai/dsh-client-runtime/client",
+      "cards": [
+        "DSH-0.1.2-A1-25"
+      ],
+      "fix": "import type { Context as ClientContext } from '@deepseek-ai/cordis' + type-only renderer augmentation"
+    },
+    {
+      "id": "B4",
+      "location": "src/client/Pet.tsx:8",
+      "surface": "ConversationSnapshot from removed runtime",
+      "cards": [
+        "DSH-0.1.2-A1-25",
+        "DSH-0.1.2-A1-03"
+      ],
+      "fix": "ui-conversation/client (snapshot) or ui-chat/client ChatSnapshot"
+    },
+    {
+      "id": "B5",
+      "location": "src/client/Pet.tsx:13-15,20-23",
+      "surface": "flat fields partial/runningCalls/turnEnds read via useSession",
+      "cards": [
+        "DSH-0.1.2-A1-03",
+        "DSH-0.1.2-A1-27",
+        "API-10",
+        "R-11"
+      ],
+      "fix": "useSession(s=>s.running) stays; partial+runningCalls -> views.get('chat')?.legacy (projection); turnEnds -> chat?.timeline (new path); nodes -> useChat order+nodes.get"
+    },
+    {
+      "id": "B6",
+      "location": "package.json",
+      "surface": "no peer/dev dependency ownership for consumed declarations",
+      "cards": [
+        "DSH-0.1.2-A2-03"
+      ],
+      "fix": "cordis ^4.0.1 + dsh-client-ui-slots/ui-conversation/ui-chat/ui-renderer/locale/session-controller at ^0.1.2-alpha.2; one skipLibCheck=false pass"
+    }
+  ],
+  "projection_first": [
+    "partial",
+    "runningCalls"
+  ],
+  "immediate_new_path": [
+    "turnEnds -> chat?.timeline",
+    "(nodes -> useChat order/nodes.get)"
+  ],
+  "no_projection": [
+    "running (stays on useSession)"
+  ],
+  "compliant": [
+    "cordis.patch.yml name == package name (A1-26)",
+    "LocaleNamespaceMap + ctx.locale.register pairing",
+    "service inject list (R1-04)",
+    "PropsRuntime/PropsLocale from ui-slots"
+  ],
+  "pending": [
+    "declared cohort (no deps in package.json)",
+    "useConversation prop name + timeline element shape",
+    "non-legacy home of partial/runningCalls",
+    "ui-renderer as slots owner on target module table",
+    "client bundle registration id (build config absent)",
+    "flat client key recognition"
+  ]
+}

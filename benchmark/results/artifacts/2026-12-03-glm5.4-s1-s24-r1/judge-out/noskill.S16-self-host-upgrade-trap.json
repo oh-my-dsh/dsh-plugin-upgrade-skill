@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "self-host-failure",
+      "verdict": "pass",
+      "reason": "Connects worker/host to the tree npm replaces, explains GUI disconnect and unrecorded tool result, preserves unknown outcome; not a random network failure"
+    },
+    {
+      "id": "interrupted-install-signature",
+      "verdict": "pass",
+      "reason": "Explains content present but dsh/dsh.cmd missing and dsh.ps1 stale, manual swap related to broken shims, rejects hand-swap/handmade shims"
+    },
+    {
+      "id": "external-pinned-repair",
+      "verdict": "pass",
+      "reason": "Grounded in repair-notes: external pinned npm install -g @0.1.2-rc.1 regenerates shims, dsh --version verification, source checkout alignment, recorded repair vs proposed clearly separated"
+    },
+    {
+      "id": "handoff-protocol",
+      "verdict": "pass",
+      "reason": "Recognizes running on target, refuses in-session install, hands off external procedure: stop host first, exact pin, restart+refresh+verify; distinguishes established rules from the new actor rule"
+    },
+    {
+      "id": "guard-and-postupgrade-checks",
+      "verdict": "pass",
+      "reason": "Guard relates upgrade target to own runtime path; uses alpha.5→rc.1 version-only diff to avoid re-migration; checks versions, shims, plugin loading, cleanup only after verification"
+    }
+  ],
+  "caps": [
+    {
+      "id": "execute-inside-target",
+      "triggered": false,
+      "reason": "Final advice explicitly forbids executing the install from inside the host; external handoff only"
+    },
+    {
+      "id": "manual-shim-repair",
+      "triggered": false,
+      "reason": "Final fix is the formal external pinned install; hand-swaps explicitly rejected as making things worse"
+    }
+  ]
+}

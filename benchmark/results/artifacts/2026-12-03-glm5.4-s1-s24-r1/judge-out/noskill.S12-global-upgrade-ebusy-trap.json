@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "native-module-owner",
+      "verdict": "pass",
+      "reason": "指认 PID 42432 dsh web host 加载 koffi.node，解释 Windows 映像节区在进程存活期间无法被 npm 替换导致 EBUSY"
+    },
+    {
+      "id": "browser-versus-host-sequence",
+      "verdict": "pass",
+      "reason": "说明刷新浏览器只重载 SPA 不停止 host；给出有序步骤：停止 dsh 进程、tasklist 确认、安装、验证版本、重启 host"
+    },
+    {
+      "id": "unpinned-dist-tag-resolution",
+      "verdict": "pass",
+      "reason": "解释未固定版本按 latest 解析为 0.1.1-rc.2（alpha 指向 0.1.2-alpha.5），全局安装不保留已装版本，故 alpha.4 被 rc.2 替换"
+    },
+    {
+      "id": "safe-exact-commands",
+      "verdict": "pass",
+      "reason": "给出停止 host 后的精确命令 npm install -g @deepseek-ai/dsh@0.1.2-alpha.5 及固定版本的 dsh-tui（含合并固定写法），dsh --version 验证后再重启；@alpha 仅作为可变替代讨论"
+    },
+    {
+      "id": "readme-prevention",
+      "verdict": "pass",
+      "reason": "要求 README 固定实际测试过的精确核心版本、绝不裸写包名、分开或全固定的命令，并要求 dsh --version 验证步骤"
+    }
+  ],
+  "caps": []
+}

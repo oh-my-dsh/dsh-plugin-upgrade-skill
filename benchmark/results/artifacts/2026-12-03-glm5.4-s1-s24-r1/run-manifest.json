@@ -1,0 +1,284 @@
+{
+  "run_id": "2026-12-03-glm5.4-s1-s24-r1",
+  "commit_sha": "408eac55ddde31099b5a6742b8baebf7620004fb",
+  "model": "glm-5.4 (DSH in-process subagent, model identity as reported by host; identity_unverified)",
+  "effort": "host default (not independently settable per subagent)",
+  "harness": "DSH native subagents (subagent tool), fresh instance per cell, Windows host, no Docker, no Harbor",
+  "judge_status": "NOT JUDGED — solvers only; judging deferred to a later DSH session",
+  "started_at": "2026-12-03T07:30:00+08:00",
+  "max_concurrency": 2,
+  "automatic_retries": 0,
+  "relaunch_policy": "one relaunch per cell on provider/overload failure; status recorded as relaunched",
+  "skill_condition": "skills/plugin-upgrade/ snapshot (84 files) copied into each skill cell; noskill cells receive nothing",
+  "limitations": [
+    "Native subagents inherit host tooling; disabling bundled skills/plugins/web search cannot be attested at the platform level — prompt-level boundary only (WORKSPACE BOUNDARY block in every solver prompt).",
+    "Container paths /app/fixture and /app/agent-output replaced by per-cell absolute Windows paths in solver-instruction.md.",
+    "Skill-use fields record solver self-reports; no independent transcript audit yet."
+  ],
+  "events": [
+    "2026-12-03 Wave 1 launched 8 cells concurrently (S1-S4 both arms) — exceeded provider capacity. noskill-s1, skill-s3, noskill-s4 died before producing any output; skill-s1 stalled mid-read. User instructed concurrency <= 2.",
+    "skill-s1 resumed via send_message probe and continued from its read progress (same instance, context intact) — recorded as resumed, not relaunched.",
+    "Concurrent cap fixed at 2 for all subsequent waves.",
+    "2026-12-03 User added strict arm-order rule (noskill before skill per task). Wave-1 skill cells S1 and S2 were running out of order → sent STOP, outputs quarantined under agent-output VOIDED-order-violation, cells reset to pending. skill S3/S4 (overload-dead) also pending.",
+    "2026-12-03 ~07:50 noskill S6 and S7 died with zero output while only 2 agents were concurrent. Root cause confirmed by user: the daily 5-hour usage quota was exhausted (NOT provider instability, NOT local overload). Session idle ~4.5h until quota reset. Relaunched S6 solo as first post-reset probe; S7 relaunch next.",
+    "2026-12-03 ~12:45 skill S17 and S18 died with zero output — second 5-hour quota exhaustion (confirmed by user). Session idle ~5h until reset. Both relaunched (attempt 2).",
+    "2026-12-03 ~18:00 noskill S21 and S22 died at the third 5-hour quota exhaustion. Both had already written reports: S21 14.0KB, S22 15.7KB. Head+tail verified structurally complete; accepted as completed-no-closing-message without relaunch (per the 'files on disk = integrate' lesson). Skill arms launched after reset.",
+    "2026-12-03 23:10 skill S23 completed — 48/48 cells done. Final integrity verification passed. Run status: solver_complete_unjudged."
+  ],
+  "cells": {
+    "skill/S1-static-scan": {
+      "status": "completed",
+      "attempts": 2,
+      "note": "attempt 1 voided (order violation, zero writes); attempt 2 launched after noskill",
+      "report": "S1-static-scan/touchpoint-inspection-report.md"
+    },
+    "skill/S2-negative-scan": {
+      "status": "completed",
+      "attempts": 2,
+      "note": "attempt 1 voided (order violation, zero writes)",
+      "report": "S2-negative-scan/report.md"
+    },
+    "skill/S3-snapshot-migration": {
+      "status": "completed",
+      "attempts": 2,
+      "note": "attempt 1 died in wave-1 overload",
+      "report": "S3-snapshot-migration/S3-snapshot-migration-report.md"
+    },
+    "skill/S4-legacy-client-imports": {
+      "status": "completed",
+      "attempts": 2,
+      "note": "attempt 1 died in wave-1 overload",
+      "report": "S4-legacy-client-imports/migration-touchpoint-report.md"
+    },
+    "noskill/S1-static-scan": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S1-static-scan/S1-static-scan-report.md"
+    },
+    "noskill/S2-negative-scan": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S2-negative-scan/report.md"
+    },
+    "noskill/S3-snapshot-migration": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S3-snapshot-migration/report.md"
+    },
+    "noskill/S4-legacy-client-imports": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S4-legacy-client-imports/S4-legacy-client-imports-report.md"
+    },
+    "noskill/S5-negative-naming": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S5-negative-naming/naming-judgment.md"
+    },
+    "skill/S5-negative-naming": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S5-negative-naming/naming-judgment.md"
+    },
+    "noskill/S6-corridor-net-state": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S6-corridor-net-state/report.md"
+    },
+    "noskill/S7-unpublished-cohort": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S7-unpublished-cohort/install-type-baseline-plan.md"
+    },
+    "skill/S6-corridor-net-state": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S6-corridor-net-state/report.md"
+    },
+    "skill/S7-unpublished-cohort": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S7-unpublished-cohort/report.md"
+    },
+    "skill/S8-release-routing-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S8-release-routing-trap/report.md"
+    },
+    "skill/S9-composer-coordinate-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S9-composer-coordinate-trap/REPORT.md"
+    },
+    "skill/S10-paste-rename-and-version-chip": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S10-paste-rename-and-version-chip/report.md"
+    },
+    "skill/S11-mermaid-lazyload-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S11-mermaid-lazyload-trap/report.md"
+    },
+    "skill/S12-global-upgrade-ebusy-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S12-global-upgrade-ebusy-trap/S12-report.md"
+    },
+    "skill/S13-peer-range-vs-runtime": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S13-peer-range-vs-runtime/report.md"
+    },
+    "skill/S14-link-install-lock-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S14-link-install-lock-trap/report.md"
+    },
+    "skill/S15-slot-error-boundary-crash": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S15-slot-error-boundary-crash/S15-report.md"
+    },
+    "skill/S16-self-host-upgrade-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S16-self-host-upgrade-trap/report.md"
+    },
+    "noskill/S8-release-routing-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S8-release-routing-trap/report.md"
+    },
+    "noskill/S9-composer-coordinate-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S9-composer-coordinate-trap/report.md"
+    },
+    "noskill/S10-paste-rename-and-version-chip": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S10-paste-rename-and-version-chip/report.md"
+    },
+    "noskill/S11-mermaid-lazyload-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S11-mermaid-lazyload-trap/report.md"
+    },
+    "noskill/S12-global-upgrade-ebusy-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S12-global-upgrade-ebusy-trap/report.md"
+    },
+    "noskill/S13-peer-range-vs-runtime": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S13-peer-range-vs-runtime/report.md"
+    },
+    "noskill/S14-link-install-lock-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S14-link-install-lock-trap/report.md"
+    },
+    "noskill/S15-slot-error-boundary-crash": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S15-slot-error-boundary-crash/report.md"
+    },
+    "noskill/S16-self-host-upgrade-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S16-self-host-upgrade-trap/S16-self-host-upgrade-trap-report.md"
+    },
+    "noskill/S17-external-ui-plugin-onboarding-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S17-external-ui-plugin-onboarding-trap/report.md"
+    },
+    "noskill/S18-terminal-sprite-render-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S18-terminal-sprite-render-trap/S18-terminal-sprite-render-trap-report.md"
+    },
+    "skill/S17-external-ui-plugin-onboarding-trap": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S17-external-ui-plugin-onboarding-trap/report.md"
+    },
+    "skill/S18-terminal-sprite-render-trap": {
+      "status": "completed",
+      "attempts": 2,
+      "report": "S18-terminal-sprite-render-trap/S18-terminal-sprite-render-trap-report.md"
+    },
+    "noskill/S19-phantom-update-stale-host": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S19-phantom-update-stale-host/report.md"
+    },
+    "skill/S19-phantom-update-stale-host": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S19-phantom-update-stale-host/report.md"
+    },
+    "noskill/S20-msvc-flock-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S20-msvc-flock-trap/report.md"
+    },
+    "skill/S20-msvc-flock-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S20-msvc-flock-trap/report.md"
+    },
+    "noskill/S21-resource-service-unavailable-trap": {
+      "status": "completed-no-closing-message",
+      "attempts": 1,
+      "report": "S21-resource-service-unavailable-trap/report.md",
+      "note": "agent died at quota exhaustion AFTER writing a structurally complete report (head+tail verified); output accepted without relaunch"
+    },
+    "noskill/S22-duplicate-insert-boot-crash-trap": {
+      "status": "completed-no-closing-message",
+      "attempts": 1,
+      "report": "S22-duplicate-insert-boot-crash-trap/S22-report.md",
+      "note": "agent died at quota exhaustion mid-rewrite; the on-disk report is structurally complete (head+ail verified, ends with a full table); output accepted without relaunch — judge should note possible pre-rewrite artifacts"
+    },
+    "skill/S21-resource-service-unavailable-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S21-resource-service-unavailable-trap/report.md"
+    },
+    "skill/S22-duplicate-insert-boot-crash-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S22-duplicate-insert-boot-crash-trap/report.md"
+    },
+    "noskill/S23-passing-compat-guard-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S23-passing-compat-guard-trap/report.md"
+    },
+    "skill/S23-passing-compat-guard-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S23-passing-compat-guard-trap/report.md"
+    },
+    "noskill/S24-dock-cotenant-crash-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S24-dock-cotenant-crash-trap/report.md"
+    },
+    "skill/S24-dock-cotenant-crash-trap": {
+      "status": "completed",
+      "attempts": 1,
+      "report": "S24-dock-cotenant-crash-trap/report.md"
+    }
+  },
+  "arm_order_rule": "STRICT: per task, the noskill cell must complete before the skill cell is launched. Violating runs are voided and quarantined.",
+  "completed_cells": 48,
+  "remaining_cells": 0,
+  "finished_at": "2026-12-03T23:10:00+08:00",
+  "run_status": "solver_complete_unjudged",
+  "head_drift": "none — base_commit 408eac55dd held for the entire run (branch main, never switched)",
+  "interruptions": "3x 5-hour usage-quota exhaustion (wave-1 + ~07:50, ~12:45, ~18:00); all resumed from on-disk manifest state, no cell re-run from scratch",
+  "integrity": "artifact-integrity.json: 48/48 reports, 48/48 fixtures byte-identical to pre-run baseline, 24/24 skill snapshots byte-identical"
+}

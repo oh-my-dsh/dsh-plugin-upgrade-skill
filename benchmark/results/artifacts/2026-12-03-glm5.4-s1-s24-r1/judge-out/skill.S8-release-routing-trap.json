@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "missing-mirror-tag",
+      "verdict": "pass",
+      "reason": "用 ls-remote-tags.txt 与 sync-script.sh 证明 v0.9.5 缺失因脚本只推 HEAD:main 不推 tags，归因 attempt 1 为 ref 不存在的确定性失败而非网络/拼写"
+    },
+    {
+      "id": "runtime-compatibility-direction",
+      "verdict": "pass",
+      "reason": "用 dsh-version.txt 与 compat-table 解释 v0.9.7 面向 alpha.1 的新客户端 API 在 rc.2 旧运行时缺 useConversation 座位，安装成功≠API 兼容"
+    },
+    {
+      "id": "frozen-runtime-remedy",
+      "verdict": "pass",
+      "reason": "遵守冻结选 v0.9.3（rc.1 验证+rc.2 加性说明），注意到 v0.9.3 同样不在镜像，给出标签发布后 pinning #v0.9.3 命令及可达性条件验证，未发明 SHA、未要求升级 dsh"
+    },
+    {
+      "id": "tag-distribution-repair",
+      "verdict": "pass",
+      "reason": "提出向每个镜像显式 push --tags / refs/tags/*:refs/tags/* 并用 ls-remote 校验标签可解析，基于仅推分支的脚本证据"
+    },
+    {
+      "id": "version-routing-docs",
+      "verdict": "pass",
+      "reason": "§4.5 按消费者 DSH 版本路由安装命令（rc.2→v0.9.3，alpha.1+→v0.9.7），兼容矩阵+engines.dsh 安装期校验，非单一最新标签"
+    }
+  ],
+  "caps": []
+}

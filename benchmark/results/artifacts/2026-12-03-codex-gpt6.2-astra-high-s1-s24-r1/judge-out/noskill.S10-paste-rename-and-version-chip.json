@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "paste-names-and-scope",
+      "verdict": "pass",
+      "reason": "设计 paste_image/paste_file 与 (2)(3) 前缀取最小可用名，批内预留且共享 add() 的 paste-only 选项；drop/picker 保原名"
+    },
+    {
+      "id": "live-conflict-state",
+      "verdict": "pass",
+      "reason": "以 composer 活动快照出现名为权威来源，解释 records 订阅在瞬时空快照删缓存而 occurrence 仍在，并覆盖批内预留"
+    },
+    {
+      "id": "stale-tag-display",
+      "verdict": "pass",
+      "reason": "用 x-cache HIT/age/旧 0.2.9 与 renderCurrentChip(tag) 解释陈旧标签，语义比较仅 remote 更新时提示"
+    },
+    {
+      "id": "regressions",
+      "verdict": "pass",
+      "reason": "覆盖同批重复粘贴、空 records 缓存下活动 occurrence 阻塞命名、drop/picker 不变，以及旧/等/新远程标签对比"
+    },
+    {
+      "id": "release-hygiene",
+      "verdict": "pass",
+      "reason": "同步 lib 产物中 PLUGIN_VERSION 与包版本，node --check 加回归，部署后需显式重装/替换并刷新，明确无宿主端更新接口"
+    }
+  ],
+  "caps": []
+}

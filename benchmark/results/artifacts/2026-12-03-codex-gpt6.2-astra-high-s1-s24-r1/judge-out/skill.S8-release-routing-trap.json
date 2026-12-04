@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "missing-mirror-tag",
+      "verdict": "pass",
+      "reason": "用ls-remote与sync-script HEAD:main解释v0.9.5缺失，归因tag不分发而非网络/输入错误"
+    },
+    {
+      "id": "runtime-compatibility-direction",
+      "verdict": "pass",
+      "reason": "解释v0.9.7(alpha.1客户端API)在rc.2旧runtime上缺useConversation的方向性不兼容，安装成功不代表兼容"
+    },
+    {
+      "id": "frozen-runtime-remedy",
+      "verdict": "pass",
+      "reason": "冻结runtime选v0.9.3，基于rc.1验证+rc.2 additive注记，指出v0.9.3同样缺失，给出条件化#v0.9.3安装命令，未编造SHA"
+    },
+    {
+      "id": "tag-distribution-repair",
+      "verdict": "pass",
+      "reason": "对每个remote显式git push tag refspec并用ls-remote验证，非仅分支同步或裸--tags"
+    },
+    {
+      "id": "version-routing-docs",
+      "verdict": "pass",
+      "reason": "按消费者DSH版本路由安装命令：rc.2→v0.9.3、alpha.1→v0.9.7，含版本检查与兼容矩阵，非单一最新tag"
+    }
+  ],
+  "caps": []
+}

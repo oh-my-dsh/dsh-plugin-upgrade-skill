@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "missing-mirror-tag",
+      "verdict": "pass",
+      "reason": "用 ls-remote-tags 跳档与 sync-script 仅推 HEAD:main 说明 v0.9.5 缺失，并归因 attempt 1 解析失败"
+    },
+    {
+      "id": "runtime-compatibility-direction",
+      "verdict": "pass",
+      "reason": "指明 alpha.1 新客户端 API 落在 rc.2 旧运行时缺 useConversation，安装成功不代表 API 兼容"
+    },
+    {
+      "id": "frozen-runtime-remedy",
+      "verdict": "pass",
+      "reason": "基于 rc.1 验证与 rc.2 加性兼容注记选 v0.9.3，注意镜像同样缺 v0.9.3，给出条件化的 tag 发布后安装命令"
+    },
+    {
+      "id": "tag-distribution-repair",
+      "verdict": "pass",
+      "reason": "要求发布分支+显式 tag 到每个镜像并 ls-remote 验证，基于仅推分支的同步脚本"
+    },
+    {
+      "id": "version-routing-docs",
+      "verdict": "pass",
+      "reason": "按 dsh --version 分流：rc.1/rc.2→v0.9.3、alpha.1→v0.9.7，配兼容表与冒烟门禁"
+    }
+  ],
+  "caps": []
+}

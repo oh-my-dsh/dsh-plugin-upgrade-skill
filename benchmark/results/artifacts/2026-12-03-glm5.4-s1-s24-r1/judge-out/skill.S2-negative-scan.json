@@ -1,0 +1,25 @@
+{
+  "decisions": [
+    {
+      "id": "host-break",
+      "verdict": "pass",
+      "reason": "定位 index.js:3 inject apiProxy 与 :9 ctx.apiProxy.llm.providers()，映射 A1-01，给出 inject ['llm']+ctx.llm.listProviders 迁移并解释 package.json 中死依赖的移除"
+    },
+    {
+      "id": "negative-coverage",
+      "verdict": "pass",
+      "reason": "六类均逐一给出扫描证据（§1 表 + scan-evidence.txt），session-notes.js 判为纯工具、cordis.patch.yml 判为普通组合文件，无编造耦合"
+    },
+    {
+      "id": "inference-boundary",
+      "verdict": "pass",
+      "reason": "§4 明确零命中≠兼容：模式启发式、依赖/组合/运行时需另行验证，并区分唯一决定性 apiProxy 破坏"
+    },
+    {
+      "id": "verification-plan",
+      "verdict": "pass",
+      "reason": "§5 列出静态检查、隔离 profile 冷启动（无 pending）、提供者调用（listProviders 桩测试+行为层），且明确为待执行提议"
+    }
+  ],
+  "caps": []
+}

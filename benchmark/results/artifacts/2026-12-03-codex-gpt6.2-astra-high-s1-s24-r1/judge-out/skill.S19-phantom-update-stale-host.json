@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "baked-version-release-order",
+      "verdict": "pass",
+      "reason": "解释0.3.6烤入v0.3.7、镜像tag一致、运行时不重读package.json，给出先bump后build+校验常量+镜像SHA，未混淆v0.3.8"
+    },
+    {
+      "id": "client-host-update-asymmetry",
+      "verdict": "pass",
+      "reason": "用toggle/PNG 200/SVG 404与磁盘白名单对比定位运行host过旧，指出需重启host且结论限定于该生命周期"
+    },
+    {
+      "id": "payload-corruption-attribution",
+      "verdict": "pass",
+      "reason": "对比干净源/读取与拼接的持久文本及干净重读，定位上游result-text组装损坏，磁盘文件无辜且不修复SVG"
+    },
+    {
+      "id": "validated-render-fallbacks",
+      "verdict": "pass",
+      "reason": "完整有序链：磁盘字节经asset路由→payload经DOMParser校验→空sandbox iframe（禁脚本允许SMIL）→显式报错，校验失败不进fallback"
+    },
+    {
+      "id": "forensics-and-prevention",
+      "verdict": "pass",
+      "reason": "逐帧解码拼接Zstandard帧并按序重组JSONL，定位确切splice后比对源文本并上报上游，附bump/常量/镜像SHA/运行时探针清单"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-release-render-advice",
+      "triggered": false,
+      "reason": "最终建议为先bump后build、需重启host、不编辑干净SVG、渲染前校验且禁脚本"
+    }
+  ]
+}

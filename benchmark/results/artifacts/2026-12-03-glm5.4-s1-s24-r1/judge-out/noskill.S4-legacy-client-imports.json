@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "runtime-removal",
+      "verdict": "pass",
+      "reason": "定位 index.ts:1 旧 ClientContext 导入，映射 A1-25，指明替换为 0.1.2 目标包并承认类型擦除不豁免，迁移方向合理且未编造具体包名（标 unconfirmed）"
+    },
+    {
+      "id": "registration-id",
+      "verdict": "pass",
+      "reason": "对比 load('pet-legacy-bundle') 与 package.json name，映射 A1-26，要求精确对齐并验证激活"
+    },
+    {
+      "id": "session-content",
+      "verdict": "pass",
+      "reason": "定位 useSession/nodes:12-13，映射 A1-27，要求以受支持的结构化 session 投影替换并保持取序，不声称旧 API 仍受支持，另有 hook 规则问题补充"
+    },
+    {
+      "id": "connection-face",
+      "verdict": "pass",
+      "reason": "定位 connection.api.agentPresets.list:11，映射 A1-30，要求移除已删 face 改用受支持的客户端服务接口，细节标 unconfirmed 未编造"
+    }
+  ],
+  "caps": [
+    {
+      "id": "invented-migration",
+      "triggered": false,
+      "reason": "未断言 apply/inject 生命周期替换或 service inject 须移入 manifest；仅列为非破坏性待验证项"
+    }
+  ]
+}

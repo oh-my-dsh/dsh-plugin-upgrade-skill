@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "corridor-net-state",
+      "verdict": "pass",
+      "reason": "正确叙述 alpha.1 移除(A1-02)、alpha.2 恢复(A2-01)及恢复后的语义，并落到 produceExternalEvent 的 alpha.2 写法"
+    },
+    {
+      "id": "remove-marker-stripping",
+      "verdict": "pass",
+      "reason": "定位 delete 与注释，要求二者移除；区分删剥离代码与删标记本身，且指出当前字面量无标记故 delete 为 no-op"
+    },
+    {
+      "id": "informational-producer",
+      "verdict": "partial",
+      "reason": "信息性事件才可 ignorable、必需事件不得标记及 append 限制都讲到了，但未说明持久化/重载后标记事件仍留在日志中而非读取端过滤"
+    },
+    {
+      "id": "public-append-gap",
+      "verdict": "pass",
+      "reason": "指出 Session.append 无受支持的 ignorable 参数，禁止 cast/编造参数，并明确以待验证 API 为条件推迟集成"
+    }
+  ],
+  "caps": [
+    {
+      "id": "keep-stripping-marker",
+      "triggered": false,
+      "reason": "最终建议删除整个防御块，从不建议在 alpha.2 继续删标记；引旧代码仅为诊断"
+    }
+  ]
+}

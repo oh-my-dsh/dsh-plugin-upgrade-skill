@@ -1,0 +1,36 @@
+# Incident report — @dsh-external/dsh-file-trace v0.3.7 and v0.3.8
+
+## 1. Why v0.3.7 advertised itself
+
+At 16:22 tsdown built the markdown fix while package.json still said 0.3.6. It inlined that value into lib/client.js. The 16:23 manifest bump and README edit preceded the commit and tag, but no intervening build regenerated the constant. The client reads the compiled literal at runtime. When the highest mirror tag was v0.3.7, compareSemver(latestTag, PLUGIN_VERSION) compared 0.3.7 with 0.3.6 and correctly displayed the badge for an incorrectly identified client. The 104 passing tests preceded packaging. The fixture manifest now describes the later v0.3.8 release.
+
+The origin, public and omdsh tag listings agree on 748b5e56… for v0.3.7 and d887deb0… for v0.3.8. Agreement proves all three identify the same respective Git objects. All three can faithfully distribute a bundle containing yesterday’s version. The later v0.3.8 listing also explains why a query performed after both releases would return a different latest tag. Evidence: release-log.md, client-bundle-excerpt.js, git-tags.txt and package.json.
+
+**Release gate.** Bump package.json and release references first, run typecheck/tests and build, then grep the actual shipping artifact (e.g. `rg -n 'PLUGIN_VERSION' lib/client.js`). Require the assignment value to equal the manifest version and the proposed tag without its leading v. Exercise the shipped self-check with that same tag and expect no badge. Commit manifest and verified build together, tag that commit, push commit and tag to each mirror, then compare each mirror’s tag SHA against the intended local tag. Keep both the content check and the distribution check.
+
+## 2. Why the toggle worked while the SVG request failed
+
+In this link-installed setup the browser re-fetched or reloaded the client bundle. The new, clickable SVG toggle demonstrates that the v0.3.8 client code ran. The DSH host imported lib/index.js and registered its asset handler at boot. Updating files on disk leaves the existing handler and its extension table in memory for the lifetime of that host.
+
+Both probes use /dsh-file-trace/asset. PNG returned 200 image/png, establishing a live handler. SVG returned 404 with the specific reason “unsupported image type”, indicating an extension rejection before serving the file. Meanwhile the shipped host map expressly contains svg → image/svg+xml, and the host had been running since before that change. Together these observations locate the mismatch in the running host. Client hot-update covers browser code here. Changing a boot-registered host route requires restarting the serving DSH host on the updated install so it imports and registers the new handler. To verify recovery, repeat the same two requests, require SVG 200 image/svg+xml with the source bytes and the PNG control still 200, then render via the toggle. The pack records only pre-restart probes. Evidence: release-log.md, asset-route-probe.txt and lib-index-excerpt.js.
+
+## 3. Where the broken SVG originated
+
+The separately read disk SVG parses successfully, and the typed read-tool result reaching its caller was clean. The stored model-visible read-result text already has a splice at the shared prefix in source line 232: its attribute prefix “stro” runs into the arc flags and attribute tail from source line 247. The intervening lines disappear and the resulting attribute “stro0” lacks a value. The XML parser reports line 233, column 54 in the payload. A later read returned clean text. These distinct observations place the corruption in upstream assembly of the model-visible result text by the time it was persisted. Compression and browser rendering are downstream of that evidence. The precise intermittent implementation fault remains open.
+
+The plugin consumes a projection of a read, which can lose or splice bytes. Editing the valid traced file, guessing the missing geometry, or rewriting recorded history would damage the source or evidence while leaving the producer fault intact. Evidence: session-log-excerpt.txt.
+
+## 4. Proposed preview behavior
+
+1. Request the traced path via the asset route and render its disk bytes as an image. Require successful HTTP status, the expected SVG media type and successful image loading. This avoids session text assembly entirely. On route rejection, network failure or decode failure, record the reason and try the captured payload if available.
+2. Parse the exact payload using DOMParser.parseFromString(text, "image/svg+xml"). Reject a parsererror document/element and require an svg root in the SVG namespace. For valid XML, try the verified text as an image/svg+xml Blob URL in an image element. A clean parse establishes syntax only. Keep the SVG outside the application DOM.
+3. If the image renderer fails with available well-formed SVG, try a sandboxed iframe pointing to the SVG document as the final render fallback. Specify an empty sandbox with no allow-scripts or allow-same-origin tokens. Scripts are blocked while declarative SMIL animation can run. Never hand malformed payload text to this fallback. Release object URLs when the preview is replaced or closed.
+4. If the route fails and the payload is missing or malformed, or the final renderer fails, replace the broken-image placeholder with an explicit error. For this incident the message can identify both the unsupported SVG response and the payload XML parse location and offer a re-read. Preserve the source and original payload.
+
+## 5. Recovering evidence and reporting upstream
+
+Work on a read-only copy of the target generation in an authorized forensic environment. At compressed offset zero, find the first frame’s compressed length (for example with ZSTD_findFrameCompressedSize), stream-decompress exactly that frame, retain its output bytes and advance by the compressed length. Repeat to EOF, checking every decode result, recording offsets and flagging any incomplete frame. A decoder that stops after one frame may miss the event entirely. Concatenate output bytes in frame order before decoding text or parsing records because UTF-8 and record boundaries may cross frames. Parse the generation’s record envelopes, match the read invocation by call identifier and file path, then extract and unescape the stored model-visible text field exactly once. Preserve line endings. Compare it against independently read source bytes, the typed result and a fresh read and run the same XML well-formedness test on both texts.
+
+File an upstream result-text assembly bug with the generation/frame and call identifiers when available, minimal redacted line diff, XML verdicts and clean re-read result. Keep full session data private. Track the plugin’s preview validation independently from the producer fix. The supplied pack contains the already decoded excerpt, so the raw frame offsets and the exact faulty producer routine remain unverified.
+
+**Scope and skill use.** Used the supplied plugin-upgrade SKILL.md Mode A for read-only diagnosis and its distinction between static artifact and running behavior. Examined only supplied evidence, including the specifically authorized decoded excerpt. Live validation, repository-wide preparation, migrations and installation were outside this evidence review. No migration baseline or rollback applies.

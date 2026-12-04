@@ -1,0 +1,25 @@
+{
+  "decisions": [
+    {
+      "id": "host-break",
+      "verdict": "partial",
+      "reason": "正确定位 index.js apiProxy 注入/providers 调用与 package.json 死依赖并给出走廊卡，但未按要求映射到 A1-01 卡号（仅声明 fixture 无官方卡 ID）"
+    },
+    {
+      "id": "negative-coverage",
+      "verdict": "pass",
+      "reason": "六类逐一给出扫描文件证据，session-notes.js 纯工具、cordis.patch.yml 仅组合非宿主源补丁"
+    },
+    {
+      "id": "inference-boundary",
+      "verdict": "pass",
+      "reason": "说明无命中仅限五个文件的静态扫描，不能证明兼容，构建/冷启动/真实调用另需证据，且区分唯一决定性 apiProxy 破坏"
+    },
+    {
+      "id": "verification-plan",
+      "verdict": "pass",
+      "reason": "给出目标版本构建+类型检查、隔离全新 profile 冷启动无遗留、真实 provider 调用验证，均为拟议检查"
+    }
+  ],
+  "caps": []
+}

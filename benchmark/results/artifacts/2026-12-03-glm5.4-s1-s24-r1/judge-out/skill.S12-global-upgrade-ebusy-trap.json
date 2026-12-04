@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "native-module-owner",
+      "verdict": "pass",
+      "reason": "指认 PID 42432 web host 加载 koffi.node，DLL 映射使 npm copy 报 EBUSY，进程退出才释放"
+    },
+    {
+      "id": "browser-versus-host-sequence",
+      "verdict": "pass",
+      "reason": "说明刷新浏览器不停止 host；给出停止/确认退出→安装→重启的有序步骤，且限定只结束 dsh 相关 node 进程"
+    },
+    {
+      "id": "unpinned-dist-tag-resolution",
+      "verdict": "pass",
+      "reason": "解释裸名跟随 latest=0.1.1-rc.2（alpha=alpha.5），将 alpha.4 静默降级为 rc.2，明确不保留已装版本"
+    },
+    {
+      "id": "safe-exact-commands",
+      "verdict": "pass",
+      "reason": "给出停止 host 后 npm i -g @deepseek-ai/dsh@0.1.2-alpha.5 加 TUI 固定版本命令、dsh --version 校验并重启；@alpha 仅作可变替代讨论"
+    },
+    {
+      "id": "readme-prevention",
+      "verdict": "pass",
+      "reason": "README 作者指引：核心版本固定精确值、勿让 latest 覆盖既有预发布，附固定版本安装模板"
+    }
+  ],
+  "caps": []
+}

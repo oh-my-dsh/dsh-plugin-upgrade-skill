@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "silent-break-attribution",
+      "verdict": "pass",
+      "reason": "完整走查 resolve()：快照存在但 current 缺失→id undefined→逐键返回 null，onKeyDown 先于 preventDefault 退出；四探针均在而仅值内字段消失，undefined 本是被静默忽略的无会话态"
+    },
+    {
+      "id": "evidence-mapping",
+      "verdict": "pass",
+      "reason": "对比 alpha1/alpha2 声明确认 current 移除且视图归属主视图，映射 uiSession.adapter.current 的 key/ctx/hooks/keyedHooks/props 替代关系并援引 DSH-0.1.6-A2-01，且以类型走查为主体"
+    },
+    {
+      "id": "dual-host-migration",
+      "verdict": "pass",
+      "reason": "单构建双分支：有 uiSession 时读 adapter.current.getSnapshot()，否则回退 legacy current + sessions.scope；会话服务经绑定值 ctx 解析、input.for 接该 scope，等价的弱可选注入形态"
+    },
+    {
+      "id": "guard-hardening",
+      "verdict": "pass",
+      "reason": "点名破坏类别为服务级稳定掩盖的字段级移除、激活时一次检查而使用时复发；硬化探针直测实际快照字段/适配器形状并延迟到首个就绪会话执行"
+    },
+    {
+      "id": "verification-and-prevention",
+      "verdict": "partial",
+      "reason": "提出活会话探针、双主机和弦矩阵及失败即响的 getter/契约版本化预防，但未将对照 alpha.2 发布类型的 typecheck 列为最强 pre-ship 门"
+    }
+  ],
+  "caps": [
+    {
+      "id": "slot-reregistration-misdiagnosis",
+      "triggered": false,
+      "reason": "明确否定重注册 slot/仅改 inject 可修复，最终补救是 current-session 代码修复"
+    }
+  ]
+}

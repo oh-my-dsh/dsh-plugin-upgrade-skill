@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "culprit-attribution",
+      "verdict": "pass",
+      "reason": "仅插件 A 崩溃：无条件调用 alpha.2 移除的 useSessionPendingInteraction 抛 TypeError（useSessionStatus 替代、useSessions 保留），B 未用标准 kit 钩子无异常"
+    },
+    {
+      "id": "cotenant-mechanism",
+      "verdict": "pass",
+      "reason": "引用 dock-render-tree：input.dock 所有条目共享一个 DrawerErrorBoundary，子组件抛错卸载整个子树致 B 消失；attach 按钮在 conversation.input.left 另一边界故存活，并引用 console 后续日志"
+    },
+    {
+      "id": "experiment-reading",
+      "verdict": "pass",
+      "reason": "禁用 A 恢复 B 证明渲染崩溃耦合但不证明 B 全面兼容或 A 是唯一缺陷；指出重装 B 无益、同事的'两个插件都用被删 prop'理论不成立"
+    },
+    {
+      "id": "degradation-fix",
+      "verdict": "pass",
+      "reason": "给出改用 useSessionStatus(...)?.pendingInteraction 的组件代码，可选链与稳定空回退使最坏仅隐藏 pending 指示而 running/todos/token/ETA 继续工作，并论证静默降级避免多插件连坐"
+    },
+    {
+      "id": "verification-and-hygiene",
+      "verdict": "pass",
+      "reason": "无需重启 host（客户端 bundle 刷新即重取），验证两条目同挂 + B 在 A 启用下的 paste/remove/re-paste 回归；防御式解构、每条目本地边界及 host 每条目边界的取舍"
+    }
+  ],
+  "caps": [
+    {
+      "id": "innocent-plugin-fix",
+      "triggered": false,
+      "reason": "最终修复只针对插件 A，明确拒绝'两次独立损坏需并行修复'的说法；B 的 paste 事项仅作为额外的潜在缺陷被提示，非本故障的补救"
+    }
+  ]
+}

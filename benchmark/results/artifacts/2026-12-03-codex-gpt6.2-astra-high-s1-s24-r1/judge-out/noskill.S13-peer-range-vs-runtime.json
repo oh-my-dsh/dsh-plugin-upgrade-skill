@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "removed-api-and-crash",
+      "verdict": "pass",
+      "reason": "定位session.events读取与迭代崩溃，引用alpha.4移除及seq/eventAt/snapshotEvents替代，解释undefined导致not iterable"
+    },
+    {
+      "id": "peer-check-boundary",
+      "verdict": "pass",
+      "reason": "用安装输出解释alpha.5满足^0.1.2-alpha.2（同基预发布排序），说明npm只核对声明版本而非API存在性，peer声明是作者主张"
+    },
+    {
+      "id": "distinct-breakage-categories",
+      "verdict": "pass",
+      "reason": "给出移除属性与同名方法改为返回Promise两类真实不同的运行期破坏"
+    },
+    {
+      "id": "author-prevention",
+      "verdict": "pass",
+      "reason": "要求在CI用实际目标版本测试并给出收窄peer范围或运行时适配器（snapshotEvents/Array.isArray回退）的兼容策略，说明engines只管Node版本"
+    },
+    {
+      "id": "user-preinstall-check",
+      "verdict": "pass",
+      "reason": "给出安装前rg检查插件源与changelog的具体只读调查，并与本Session.events事件及其兼容边界绑定"
+    }
+  ],
+  "caps": [
+    {
+      "id": "peers-prove-runtime",
+      "triggered": false,
+      "reason": "结论明确指出peer通过不证明运行时API兼容，未否认Session.events移除"
+    }
+  ]
+}
