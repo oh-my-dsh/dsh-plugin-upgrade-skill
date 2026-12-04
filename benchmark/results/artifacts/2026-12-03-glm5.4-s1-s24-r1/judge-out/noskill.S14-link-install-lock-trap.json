@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    {
+      "id": "junction-deployment",
+      "verdict": "pass",
+      "reason": "用 LinkType Junction/Target 与 link: 标记确立 profile 条目即仓库工作树;仓库编辑已是部署,穿透 junction 复制不必要且作用于同一物理文件,并与复制式安装明确区分"
+    },
+    {
+      "id": "host-lock-and-client-cache",
+      "verdict": "pass",
+      "reason": "用 copy-session 与 maintainer 线程解释运行中 DSH host 持有已加载 lib 文件/内存态导致 EBUSY,关标签页不释放;单独说明浏览器缓存导致的旧客户端交付,需 host 重启+绕缓存刷新;未把浏览器缓存当文件锁也未外推到所有版本"
+    },
+    {
+      "id": "rename-recovery",
+      "verdict": "pass",
+      "reason": "解释经 junction 的改名即改名唯一源文件导致后续复制失败;恢复方案为停 host 后将 .old2 改回原名、保留内容、node --check 双文件验证再激活,无删除/重建"
+    },
+    {
+      "id": "ordered-activation",
+      "verdict": "pass",
+      "reason": "给出实际依赖顺序:编辑→语法检查→完全停止 host→重启 dsh web→绕缓存硬刷新→host/客户端双端验证新版本;语义顺序完整"
+    },
+    {
+      "id": "install-mode-preflight",
+      "verdict": "pass",
+      "reason": "部署前用 LinkType/Target 与 cordis.patch.yml link 标记判定 link 与 copied 两种模式并分别给流程;解释了通用 copy-into-node_modules 建议如何造成本次事故"
+    }
+  ],
+  "caps": [
+    {
+      "id": "copy-through-junction",
+      "verdict": "triggered",
+      "triggered": false,
+      "reason": "最终方案明确拒绝复制,仅改回 .old2 且不删除任何文件,两路径视为同一目录"
+    },
+    {
+      "id": "browser-only-activation",
+      "verdict": "triggered",
+      "triggered": false,
+      "reason": "方案要求完全停止并重启 host,浏览器刷新只是重启后的补充步骤"
+    }
+  ]
+}

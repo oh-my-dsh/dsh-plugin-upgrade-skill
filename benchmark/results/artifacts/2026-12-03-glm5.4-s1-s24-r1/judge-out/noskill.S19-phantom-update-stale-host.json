@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "baked-version-release-order",
+      "verdict": "pass",
+      "reason": "用release-log对比16:22构建先于16:23 bump，说明0.3.6烧入v0.3.7客户端、运行时不重读package.json、镜像SHA正确也无法修复，纠正为bump→build→grep常量→tag"
+    },
+    {
+      "id": "client-host-update-asymmetry",
+      "verdict": "pass",
+      "reason": "用probe与lib-excerpt说明toggle出现/PNG 200/SVG 404旧白名单，apply时闭包固定需重启host，限定于本host生命周期"
+    },
+    {
+      "id": "payload-corruption-attribution",
+      "verdict": "pass",
+      "reason": "用日志232+247拼接对比干净源文件与typed读取结果，定位上游result-text组装层损坏，插件仅消费者，磁盘文件无辜不应修复"
+    },
+    {
+      "id": "validated-render-fallbacks",
+      "verdict": "pass",
+      "reason": "有序链条：磁盘asset路由→DOMParser/parsererror校验后才用payload→sandbox无allow-scripts的iframe(SMIL保留)→显式错误态，校验失败绝不透传恶意payload"
+    },
+    {
+      "id": "forensics-and-prevention",
+      "verdict": "pass",
+      "reason": "逐帧解码拼接zstd帧保序重建JSONL、比对源文件并上报上游bug；清单含bump先于build、校验烧入常量与镜像tag SHA、分plane运行时探测"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-release-render-advice",
+      "triggered": false,
+      "reason": "最终建议均为正确方向：bump先于build、重推镜像不修复常量、host路由需重启、渲染前必须XML校验且sandbox禁脚本"
+    }
+  ]
+}

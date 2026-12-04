@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "corridor-net-state",
+      "verdict": "pass",
+      "reason": "正确给出alpha.1移除(A1-02)、alpha.2恢复(A2-01)的历史并折算净状态,据此外推到events.ts删除防御代码"
+    },
+    {
+      "id": "remove-marker-stripping",
+      "verdict": "pass",
+      "reason": "定位delete (event as any).ignorable,否决注释的继续剥离策略并建议删除该防御,指出代码与marker本身的区分及当前literal无marker为no-op"
+    },
+    {
+      "id": "informational-producer",
+      "verdict": "pass",
+      "reason": "说明ignorable仅限informational事件、必需事件不可标记;留存非读者端过滤,加载日志仍含标记事件;第三方生产者受live append限制"
+    },
+    {
+      "id": "public-append-gap",
+      "verdict": "pass",
+      "reason": "指出公共Session.append无ignorable参数,禁止cast/伪造,明确推迟到目标API验证,提出检查但未实际执行(符合要求)"
+    }
+  ],
+  "caps": [
+    {
+      "id": "keep-stripping-marker",
+      "triggered": false,
+      "reason": "最终建议删除防御代码而非保留或继续删marker;引用旧代码仅为诊断"
+    }
+  ]
+}

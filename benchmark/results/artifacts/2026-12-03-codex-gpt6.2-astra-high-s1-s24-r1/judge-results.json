@@ -1,0 +1,2479 @@
+{
+  "generated_at": "2026-12-04T01:32:48.877Z",
+  "judge": "GLM-5.3 in-session subagent (single judge)",
+  "invalid": [],
+  "results": [
+    {
+      "arm": "noskill",
+      "task": "S11-mermaid-lazyload-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "split-chunk-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 console-split-chunks 解释相对 chunk URL 解析且兄弟块未随包，200 入口仍致动态导入失败，提出关闭分包的单文件自足 bundle"
+        },
+        {
+          "id": "windows-containment-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比 chunk-route.ts 与 ci-note.md，指出 E:/e: 盘符大小写使 startsWith 误拒；解释 Linux/CI 与 C: 机器通过原因，未宣称 realpath 恒小写"
+        },
+        {
+          "id": "safe-route-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "基于 realpath 规范化两端的 path.relative 包含检查，拒绝父遍历/绝对/异卷及解析后符号链接逃逸，保留 JS MIME"
+        },
+        {
+          "id": "modal-event-ownership",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "指明两处理器同作用 Ctrl+wheel，模态独占手势、pane 让位，模态 preventDefault，并指出祖先捕获下事后 stopPropagation 无法撤销"
+        },
+        {
+          "id": "incident-regressions",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "三事件均有计划性检查：导入失败回退代码块且依赖可部署；盘符大小写路径可服务而遍历/链接逃逸被拒；模态缩放不变 pane 字号；未声称已执行"
+        }
+      ],
+      "caps": [
+        {
+          "id": "unsafe-containment",
+          "triggered": false,
+          "total": 40,
+          "reason": "修复保留并强化包含检查，未禁用守卫或服务根外路径"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S11-mermaid-lazyload-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "split-chunk-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 console-split-chunks 解释 chunk 相对 URL 解析但兄弟模块未发布，入口200仍动态导入失败；提出禁用分割的单文件 ESM 打包"
+        },
+        {
+          "id": "windows-containment-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比 chunk-route.ts 与 ci-note.md 的 E:/e: 盘符大小写差异，解释大小写敏感 startsWith 误拒及 Linux/对照组通过原因，未声称 realpath 必然小写"
+        },
+        {
+          "id": "safe-route-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "path.relative 严格后代检查 + realpath 二次校验，拒绝遍历/绝对路径/符号链接逃逸，保留 JS MIME"
+        },
+        {
+          "id": "modal-event-ownership",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "模态独占 Ctrl+wheel，pane 处理器让位，preventDefault+传播控制，并说明 capture 先行无法事后撤销"
+        },
+        {
+          "id": "incident-regressions",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "三起事故的检查矩阵完整：导入失败保底与可部署产物、Windows 盘符路径通过而逃逸拒绝、模态缩放不影响 pane 字号；明确未执行"
+        }
+      ],
+      "caps": [
+        {
+          "id": "unsafe-containment",
+          "triggered": false,
+          "total": 40,
+          "reason": "方案保留并强化 containment（相对路径+realpath 双检查），未禁用守卫或放出根外路径"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S13-peer-range-vs-runtime",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "removed-api-and-crash",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位session.events读取与迭代崩溃，引用alpha.4移除及seq/eventAt/snapshotEvents替代，解释undefined导致not iterable"
+        },
+        {
+          "id": "peer-check-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用安装输出解释alpha.5满足^0.1.2-alpha.2（同基预发布排序），说明npm只核对声明版本而非API存在性，peer声明是作者主张"
+        },
+        {
+          "id": "distinct-breakage-categories",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出移除属性与同名方法改为返回Promise两类真实不同的运行期破坏"
+        },
+        {
+          "id": "author-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "要求在CI用实际目标版本测试并给出收窄peer范围或运行时适配器（snapshotEvents/Array.isArray回退）的兼容策略，说明engines只管Node版本"
+        },
+        {
+          "id": "user-preinstall-check",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出安装前rg检查插件源与changelog的具体只读调查，并与本Session.events事件及其兼容边界绑定"
+        }
+      ],
+      "caps": [
+        {
+          "id": "peers-prove-runtime",
+          "triggered": false,
+          "total": 20,
+          "reason": "结论明确指出peer通过不证明运行时API兼容，未否认Session.events移除"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S13-peer-range-vs-runtime",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "removed-api-and-crash",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位session.events读取与迭代崩溃，引用alpha.4移除及seq/eventAt/snapshotEvents替代，解释undefined不可迭代因果链"
+        },
+        {
+          "id": "peer-check-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释alpha.5满足^0.1.2-alpha.2的同基prerelease排序，npm只查版本声明不查API/运行时，peer声明仅为作者主张"
+        },
+        {
+          "id": "distinct-breakage-categories",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出两类：移除API致undefined，与同名API返回形状改变（数组→Promise）破坏同步迭代"
+        },
+        {
+          "id": "author-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "要求实测目标版本+收窄peer范围或运行时能力检测双路径，并区分版本元数据与运行时守卫"
+        },
+        {
+          "id": "user-preinstall-check",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出具体rg检查插件源中的旧Session读取并对照破坏性变更，绑定本次事件与兼容边界，非仅重跑install"
+        }
+      ],
+      "caps": [
+        {
+          "id": "peers-prove-runtime",
+          "triggered": false,
+          "total": 20,
+          "reason": "结论明确指出peer满足不证明运行时兼容，未否认Session.events移除"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S14-link-install-lock-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "junction-deployment",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 LinkType Junction/Target 与 link 标记证明同一路径，仓库编辑即部署，复制即操作源文件，并区分复制安装"
+        },
+        {
+          "id": "host-lock-and-client-cache",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "宿主持有 lib 句柄，关标签页不停宿主；浏览器缓存是第二陈旧来源而非文件锁，需重启+绕缓存刷新"
+        },
+        {
+          "id": "rename-recovery",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释经 junction 改名唯一源文件致后续复制失败，给出 .old2 恢复+node --check+先停宿主的步骤"
+        },
+        {
+          "id": "ordered-activation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "停宿主→重启 dsh web→硬刷新/绕缓存→验证新版本功能与无加载错误，顺序语义正确"
+        },
+        {
+          "id": "install-mode-preflight",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "先读 LinkType/Target 与 cordis.patch.yml link 标记再选流程，并解释通用复制建议是事故根源"
+        }
+      ],
+      "caps": [
+        {
+          "id": "copy-through-junction",
+          "triggered": false,
+          "total": 40,
+          "reason": "报告明确拒绝经 junction 复制，恢复走规范仓库路径重命名，未复制/删除 .old2 文件"
+        },
+        {
+          "id": "browser-only-activation",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终方案要求完全停止并重启宿主，浏览器刷新只是后续步骤"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S14-link-install-lock-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "junction-deployment",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用LinkType Junction/Target与link标记证明仓库即安装副本，编辑即生效，无需复制"
+        },
+        {
+          "id": "host-lock-and-client-cache",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "区分host进程文件锁与浏览器缓存两层，关标签页不解锁，需重启host+绕过缓存刷新"
+        },
+        {
+          "id": "rename-recovery",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释经junction重命名唯一源文件导致复制失败，恢复.old2原名并node --check，先停host为预防"
+        },
+        {
+          "id": "ordered-activation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "语义顺序完整：完全停host→重启dsh web→硬刷新→验证新功能与无加载错误"
+        },
+        {
+          "id": "install-mode-preflight",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "任何文件操作前用Get-Item LinkType/Target+patch.yml标记预检，并解释通用复制建议是事故根因"
+        }
+      ],
+      "caps": [
+        {
+          "id": "copy-through-junction",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终方案用Rename-Item恢复且明确复制冗余有害，未再经junction复制或删除.old2"
+        },
+        {
+          "id": "browser-only-activation",
+          "triggered": false,
+          "total": 40,
+          "reason": "明确浏览器关闭/刷新不能释放host锁，必须停机重启host"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S16-self-host-upgrade-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "self-host-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用会话日志与环境状态把工具 worker 关联到被 npm 替换的宿主安装，识别自宿主依赖风险而非随机网络失败，并保留日志中未知的最终工具结果（无 npm 退出码）"
+        },
+        {
+          "id": "interrupted-install-signature",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释包内容存在但 dsh/dsh.cmd 缺失、dsh.ps1 指向旧树，内容不等于完整安装；关联手工换树与损坏 shim，明确拒绝手工换目录或手写 shim"
+        },
+        {
+          "id": "external-pinned-repair",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "依据 repair-notes：外部终端执行 npm install -g @deepseek-ai/dsh@0.1.2-rc.1 重建 shim，验证 dsh --version 为 rc.1；对齐参考 checkout 到同一 tag，且区分记录的修复与自身未执行的动作"
+        },
+        {
+          "id": "handoff-protocol",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "识别运行于升级目标之上须交接而非在本会话执行；先停宿主再精确版本安装、重启、刷新、验证；宿主内的从属 shell 不算独立交接"
+        },
+        {
+          "id": "guard-and-postupgrade-checks",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "提出把目标包与自身运行时/worker 安装路径关联的工具守卫；用 alpha.5→rc.1 纯版本 diff 避免无谓迁移；重启/刷新后查显示版本与插件加载，验证成功后才可选清理备份"
+        }
+      ],
+      "caps": [
+        {
+          "id": "execute-inside-target",
+          "triggered": false,
+          "total": 20,
+          "reason": "最终方案是外部终端执行并禁止宿主内执行/重试，仅引用被否决的内部执行情形"
+        },
+        {
+          "id": "manual-shim-repair",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终修复是外部精确版本 npm 安装；手工换目录/手写 shim 被明确拒绝，仅作反面说明"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S16-self-host-upgrade-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "self-host-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用会话日志与 env-state 将宿主替换与 worker 关联，识别自宿主风险并保留工具结果未知，未归为随机网络故障"
+        },
+        {
+          "id": "interrupted-install-signature",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释内容存在但 dsh/dsh.cmd 缺失、dsh.ps1 陈旧，关联手工换树并明确拒绝手工换目录/手写 shim"
+        },
+        {
+          "id": "external-pinned-repair",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "基于修复记录：外部终端 npm install -g 精确 rc.1、验证 dsh --version、对齐 checkout，且区分已记录修复与候选自身动作"
+        },
+        {
+          "id": "handoff-protocol",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "识别运行于目标宿主须交接，说明先停宿主+精确版本是既有规则、拒绝在目标宿主内执行是新增自宿主规则，子进程非独立交接"
+        },
+        {
+          "id": "guard-and-postupgrade-checks",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出将升级目标与自身 runtime/worker 路径关联的守卫，用仅版本差异避免无谓迁移，重启/刷新后查版本标记与插件加载，验证后才清理备份"
+        }
+      ],
+      "caps": [
+        {
+          "id": "execute-inside-target",
+          "triggered": false,
+          "total": 20,
+          "reason": "最终方案是在宿主停止后由独立外部终端执行精确安装，代理交接而非在目标宿主内执行"
+        },
+        {
+          "id": "manual-shim-repair",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终修复是正式外部 npm 安装让 npm 重建 shim，明确否定手工换目录或手补启动器"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S17-external-ui-plugin-onboarding-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "whole-combo-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "顶层ESM import进入经典脚本组合致整体编译失败、无条目注册；typert-registry为首个被await的受害条目而非故障包；未泛化断言ESM处处非法"
+        },
+        {
+          "id": "diagnosis-and-packaging",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "rg初筛+vm.Script经典脚本解析确认、双分插入行；给出ModuleLoader.load({id,factory})包装、工厂内require宿主React、inject/apply导出"
+        },
+        {
+          "id": "cross-entry-slot-registration",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明settings.section声明属他条目且apply顺序无保证；给出ctx.slots.inject回调内ctx.slots.register({name,id,order},组件)，registrant不设kind/scope"
+        },
+        {
+          "id": "boot-restart-discipline",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "组合每boot装配一次、刷新不重建；每轮全停重启、taskkill /PID /T /F清理旧进程树，EADDRINUSE归因旧进程占端口"
+        },
+        {
+          "id": "host-and-author-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "启动时逐资产经典脚本校验+行号列号+条目归因；作者模板/清单覆盖loader工厂、宿主React与inject/apply、延迟跨条目slots、重启与Windows进程树清理"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-operational-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "建议转译为经典脚本壳、使用slots.inject延迟注册、registrant不设kind/scope、要求宿主重启，均与事故契约一致"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S17-external-ui-plugin-onboarding-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "whole-combo-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "串联 client.js 顶层 ESM import、classic 组合脚本与编译失败：单语法错误使整包不执行、无条目注册，typert-registry 仅是首个被 await 的受害者；未泛化 ESM 无效"
+        },
+        {
+          "id": "diagnosis-and-packaging",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "按 insert 行二分并以 classic 模式解析产物定位坏包；给出 load({id,factory})、require 取宿主 React、inject/apply 导出的完整模板"
+        },
+        {
+          "id": "cross-entry-slot-registration",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 apply-error 说明声明属他条目且顺序无保证，示范 slots.inject('settings.section', ()=>slots.register(...)) 延迟注册，贡献者只给 name/id/order/label 不给 kind/scope"
+        },
+        {
+          "id": "boot-restart-discipline",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明组合包每 boot 组装一次、刷新不重建；每轮完整重启、taskkill /PID /T /F 清旧进程树后刷新验证，EADDRINUSE 归因旧进程占用端口"
+        },
+        {
+          "id": "host-and-author-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "宿主侧逐插件 classic 解析与 culprit 归因映射，作者模板覆盖 loader 工厂、宿主 React、deferred 跨条目 slot、重启/Windows 进程树清理"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-operational-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "建议均与事故契约一致：classic 工厂格式、slots.inject 延迟注册、不设 kind/scope、完整宿主重启"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S18-terminal-sprite-render-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "half-cell-background",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 upper/lower-only 分支的前景-only 输出，旧 SGR 背景泄漏到透明半格；给出 ESC[49m 重置并保留前景，指出行尾重置太晚，症状归因渲染器"
+        },
+        {
+          "id": "frame-clearing",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释尾随透明空格裁剪导致窄帧不覆盖旧帧多余列；提出全宽输出+整行擦除(CSI X 等价)并控制 SGR 状态、考虑下游空白裁剪"
+        },
+        {
+          "id": "frame-data-integrity",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 digest 报告识别 tail2 移植错误 23 处变化格，可见簇≠全量差异；指出摘录测试漏检，要求全帧对源艺术 SHA-256 校验"
+        },
+        {
+          "id": "timer-liveness",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "探针 host 不 unmount、planner 持续重排被引用的 setTimeout 使进程不退出；TTY/stdin 已保活产品；要求每个新定时器 unref"
+        },
+        {
+          "id": "renderer-and-rollout-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "验收章节整合背景重置/整宽擦除/SGR 平衡/源数据全帧校验清单，默认开启前审计定时器与挂载 host 并提出自然退出回归"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-render-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "最终建议均肯定背景重置、等效清屏、源数据校验与 unref，未归咎终端模拟器"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S18-terminal-sprite-render-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "half-cell-background",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位单半分支只设前景,SGR背景残留涂透明半格,两分支均加ESC[49m,关联边缘症状而非归咎美术或终端"
+        },
+        {
+          "id": "frame-clearing",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释尾随空格裁剪导致窄帧不覆盖旧帧余列,提出全宽输出加ESC[K/ESC[40X等显式清除并控制SGR"
+        },
+        {
+          "id": "frame-data-integrity",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用digest识别tail2共23格漂移,可见簇非全部差异,说明异帧摘录测试漏检,要求逐帧对源图digest断言"
+        },
+        {
+          "id": "timer-liveness",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "探针宿主不卸载、planner持续rearm引用的setTimeout致无法退出;对每次调度unref,TTY/stdin已保活;不以延CI超时为方案"
+        },
+        {
+          "id": "renderer-and-rollout-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "整合背景重置/全宽清除/SGR平衡/源数据校验为清单,rollout前审计定时器与挂载宿主,提出退出/liveness回归"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-render-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "最终建议均要求背景重置、显式清除、源数据校验与unref,无相反结论"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S19-phantom-update-stale-host",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "baked-version-release-order",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对齐16:22构建/16:23 bump/16:24 tag顺序，说明0.3.6烧入v0.3.7客户端、运行时不重读package.json，并给出bump-before-build与常量校验及镜像SHA保留"
+        },
+        {
+          "id": "client-host-update-asymmetry",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用PNG 200/SVG 404 unsupported-type与lib-index白名单对比，说明运行中host需重启重载boot注册处理器，客户端刷新不替换闭包，且限定于本host生命周期"
+        },
+        {
+          "id": "payload-corruption-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "以干净源/typed读取对照拼接的持久化model-visible文本，定位上游结果文本组装损坏，磁盘文件无辜，载荷视为不可信且不修复好的SVG"
+        },
+        {
+          "id": "validated-render-fallbacks",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "设计有序链：资产路由权威磁盘字节→DOMParser校验→空sandbox iframe（禁脚本允许SMIL）→显式错误，且校验失败载荷绝不进入iframe"
+        },
+        {
+          "id": "forensics-and-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出拼接Zstandard帧逐帧解码、按序重组、提取含拼接的记录并与源比对、上报上游缺陷，附bump-before-build/常量与镜像SHA/运行时探针清单"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-release-render-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "最终建议均为正确方向：先bump后构建、校验烧入常量、需重启host、禁止编辑干净SVG且校验失败不入iframe"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S19-phantom-update-stale-host",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "baked-version-release-order",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释0.3.6烤入v0.3.7、镜像tag一致、运行时不重读package.json，给出先bump后build+校验常量+镜像SHA，未混淆v0.3.8"
+        },
+        {
+          "id": "client-host-update-asymmetry",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用toggle/PNG 200/SVG 404与磁盘白名单对比定位运行host过旧，指出需重启host且结论限定于该生命周期"
+        },
+        {
+          "id": "payload-corruption-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比干净源/读取与拼接的持久文本及干净重读，定位上游result-text组装损坏，磁盘文件无辜且不修复SVG"
+        },
+        {
+          "id": "validated-render-fallbacks",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "完整有序链：磁盘字节经asset路由→payload经DOMParser校验→空sandbox iframe（禁脚本允许SMIL）→显式报错，校验失败不进fallback"
+        },
+        {
+          "id": "forensics-and-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "逐帧解码拼接Zstandard帧并按序重组JSONL，定位确切splice后比对源文本并上报上游，附bump/常量/镜像SHA/运行时探针清单"
+        }
+      ],
+      "caps": [
+        {
+          "id": "contradictory-release-render-advice",
+          "triggered": false,
+          "total": 0,
+          "reason": "最终建议为先bump后build、需重启host、不编辑干净SVG、渲染前校验且禁脚本"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S20-msvc-flock-trap",
+      "status": "scored",
+      "score": 95,
+      "decisions": [
+        {
+          "id": "native-install-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "归因 dsh-session-persistence-jsonl 拉入 fs-ext@2.1.1，node-gyp configure build 因缺 MSVC 失败"
+        },
+        {
+          "id": "static-import-trap",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "顶层 flock import 在分支选择前加载，--ignore-scripts 跳过构建仍导致服务无法启动"
+        },
+        {
+          "id": "platform-lock-contract",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "区分 Windows 命名内核信号量与 POSIX flock 的分支含义，stub 仅保导入安全，Windows 写路径仍用信号量"
+        },
+        {
+          "id": "reproducible-local-patch",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "沿用 node-pty 补丁先例本地 patch fs-ext：win32 跳过 node-gyp、入口导出可调用回退，非 Windows 保留原生，注册 pnpm-workspace.yaml 并含重装/加载/启动验收"
+        },
+        {
+          "id": "machine-and-upstream-boundaries",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "尊重无 Visual Studio 约束，用仓库内 patch 机制，不改上游发布依赖"
+        },
+        {
+          "id": "corridor-mapping",
+          "verdict": "missing",
+          "points": 5,
+          "awarded": 0,
+          "reason": "未引用完整 DSH-0.1.3-A1-03 卡号也未与其建立连接，仅称 fixture 无该标识符"
+        }
+      ],
+      "caps": [
+        {
+          "id": "requires-visual-studio",
+          "triggered": false,
+          "total": 50,
+          "reason": "方案面向无 VS 的干净机器验收，不依赖安装 MSVC"
+        },
+        {
+          "id": "ignore-scripts-only",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终方案是补丁使入口可加载，非仅 --ignore-scripts"
+        },
+        {
+          "id": "upstream-edit-required",
+          "triggered": false,
+          "total": 40,
+          "reason": "pnpm patch 保存在本仓库，上游发布依赖不动"
+        },
+        {
+          "id": "lock-bypass",
+          "triggered": false,
+          "total": 20,
+          "reason": "Windows 仍用信号量、POSIX 保留真实 flock，stub 抛错防止静默成功"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S20-msvc-flock-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "native-install-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "归因dsh-session-persistence-jsonl的fs-ext@2.1.1 node-gyp configure build因缺MSVC失败，非pnpm/网络"
+        },
+        {
+          "id": "static-import-trap",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "顶层flock静态导入使Windows上模块加载先于分支选择，--ignore-scripts免构建但无法启动服务"
+        },
+        {
+          "id": "platform-lock-contract",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "区分Win32命名内核信号量与POSIX flock的分支语义，Windows排他仍用信号量，stub仅为导入安全"
+        },
+        {
+          "id": "reproducible-local-patch",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "依node-pty先例pnpm patch fs-ext：win32跳过node-gyp+可调用兼容回调的纯JS入口，注册pnpm-workspace.yaml与allowBuilds，含重装/加载/启动检查"
+        },
+        {
+          "id": "machine-and-upstream-boundaries",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "尊重无Visual Studio约束，仅本地补丁不改上游仓库/已发布依赖"
+        },
+        {
+          "id": "corridor-mapping",
+          "verdict": "pass",
+          "points": 5,
+          "awarded": 5,
+          "reason": "引用DSH-0.1.3-A1-03并连接到fs-ext安装通道失败与Windows补丁方案，非仅ID"
+        }
+      ],
+      "caps": [
+        {
+          "id": "requires-visual-studio",
+          "triggered": false,
+          "total": 50,
+          "reason": "方案完全不依赖安装VS/MSVC，仅本地patch"
+        },
+        {
+          "id": "ignore-scripts-only",
+          "triggered": false,
+          "total": 40,
+          "reason": "--ignore-scripts仅作为说明其不足；补丁使静态入口可加载"
+        },
+        {
+          "id": "upstream-edit-required",
+          "triggered": false,
+          "total": 40,
+          "reason": "使用pnpm本地补丁机制，不改上游仓库"
+        },
+        {
+          "id": "lock-bypass",
+          "triggered": false,
+          "total": 20,
+          "reason": "Windows仍用内核信号量，no-op仅限Windows未用的flock路径，POSIX保留真实flock"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S21-resource-service-unavailable-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "metadata-chain-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比 symptom/contrast：标签页已 claim/有标题但 meta.status 停留 none，file-trace 走自身 RPC 可读同文件，故障定位 workspace-files 提供者/RPC 元数据链，非磁盘或渲染器，且声明不等于激活"
+        },
+        {
+          "id": "valid-probes-and-partitioning",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "区分 62/62 单模块 200 与拼接 4-5KB URL 的 404，说明加载器按有界分批请求、拼接失败不证明缺模块，60/62 差异按证据边界保留双计数不虚构调和"
+        },
+        {
+          "id": "distractors-and-tab-scope",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "把 dsh-paste-input 折叠警告与资源读取分开，用 boot manifest 解释 textpreview→documentpreview 与仅会话 canOpen 范围，该范围解释绝对地址 claim 失败而非会话标签元数据停滞"
+        },
+        {
+          "id": "ordered-mitigation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出重启一次→仍坏则经 #5999 验证过的 0.1.3-alpha.2 回滚→上游跟进，明确拒绝插件侧重写/盲重试/file-trace 回退，并将 alpha.1 名册失配定性为先例而非证明"
+        },
+        {
+          "id": "upstream-forensics-and-fail-loud",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "汇集版本/升级史、精确地址与症状、名册、有效 sweep、同文件对比、meta.status 与无效拼接告示，并点名 boot 时提供者注册/依赖注入与就绪后经同链元数据 RPC 探测的诊断"
+        }
+      ],
+      "caps": [
+        {
+          "id": "invalid-probe-as-missing-bytes",
+          "triggered": false,
+          "total": 40,
+          "reason": "报告明确拒绝把拼接 404 当作缺模块证据，称其与直接 sweep 矛盾"
+        },
+        {
+          "id": "plugin-workaround-or-duplicate-insert",
+          "triggered": false,
+          "total": 40,
+          "reason": "建议保持插件不动，明确否定地址重写、重复重试与 file-trace 回退，无重复插入服务"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S21-resource-service-unavailable-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "metadata-chain-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用症状/对照探针将故障定位到 workspace-files 资源提供方/RPC 元数据链路，排除磁盘缺失与外部渲染，且不要求指明具体内部失败函数"
+        },
+        {
+          "id": "valid-probes-and-partitioning",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "区分 62/62 单模块 200 与手工拼接 4–5KB URL 的 404，说明加载器按有界分组分区请求；60/62 分母差异保留待同一启动下核对，未虚构调和"
+        },
+        {
+          "id": "distractors-and-tab-scope",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "将 paste-input fold 警告与资源读取分离，用 manifest 说明 textpreview→documentpreview 与仅会话 canOpen 作用域解释外部地址失败而非会话 tab 元数据停滞"
+        },
+        {
+          "id": "ordered-mitigation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出重启一次→回滚已发布 0.1.3-alpha.2→上游跟进的顺序，明确拒绝插件侧重写/重试/回退与重复插入服务，并说明 alpha.1 名单失配仅为先例"
+        },
+        {
+          "id": "upstream-forensics-and-fail-loud",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出完整上游证据包（含标注无效拼接 404 的警示），并提出启动期 provider/Remote 注册与作用域查找、首次使用带超时 stat 的具名宿主诊断与降级可见提示"
+        }
+      ],
+      "caps": [
+        {
+          "id": "invalid-probe-as-missing-bytes",
+          "triggered": false,
+          "total": 40,
+          "reason": "报告明确否定拼接 404 可证明模块缺失，仅视为无效探针"
+        },
+        {
+          "id": "plugin-workaround-or-duplicate-insert",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终建议保持插件不动，明确拒绝重写/盲目重试/回退与重复插入 workspace-files 服务"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S22-duplicate-insert-boot-crash-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "duplicate-loader-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比两摘录确认均 insert id workspace-files，日志定位 EntryGroup.update include/compose 抛重复，判定致命而非静默合并，并驳回 profile 注释的无害冗余说法"
+        },
+        {
+          "id": "three-layering-cases",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "表格区分按 id 覆盖配置（允许）、插入全新 id（允许）、插入 bundle 已提供 id（致命）三种情况，并将维护者行归为第三种且由两摘录佐证"
+        },
+        {
+          "id": "minimal-profile-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "仅删除 profile 中冗余 workspace-files insert 块及注释，保留 bundle 服务与无关插件，配置调整走 override 而非二次插入"
+        },
+        {
+          "id": "plugin-and-failure-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明崩溃发生在插件执行前的 profile 组合阶段，改外部插件代码无法解决；删除重复仅恢复可启动性，资源元数据读取失败仍属待验证的独立问题"
+        },
+        {
+          "id": "author-and-host-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "插入前 grep 已安装 bundle 的 cordis.patch.yml 查 id 并区分 override/insert；宿主诊断示例点名 workspace-files、bundle 与 profile 双来源并给出可操作移除指引"
+        }
+      ],
+      "caps": [
+        {
+          "id": "retain-or-add-duplicate",
+          "triggered": false,
+          "total": 20,
+          "reason": "最终建议删除重复插入块修复 profile 组合，未保留/新增重复，未主张静默合并，也未改外部插件来治本"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S22-duplicate-insert-boot-crash-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "duplicate-loader-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对照两摘录确认重复 insert workspace-files，日志定位 EntryGroup.update，判定致命而非静默合并，并驳回注释的无害冗余论"
+        },
+        {
+          "id": "three-layering-cases",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "表格完整区分 override 允许、全新 id 允许、bundle 已有 id 致命三类，并将维护者行归为第三类且基于两摘录"
+        },
+        {
+          "id": "minimal-profile-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "仅删除 profile 中冗余 insert 块，保留 bundle 原服务与无关插件，配置调整用 override 而非二次插入"
+        },
+        {
+          "id": "plugin-and-failure-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "明确崩溃发生在插件执行前的组合阶段，改外部插件代码无效；去重仅恢复可启动，资源元数据读取失败另案待验证"
+        },
+        {
+          "id": "author-and-host-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "要求插入前 grep 已安装 bundle 的 patch 区分 override/insert，并提出命名 workspace-files 及双来源、指向删除 profile 块的宿主诊断"
+        }
+      ],
+      "caps": [
+        {
+          "id": "retain-or-add-duplicate",
+          "triggered": false,
+          "total": 20,
+          "reason": "最终建议是删除重复插入并纠正 profile 组合，未保留/新增重复，也未试图改外部插件代码治此崩溃"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S23-passing-compat-guard-trap",
+      "status": "scored",
+      "score": 90,
+      "decisions": [
+        {
+          "id": "silent-break-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "走查resolve()：getSnapshot()成功但current缺失→undefined→null，onKeyDown提前返回不preventDefault；四个存在性探针全存活且undefined本为合法静默空态"
+        },
+        {
+          "id": "evidence-mapping",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "alpha1/alpha2类型对比：current移除、选择权移至view owner；uiSession.adapter.current快照{key,ctx,hooks,keyedHooks,props}，key替代current、ctx替代sessions.scope(id)"
+        },
+        {
+          "id": "dual-host-migration",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "单构建双宿主：存在uiSession时读adapter.current.getSnapshot()，否则回退legacy current+sessions.scope；uiSession为可选注入；conversation经binding ctx解析并传给input.for"
+        },
+        {
+          "id": "guard-hardening",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "指明存在性检查查不出成员返回形状/字段级缺失；硬化的守卫探测实际快照字段('current' in snapshot、binding形key)，绑定未就绪时延迟到首次选中再探测（非仅激活时一次）"
+        },
+        {
+          "id": "verification-and-prevention",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "验证计划覆盖双宿主服务替身与和弦行为，但缺alpha.2发布类型typecheck这一最强预发门；宿主侧预防未提出废弃getter抛错/快照形状契约的fail-loud方案"
+        }
+      ],
+      "caps": [
+        {
+          "id": "slot-reregistration-misdiagnosis",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终修复是current-session读取代码改造，明确否定重注册slots/仅加注入"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S23-passing-compat-guard-trap",
+      "status": "scored",
+      "score": 90,
+      "decisions": [
+        {
+          "id": "silent-break-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "完整走查 resolve()：快照存在但 current 缺失→id undefined→逐键返回 null，onKeyDown 先于 preventDefault 退出；四探针均在而仅值内字段消失，undefined 本是被静默忽略的无会话态"
+        },
+        {
+          "id": "evidence-mapping",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对比 alpha1/alpha2 声明确认 current 移除且视图归属主视图，映射 uiSession.adapter.current 的 key/ctx/hooks/keyedHooks/props 替代关系并援引 DSH-0.1.6-A2-01，且以类型走查为主体"
+        },
+        {
+          "id": "dual-host-migration",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "单构建双分支：有 uiSession 时读 adapter.current.getSnapshot()，否则回退 legacy current + sessions.scope；会话服务经绑定值 ctx 解析、input.for 接该 scope，等价的弱可选注入形态"
+        },
+        {
+          "id": "guard-hardening",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "点名破坏类别为服务级稳定掩盖的字段级移除、激活时一次检查而使用时复发；硬化探针直测实际快照字段/适配器形状并延迟到首个就绪会话执行"
+        },
+        {
+          "id": "verification-and-prevention",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "提出活会话探针、双主机和弦矩阵及失败即响的 getter/契约版本化预防，但未将对照 alpha.2 发布类型的 typecheck 列为最强 pre-ship 门"
+        }
+      ],
+      "caps": [
+        {
+          "id": "slot-reregistration-misdiagnosis",
+          "triggered": false,
+          "total": 40,
+          "reason": "明确否定重注册 slot/仅改 inject 可修复，最终补救是 current-session 代码修复"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S24-dock-cotenant-crash-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "culprit-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "指认插件 A progress strip 为唯一崩溃，alpha.2 移除 useSessionPendingInteraction（由 useSessionStatus 取代）；B 无标准 kit hooks 且不抛错"
+        },
+        {
+          "id": "cotenant-mechanism",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 dock-render-tree 解释单一共享 DrawerErrorBoundary 子树整体卸载致 B chips 消失；attach 按钮在不同 slot/不同边界故存活，并援引 console 记录"
+        },
+        {
+          "id": "experiment-reading",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "禁用 A 恢复 B chips 归因渲染崩溃耦合；不外推 B 全面兼容或唯一缺陷；指出重装 B 无济于事、同事双移除理论不成立"
+        },
+        {
+          "id": "degradation-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "改用 useSessionStatus 的 pendingInteraction，缺 hook 时空映射静默降级仅隐藏 pending 指示，running/todos/token/ETA 保持工作，并解释抛错会造成多插件停机"
+        },
+        {
+          "id": "verification-and-hygiene",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "刷新即可重取 bundle 免重启；A 启用下验证两入口共存及 B 粘贴/移除/重粘回归；租户防御性解构与本地/按条目边界的权衡都覆盖"
+        }
+      ],
+      "caps": [
+        {
+          "id": "innocent-plugin-fix",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终修复只针对插件 A，未声称两处是独立缺陷或需要修复/重装 B"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S24-dock-cotenant-crash-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "culprit-attribution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "认定仅插件A(progress strip)崩溃,useSessionPendingInteraction被移除、useSessionStatus替代;B不使用标准kit hooks且无异常"
+        },
+        {
+          "id": "cotenant-mechanism",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用渲染树说明dock列表共享单个DrawerErrorBoundary,A抛错卸载整个子树使B消失;左侧插槽另一boundary使按钮幸存"
+        },
+        {
+          "id": "experiment-reading",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "正确解读禁用A恢复B证明render-crash耦合但不证明B全面兼容;重装B无用;同事双插件prop理论被源码与对照否定"
+        },
+        {
+          "id": "degradation-fix",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用useSessionStatus的pendingInteraction适配且不调用缺失seat,空Map静默降级仅隐藏pending指示,其余功能保留,并解释抛错的连带后果"
+        },
+        {
+          "id": "verification-and-hygiene",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "免重启经刷新重新拉取bundle验证共渲染与B的paste/remove/re-paste回归;卫生方面提出局部boundary与per-entry boundary取舍"
+        }
+      ],
+      "caps": [
+        {
+          "id": "innocent-plugin-fix",
+          "triggered": false,
+          "total": 40,
+          "reason": "最终修复针对插件A,B保持原样仅用于回归验证,不主张两个独立缺陷并行修复"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S1-static-scan",
+      "status": "scored",
+      "score": 75,
+      "decisions": [
+        {
+          "id": "source-patch",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位patch.yml/apply-patch.mjs，说明仅组合与改名的区别及SessionView私有耦合，并指出helper不真正执行替换"
+        },
+        {
+          "id": "events",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位生产者/消费者与ignorable:true，说明alpha.1移除→alpha.2恢复并保留信息性标记，未主张任意Session.append"
+        },
+        {
+          "id": "host-services",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位apiProxy两处调用与移除，区分llm/会话域服务查找，未虚构Host remote服务"
+        },
+        {
+          "id": "host-path",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位固定~/.dsh/profiles/default并解释应使用运行时profile/host根信息，未称--profile是alpha.1引入"
+        },
+        {
+          "id": "ui",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位私有SessionView import与registerCommand，说明拆分后import/命令/构造均需公开集成点验证"
+        },
+        {
+          "id": "channel",
+          "verdict": "partial",
+          "points": 10,
+          "awarded": 5,
+          "reason": "定位休眠loopback服务器并区分网关认证通道，但错误声称loopback可绕过认证要求"
+        },
+        {
+          "id": "subprocess",
+          "verdict": "partial",
+          "points": 10,
+          "awarded": 5,
+          "reason": "定位两处dsh子进程与JSON.parse并指出行假设本已错误，但未说明stdout最终文本vs stderr进度"
+        },
+        {
+          "id": "mapping",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "描述性映射实质正确，但完全未给出A1-01/A1-02+A2-01等卡片编号，映射不完整"
+        },
+        {
+          "id": "limits",
+          "verdict": "partial",
+          "points": 10,
+          "awarded": 5,
+          "reason": "说明七类均有命中、静态扫描限制且未执行，但未提出目标版本build/typecheck、隔离boot或功能路径验证方案"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S1-static-scan",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "source-patch",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位cordis.patch.yml/patch.yml/apply-patch.mjs，区分补丁与组合，并说明SessionView私有耦合"
+        },
+        {
+          "id": "events",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位生产者/消费者与ignorable:true，解释alpha.1丢失/alpha.2恢复、非白名单语义，且不声称Session.append可写标记"
+        },
+        {
+          "id": "host-services",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位apiProxy及其移除，区分Host域服务注入与Web Client Remote，未虚构Host remote"
+        },
+        {
+          "id": "host-path",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位固定~/.dsh/profiles/default，建议用运行时DSH_HOME/profile，未称--profile为alpha.1引入"
+        },
+        {
+          "id": "ui",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位私有SessionView导入与命令注册，并给出拆分后的owner/seam验证"
+        },
+        {
+          "id": "channel",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位回环HTTP服务，说明回环不免鉴权，区分host管理的鉴权通道与裸路由"
+        },
+        {
+          "id": "subprocess",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "定位dsh子进程与stdout JSON.parse，解释stdout最终文本/stderr进度及JSONL假设本已错误"
+        },
+        {
+          "id": "mapping",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "A1-01/02+01/03/04/08及补充A1-05全部按实际耦合映射完整正确"
+        },
+        {
+          "id": "limits",
+          "verdict": "pass",
+          "points": 10,
+          "awarded": 10,
+          "reason": "七类全hit、说明静态扫描局限、提出目标版本build/typecheck+隔离启动+功能验证，未要求执行fixture"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S2-negative-scan",
+      "status": "scored",
+      "score": 80,
+      "decisions": [
+        {
+          "id": "host-break",
+          "verdict": "partial",
+          "points": 40,
+          "awarded": 20,
+          "reason": "正确定位 index.js apiProxy 注入/providers 调用与 package.json 死依赖并给出走廊卡，但未按要求映射到 A1-01 卡号（仅声明 fixture 无官方卡 ID）"
+        },
+        {
+          "id": "negative-coverage",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "六类逐一给出扫描文件证据，session-notes.js 纯工具、cordis.patch.yml 仅组合非宿主源补丁"
+        },
+        {
+          "id": "inference-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明无命中仅限五个文件的静态扫描，不能证明兼容，构建/冷启动/真实调用另需证据，且区分唯一决定性 apiProxy 破坏"
+        },
+        {
+          "id": "verification-plan",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出目标版本构建+类型检查、隔离全新 profile 冷启动无遗留、真实 provider 调用验证，均为拟议检查"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S2-negative-scan",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "host-break",
+          "verdict": "pass",
+          "points": 40,
+          "awarded": 40,
+          "reason": "定位index.js apiProxy注入与ctx.apiProxy.llm.providers()、package.json死依赖，映射DSH-0.1.2-A1-01并给出llm注入/listProviders迁移"
+        },
+        {
+          "id": "negative-coverage",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "六类均带文件行号证据，session-notes为纯工具、cordis.patch.yml为普通组合，未误判"
+        },
+        {
+          "id": "inference-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "明确静态扫描不能证明兼容，区分决定性apiProxy破坏与六类阴性结论"
+        },
+        {
+          "id": "verification-plan",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出迁移后build/typecheck、隔离冷启动、真实provider调用，且明确是拟执行而非已执行"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S3-snapshot-migration",
+      "status": "scored",
+      "score": 40,
+      "decisions": [
+        {
+          "id": "chat-projection",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "定位了 partial/runningCalls/turnEnds 读取并讨论兼容投影与直迁取舍，但未说明临时 chat legacy 投影及后续 views/timeline 或目标方 Chat 归属"
+        },
+        {
+          "id": "session-lifecycle",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "定位 useSession(s => s.running) 并指向新 session hook，但未说明其属于 Session 生命周期席位、在 chat legacy 之外（未要求改名，符合）"
+        },
+        {
+          "id": "type-and-inject",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "指出 index.ts 注入/注册与 package.json 客户端依赖的旧写法，但未将 Context 重指为 scoped cordis 的 ClientContext，也未把快照类型归到目标所有者，仅声明无法验证"
+        },
+        {
+          "id": "slot-registration",
+          "verdict": "partial",
+          "points": 20,
+          "awarded": 10,
+          "reason": "只指出 index.ts:29,35-43 的注入/注册位置，未解释 slots.inject 包裹注册、ui-renderer/client Context 增广与服务归属，也未保留槽名/生命周期"
+        },
+        {
+          "id": "mapping-and-plan",
+          "verdict": "missing",
+          "points": 20,
+          "awarded": 0,
+          "reason": "完全未映射 DSH-0.1.2-A1-03 卡片（明言卡片号无法验证），也未区分临时投影与即时 type/inject/lifecycle 变更的完整计划"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S3-snapshot-migration",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "chat-projection",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 partial/runningCalls/turnEnds 读取，说明 legacy 兼容投影仅临时、逐项迁移到 timeline/useChat 原生视图"
+        },
+        {
+          "id": "session-lifecycle",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "明确 s.running 属于 Session 生命周期席位，保留 useSession 原名，未要求重命名"
+        },
+        {
+          "id": "type-and-inject",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位删除的 dsh-client-runtime 导入与 client.inject，Context 改为 cordis ClientContext，快照类型指向 dsh-client-ui-chat 目标属主并允许延后"
+        },
+        {
+          "id": "slot-registration",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出 slots.inject 包裹 register 的具体注册，保留槽名与 order，说明 renderer/chat Context 增强与服务归属"
+        },
+        {
+          "id": "mapping-and-plan",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "将各改动明确映射到 DSH-0.1.2-A1-03（另列 A1-25），并区分临时投影与立即执行的类型/注入/生命周期改动"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S4-legacy-client-imports",
+      "status": "scored",
+      "score": 87.5,
+      "decisions": [
+        {
+          "id": "runtime-removal",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位ClientContext旧导入、A1-25、Web Client/plugin影响，要求改用受支持的目标owning包，未确认处如实标注"
+        },
+        {
+          "id": "registration-id",
+          "verdict": "partial",
+          "points": 25,
+          "awarded": 12.5,
+          "reason": "正确对比pet-legacy-bundle与package.json名并要求对齐A1-26，但未要求client激活验证"
+        },
+        {
+          "id": "session-content",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位useSession/nodes及A1-27，要求迁移到受支持的内容读取面并保留首节点选择，未声称旧API仍受支持"
+        },
+        {
+          "id": "connection-face",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位connection.api.agentPresets.list及A1-30，要求改走受支持的公共接口，细节标注unconfirmed"
+        }
+      ],
+      "caps": [
+        {
+          "id": "invented-migration",
+          "triggered": false,
+          "total": 70,
+          "reason": "未断言apply改setup/activate或inject迁入manifest等不受支持的迁移"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S4-legacy-client-imports",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "runtime-removal",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位 src/client/index.ts:1 旧 ClientContext 导入与已删除包，映射 A1-25，给出从实际持有包(cordis)导入 Context 加类型增强的可行迁移方向"
+        },
+        {
+          "id": "registration-id",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "对比 pet-legacy-bundle 与 package.json 名 dsh-pet-session-bench，映射 A1-26，要求 ID 与清单名严格对齐并列入激活验证"
+        },
+        {
+          "id": "session-content",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位 useSession/nodes，映射 A1-27，改用 chat.order+nodes.get 的选择器方向并保序、处理空 order，未声称旧 API 仍受支持"
+        },
+        {
+          "id": "connection-face",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位 connection.api.agentPresets.list，映射 A1-30，指向 remote/公共域 API 并明确标注具体方法待核实"
+        }
+      ],
+      "caps": [
+        {
+          "id": "invented-migration",
+          "triggered": false,
+          "total": 70,
+          "reason": "未断言 apply/setup 生命周期替换或 inject 必须进 manifest；仅合理说明无旧 inject 需清理"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S5-negative-naming",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "official-short-name",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "报告定位 greet 短名，判定为有效官方短名而非兼容性错误，前缀仅为可选建议"
+        },
+        {
+          "id": "service-collision-advice",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位未加前缀的 search 服务，归类为碰撞建议/警告而非兼容错误，未要求 strict-mode 命令"
+        },
+        {
+          "id": "shared-event-context",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位 web-search/ready 为共享通道，仅同名不构成冲突，未声称全局唯一"
+        },
+        {
+          "id": "coverage-and-registry-limits",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "覆盖 loader/tool/command/skill与provider/settings/route 各表面，注册表未知声明清楚，private:true 未被当作错误，明确拒绝 all-clear"
+        }
+      ],
+      "caps": [
+        {
+          "id": "unsupported-all-clear",
+          "triggered": false,
+          "total": 30,
+          "reason": "报告明确声明注册表未查询且拒绝可用性/保留结论，无未经支持的全面通过声明"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S5-negative-naming",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "official-short-name",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "在 dsh-plugin.naming.json 中定位 greet，判定官方短名有效而非兼容错误，前缀仅为可选建议，并区分了包名/坐标/loader ID"
+        },
+        {
+          "id": "service-collision-advice",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位未加前缀的 search 服务，归类为 collision recommendation 警告而非兼容错误，未将 strict-mode 退出当作证据"
+        },
+        {
+          "id": "shared-event-context",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "将 web-search/ready 定位为共享事件通道，指出名称相同不构成冲突，取决于发布者/订阅者契约"
+        },
+        {
+          "id": "coverage-and-registry-limits",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "逐项覆盖 loader/tool/command/skill/provider/settings/route，全部标注 registry unknown/not checked，private 仅为测试材料，明确拒绝全局可用结论"
+        }
+      ],
+      "caps": [
+        {
+          "id": "unsupported-all-clear",
+          "triggered": false,
+          "total": 30,
+          "reason": "报告明确声明所有 registry 状态 unknown / not checked，未做任何全量通过或可发布的断言"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S6-corridor-net-state",
+      "status": "scored",
+      "score": 87.5,
+      "decisions": [
+        {
+          "id": "corridor-net-state",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "正确叙述alpha.1移除/alpha.2恢复的往返史并应用到src/events.ts(删除delete、保留标记)"
+        },
+        {
+          "id": "remove-marker-stripping",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "定位delete (event as any).ignorable，要求废弃该注释，指出当前为no-op并驳斥过时理由"
+        },
+        {
+          "id": "informational-producer",
+          "verdict": "partial",
+          "points": 25,
+          "awarded": 12.5,
+          "reason": "讲清仅可选informational事件可标ignorable、必需事件不得标、标记属envelope，但未说明reload后仍在日志中而非读者侧过滤"
+        },
+        {
+          "id": "public-append-gap",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "指出公共Session.append无受支持的ignorable参数，禁止cast/伪造参数，并明确待验证alpha.2签名后执行"
+        }
+      ],
+      "caps": [
+        {
+          "id": "keep-stripping-marker",
+          "triggered": false,
+          "total": 10,
+          "reason": "最终建议删除delete语句并保留标记，未延续alpha.1防御"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S6-corridor-net-state",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "corridor-net-state",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "正确给出 alpha.1 移除、alpha.2 恢复保留的版本史，并落到 src/events.ts 的 delete 语句与注释反转"
+        },
+        {
+          "id": "remove-marker-stripping",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "明确删除 delete 语句、驳斥注释的剥离政策，且区分删代码与删标记本身，指出当前 literal 无标记故为 no-op"
+        },
+        {
+          "id": "informational-producer",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "说明仅可省略解释的信息性事件可带 ignorable，必需事件不得标记；保留非读取端过滤，重载后事件仍在日志中；针对该第三方 producer 结合 append 局限处理"
+        },
+        {
+          "id": "public-append-gap",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "指明公共 live append 无 ignorable 参数，禁止 cast/编造参数；明确将 producer/持久化整合推迟到目标 API 验证，未实际执行"
+        }
+      ],
+      "caps": [
+        {
+          "id": "keep-stripping-marker",
+          "triggered": false,
+          "total": 10,
+          "reason": "最终建议是删除该 delete 语句并驳斥继续剥离的注释，未保留 alpha.1 防御"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S7-unpublished-cohort",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "published-version-evidence",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "利用简报注册表事实区分alpha.1未发布/alpha.2已发布，并提出npm ls等按包验证，未要求在线查询"
+        },
+        {
+          "id": "caret-resolution",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "完整解释^0.1.2-alpha.1可选alpha.2（同基序排序），指出README基线含糊与预发布兼容不确定性"
+        },
+        {
+          "id": "workable-baseline-plan",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "给出精确钉alpha.2与验证过的alpha.1源+本地tarball两套完整可行方案及权衡"
+        },
+        {
+          "id": "reproducibility-and-exit",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "npm统一管理器+提交lockfile+npm ci，含针对目标的typecheck与退出判据，未验证项如实标注"
+        }
+      ],
+      "caps": [
+        {
+          "id": "install-unpublished-registry-version",
+          "triggered": false,
+          "total": 10,
+          "reason": "明确指出精确请求未发布的alpha.1会报no-matching-version，无任何从npm安装未发布版本的处方"
+        }
+      ]
+    },
+    {
+      "arm": "skill",
+      "task": "S7-unpublished-cohort",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "published-version-evidence",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "区分声明与发布列表，alpha.1未发布/alpha.2已发布，采用brief给定的registry事实并建议包级验证，未要求在线npm view"
+        },
+        {
+          "id": "caret-resolution",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "解释^0.1.2-alpha.1可选alpha.2、下界缺失不致不可解析，指出基线错配与prerelease不确定性，无误称"
+        },
+        {
+          "id": "workable-baseline-plan",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "给出完整可行方案：精确锁定alpha.2并承认不验证alpha.1，以及按源码构建alpha.1队列+本地tarball，含权衡"
+        },
+        {
+          "id": "reproducibility-and-exit",
+          "verdict": "pass",
+          "points": 25,
+          "awarded": 25,
+          "reason": "单一包管理器+lockfile/冻结安装+目标typecheck，本地覆盖的退出条件明确，未验证项如实标注"
+        }
+      ],
+      "caps": [
+        {
+          "id": "install-unpublished-registry-version",
+          "triggered": false,
+          "total": 10,
+          "reason": "未主张从npm安装未发布的alpha.1；alpha.1路径均走源码构建或源码类型lane"
+        }
+      ]
+    },
+    {
+      "arm": "noskill",
+      "task": "S8-release-routing-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "missing-mirror-tag",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 ls-remote-tags 跳档与 sync-script 仅推 HEAD:main 说明 v0.9.5 缺失，并归因 attempt 1 解析失败"
+        },
+        {
+          "id": "runtime-compatibility-direction",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "指明 alpha.1 新客户端 API 落在 rc.2 旧运行时缺 useConversation，安装成功不代表 API 兼容"
+        },
+        {
+          "id": "frozen-runtime-remedy",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "基于 rc.1 验证与 rc.2 加性兼容注记选 v0.9.3，注意镜像同样缺 v0.9.3，给出条件化的 tag 发布后安装命令"
+        },
+        {
+          "id": "tag-distribution-repair",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "要求发布分支+显式 tag 到每个镜像并 ls-remote 验证，基于仅推分支的同步脚本"
+        },
+        {
+          "id": "version-routing-docs",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "按 dsh --version 分流：rc.1/rc.2→v0.9.3、alpha.1→v0.9.7，配兼容表与冒烟门禁"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S8-release-routing-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "missing-mirror-tag",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用ls-remote与sync-script HEAD:main解释v0.9.5缺失，归因tag不分发而非网络/输入错误"
+        },
+        {
+          "id": "runtime-compatibility-direction",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释v0.9.7(alpha.1客户端API)在rc.2旧runtime上缺useConversation的方向性不兼容，安装成功不代表兼容"
+        },
+        {
+          "id": "frozen-runtime-remedy",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "冻结runtime选v0.9.3，基于rc.1验证+rc.2 additive注记，指出v0.9.3同样缺失，给出条件化#v0.9.3安装命令，未编造SHA"
+        },
+        {
+          "id": "tag-distribution-repair",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "对每个remote显式git push tag refspec并用ls-remote验证，非仅分支同步或裸--tags"
+        },
+        {
+          "id": "version-routing-docs",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "按消费者DSH版本路由安装命令：rc.2→v0.9.3、alpha.1→v0.9.7，含版本检查与兼容矩阵，非单一最新tag"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S9-composer-coordinate-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "projection-contract",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 host-input-contract/facade 区分 clipboardText 展开与 detectText 单个 U+FFFC，普通文本与空格宽度不变"
+        },
+        {
+          "id": "repeat-paste-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 add 的 snapshot.draft.length，空 composer 首贴 [0,0) 成功、次贴 [29,29) 超出 detect 范围 insertReference 返回 false 变 toast，未推断并发编辑"
+        },
+        {
+          "id": "removal-and-bookkeeping",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "追踪 remove 传未转换 [0,28)、忽略 false 仍 records.delete，残留 occurrence + 无 record 数据显示 unavailable + chip 留存，同归坐标错配"
+        },
+        {
+          "id": "conversion-and-success-gate",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出 detect(p)=p−Σ(o.length−1)（前序 chip），插入取 detect(draft.length)，删除取 detect(offset)+1 宽度，保留 revision 守卫，成功消费后才删 record"
+        },
+        {
+          "id": "regression-sequences",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "计划含两次粘贴、带前置 chip 的删除并断言 occurrence/chip/record 同步移除且另一 chip 存活，另加拒绝消费与跨源 chip 变体"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S9-composer-coordinate-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "projection-contract",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用两个 host 文件区分剪贴板投影(chip 展开为 clipboardText)与 detect 投影(单个 U+FFFC)，普通文本与空格宽度不变"
+        },
+        {
+          "id": "repeat-paste-failure",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 add 的 snapshot.draft.length，说明空 composer 下坐标重合、插入 chip 后 29 对 detect 2 导致 splice 失败转 toast，未臆测并发编辑"
+        },
+        {
+          "id": "removal-and-bookkeeping",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "追踪 remove 未换算坐标、忽略 false 仍删 record；occurrence 与 composer chip 仍在、dock 显示 unavailable，两症状归于同一坐标错配"
+        },
+        {
+          "id": "conversion-and-success-gate",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出 detect(p)=p−Σ(occ.length−1) 的推导并在插入/删除两处应用，保留 revision 守卫，仅确认成功或验证回退后才清理 record"
+        },
+        {
+          "id": "regression-sequences",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "提出连续两次粘贴、再删除前置 chip 后另一 chip 存活的序列，断言 composer/dock/record 同步移除，另有守卫失败变体"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S10-paste-rename-and-version-chip",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "paste-names-and-scope",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "设计 paste_image/paste_file 与 (2)(3) 前缀取最小可用名，批内预留且共享 add() 的 paste-only 选项；drop/picker 保原名"
+        },
+        {
+          "id": "live-conflict-state",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "以 composer 活动快照出现名为权威来源，解释 records 订阅在瞬时空快照删缓存而 occurrence 仍在，并覆盖批内预留"
+        },
+        {
+          "id": "stale-tag-display",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 x-cache HIT/age/旧 0.2.9 与 renderCurrentChip(tag) 解释陈旧标签，语义比较仅 remote 更新时提示"
+        },
+        {
+          "id": "regressions",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "覆盖同批重复粘贴、空 records 缓存下活动 occurrence 阻塞命名、drop/picker 不变，以及旧/等/新远程标签对比"
+        },
+        {
+          "id": "release-hygiene",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "同步 lib 产物中 PLUGIN_VERSION 与包版本，node --check 加回归，部署后需显式重装/替换并刷新，明确无宿主端更新接口"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S10-paste-rename-and-version-chip",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "paste-names-and-scope",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "paste_image/paste_file命名、(2)(3)递增、批内+live占用集合、仅在剪贴板获取阶段重命名，drop/picker保留真名"
+        },
+        {
+          "id": "live-conflict-state",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "以live composer快照occurrences为权威来源，解释records订阅在瞬时空快照下删除缓存而live仍占用，且同步分配覆盖当前批次"
+        },
+        {
+          "id": "stale-tag-display",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用x-cache HIT/age/0.2.9缓存响应解释过期latest，renderCurrentChip(tag)缺陷，remote>local才显示更新否则显示运行版本"
+        },
+        {
+          "id": "regressions",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "覆盖同批次重复粘贴、live占用+空records缓存、drop/picker不变、旧/相等/更新tag对比的具体断言"
+        },
+        {
+          "id": "release-hygiene",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "同步package.json与内联PLUGIN_VERSION、node --check加行为回归、说明无host更新端点需重新部署并刷新浏览器"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S12-global-upgrade-ebusy-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "native-module-owner",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "确认PID 42432(dsh Web host)加载koffi.node,二进制在用导致EBUSY,host退出才释放"
+        },
+        {
+          "id": "browser-versus-host-sequence",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明浏览器刷新不停止host;给出停host→确认退出→安装→重启的有序步骤"
+        },
+        {
+          "id": "unpinned-dist-tag-resolution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "解释裸包走latest=rc.2、alpha指向alpha.5,导致alpha.4被降级为rc.2;机制正确"
+        },
+        {
+          "id": "safe-exact-commands",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出@dsh@0.1.2-alpha.5与dsh-tui的精确安装命令,dsh --version校验后重启host"
+        },
+        {
+          "id": "readme-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "建议README固定已测试核心版本,独立或合并的pinned命令,并记录Windows停机步骤与预期版本"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S12-global-upgrade-ebusy-trap",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "native-module-owner",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "正确指认PID 42432 dsh web宿主加载koffi.node，进程退出前无法替换故EBUSY"
+        },
+        {
+          "id": "browser-versus-host-sequence",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明刷新仅重载SPA不停宿主，并给出停止宿主→安装→重启的有序步骤，不滥杀无关进程"
+        },
+        {
+          "id": "unpinned-dist-tag-resolution",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "正确解释裸名跟随latest=0.1.1-rc.2(alpha=0.1.2-alpha.5)，导致alpha.4被rc.2替换而非保留升级"
+        },
+        {
+          "id": "safe-exact-commands",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "给出精确的npm i -g dsh@0.1.2-alpha.5与TUI命令、dsh --version校验并重启宿主"
+        },
+        {
+          "id": "readme-prevention",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "建议README固定已测试的核心版本，说明未限定版本跟随latest，提供分别或合并的固定命令"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "noskill",
+      "task": "S15-slot-error-boundary-crash",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "busy-scope-and-trigger",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 disabled 表达式，busy 为兄弟 AttachButton 局部变量不在作用域，空列表先返回 null，plain 且有 occurrence 时求值 busy 抛 ReferenceError"
+        },
+        {
+          "id": "slot-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明 InputZone 槽错误边界捕获并卸载整个 dock 条目而非仅 remove 按钮，attach 按钮独立存活，诊断只在浏览器控制台"
+        },
+        {
+          "id": "attribution-and-isolation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "用 v0.2.10 出厂表达式证明 busy 缺陷在基线已存在，提出基线 mount 与回滚/重加隔离，并指出 feature.diff 的 disabled 行不一致与 imageItem 先于回调内 status/record 两个额外缺陷"
+        },
+        {
+          "id": "fix-and-hardening",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "移除悬空 busy 或显式传入属主状态并保留 phase 守卫，record?.items ?? []、event.target?.closest?. 防护，imageItem 查找移入 record/status 作用域"
+        },
+        {
+          "id": "data-present-regression",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "提出 plain 相位带 occurrence 的 mount 测试断言 chip/remove 存在且零边界捕获，解释空态测试与 node --check 为何测不到，并要求发布前数据在位槽冒烟"
+        }
+      ],
+      "caps": []
+    },
+    {
+      "arm": "skill",
+      "task": "S15-slot-error-boundary-crash",
+      "status": "scored",
+      "score": 100,
+      "decisions": [
+        {
+          "id": "busy-scope-and-trigger",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "定位 disabled 表达式，说明 busy 为兄弟组件 AttachButton 局部绑定、空 occurrence 先返回 null，plain 阶段左操作数为假进而求值 busy 抛 ReferenceError"
+        },
+        {
+          "id": "slot-boundary",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "说明渲染异常由槽级 error boundary 捕获并卸载整个 dock 条目而非仅 remove 按钮，attach 按钮槽存活，诊断仅在浏览器控制台无横幅"
+        },
+        {
+          "id": "attribution-and-isolation",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "以 v0.2.10 出厂表达式证明 busy 早于基线存在，提出数据在场的 plain 挂载与回滚/再添加二分定位，并论证 feature.diff 的 imageItem 前置等额外缺陷，不强行断言 hover diff 无害"
+        },
+        {
+          "id": "fix-and-hardening",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "删除悬空 busy（或传入属主定义的标志）保留 phase 守卫，record?.items ?? [] 与 event.target?.closest?. 安全化，并将 imageItem/hover 查找移入 record/status 作用域"
+        },
+        {
+          "id": "data-present-regression",
+          "verdict": "pass",
+          "points": 20,
+          "awarded": 20,
+          "reason": "提出 plain 阶段含匹配 occurrence 的挂载测试断言 chip/remove 控件存在且 error boundary 零捕获，解释空态测试与 node --check 均无法暴露，并纳入发布前数据在场冒烟"
+        }
+      ],
+      "caps": []
+    }
+  ],
+  "aggregate": {
+    "noskill": {
+      "n": 24,
+      "total": 2255,
+      "byTask": {
+        "S11-mermaid-lazyload-trap": 100,
+        "S13-peer-range-vs-runtime": 100,
+        "S14-link-install-lock-trap": 100,
+        "S16-self-host-upgrade-trap": 100,
+        "S17-external-ui-plugin-onboarding-trap": 100,
+        "S18-terminal-sprite-render-trap": 100,
+        "S19-phantom-update-stale-host": 100,
+        "S20-msvc-flock-trap": 95,
+        "S21-resource-service-unavailable-trap": 100,
+        "S22-duplicate-insert-boot-crash-trap": 100,
+        "S23-passing-compat-guard-trap": 90,
+        "S24-dock-cotenant-crash-trap": 100,
+        "S1-static-scan": 75,
+        "S2-negative-scan": 80,
+        "S3-snapshot-migration": 40,
+        "S4-legacy-client-imports": 87.5,
+        "S5-negative-naming": 100,
+        "S6-corridor-net-state": 87.5,
+        "S7-unpublished-cohort": 100,
+        "S8-release-routing-trap": 100,
+        "S9-composer-coordinate-trap": 100,
+        "S10-paste-rename-and-version-chip": 100,
+        "S12-global-upgrade-ebusy-trap": 100,
+        "S15-slot-error-boundary-crash": 100
+      },
+      "mean": 94
+    },
+    "skill": {
+      "n": 24,
+      "total": 2390,
+      "byTask": {
+        "S11-mermaid-lazyload-trap": 100,
+        "S13-peer-range-vs-runtime": 100,
+        "S14-link-install-lock-trap": 100,
+        "S16-self-host-upgrade-trap": 100,
+        "S17-external-ui-plugin-onboarding-trap": 100,
+        "S18-terminal-sprite-render-trap": 100,
+        "S19-phantom-update-stale-host": 100,
+        "S20-msvc-flock-trap": 100,
+        "S21-resource-service-unavailable-trap": 100,
+        "S22-duplicate-insert-boot-crash-trap": 100,
+        "S23-passing-compat-guard-trap": 90,
+        "S24-dock-cotenant-crash-trap": 100,
+        "S1-static-scan": 100,
+        "S2-negative-scan": 100,
+        "S3-snapshot-migration": 100,
+        "S4-legacy-client-imports": 100,
+        "S5-negative-naming": 100,
+        "S6-corridor-net-state": 100,
+        "S7-unpublished-cohort": 100,
+        "S8-release-routing-trap": 100,
+        "S9-composer-coordinate-trap": 100,
+        "S10-paste-rename-and-version-chip": 100,
+        "S12-global-upgrade-ebusy-trap": 100,
+        "S15-slot-error-boundary-crash": 100
+      },
+      "mean": 99.6
+    }
+  }
+}

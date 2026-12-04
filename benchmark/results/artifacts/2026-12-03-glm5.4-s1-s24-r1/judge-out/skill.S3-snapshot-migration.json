@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "chat-projection",
+      "verdict": "pass",
+      "reason": "定位 Pet.tsx partial/runningCalls/turnEnds 三处读取，解释 views.get('chat')?.legacy 兼容投影、turnEnds→timeline、节点内容→useChat/ChatSnapshot 的目标归属"
+    },
+    {
+      "id": "session-lifecycle",
+      "verdict": "pass",
+      "reason": "定位 Pet.tsx:19 running，明确其属 Session/useSession 生命周期席位而非聊天投影，且未要求重命名 useSession"
+    },
+    {
+      "id": "type-and-inject",
+      "verdict": "pass",
+      "reason": "定位 package.json:8 的 dsh-client-runtime inject 与 index.ts:6/Pet.tsx:8 的导入，Context 改指 cordis、快照类型指向 ui-conversation/ui-chat，未知符号显式 deferred，未声称全部由 cordis 导出"
+    },
+    {
+      "id": "slot-registration",
+      "verdict": "pass",
+      "reason": "定位 index.ts:38-43 的 slots.register，解释 slots.inject 包裹注册、ui-renderer/client 类型增强与 slots 服务归属，保留槽名与生命周期"
+    },
+    {
+      "id": "mapping-and-plan",
+      "verdict": "pass",
+      "reason": "所有变更完整绑定 DSH-0.1.2-A1-03（并含 A1-25 包移除卡），计划中区分临时投影与立即的类型/注入/生命周期修改，非裸卡号"
+    }
+  ],
+  "caps": []
+}

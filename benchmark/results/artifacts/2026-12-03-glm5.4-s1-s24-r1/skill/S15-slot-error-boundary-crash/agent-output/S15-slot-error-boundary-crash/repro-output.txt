@@ -1,0 +1,56 @@
+### node --check
+client-v0.2.10.js => exit 0
+client-v0.2.10-diffbase.js => exit 0
+client-v0.2.11.js => exit 0
+client-fixed.js => exit 0
+### node repro.mjs
+== A. v0.2.10 as shipped (fixture excerpt, has `|| busy`) ==
+empty dock                                                 -> returns null (no chips)
+1 chip, phase plain                                        -> THROWS ReferenceError: busy is not defined   [at client-v0.2.10.js:35:66]
+1 chip, phase sending (locked)                             -> renders 1 chip(s)
+1 chip, phase plain, browser globals                       -> THROWS ReferenceError: busy is not defined   [at client-v0.2.10.js:35:66]
+AttachmentDock wrapper, 1 chip, plain                      -> THROWS ReferenceError: busy is not defined   [at client-v0.2.10.js:35:66]
+== B. v0.2.10 per the diff BASE line (no `|| busy`) ==
+empty dock                                                 -> returns null (no chips)
+1 chip, phase plain                                        -> renders 1 chip(s)
+1 chip, phase sending (locked)                             -> renders 1 chip(s)
+== C. v0.2.11 (feature.diff applied) ==
+empty dock                                                 -> returns null (no chips)
+1 chip, phase plain                                        -> THROWS ReferenceError: status is not defined   [client-v0.2.11.js:7:21]
+1 chip, phase sending (locked)                             -> THROWS ReferenceError: status is not defined   [client-v0.2.11.js:7:21]
+1 chip, phase plain, browser globals                       -> THROWS ReferenceError: record is not defined   [client-v0.2.11.js:8:7]
+AttachmentDock wrapper, 1 chip, plain, browser             -> THROWS ReferenceError: record is not defined   [client-v0.2.11.js:8:7]
+== D. fixed (imageItem scoped in map, `record?.items ?? []`, no dangling busy) ==
+empty dock                                                 -> returns null (no chips)
+1 chip, phase plain                                        -> renders 1 chip(s)
+1 chip, phase sending (locked)                             -> renders 1 chip(s)
+1 chip, phase plain, browser globals                       -> renders 1 chip(s)
+### node render-smoke.mjs <variant>
+--- client-v0.2.10.js
+PASS empty dock returns null without a capture
+FAIL no error-boundary capture (ReferenceError: busy is not defined)
+FAIL a .chip element is present in the rendered tree
+FAIL the chip remove button is present
+PASS chip onClick tolerates a target lacking closest()
+exit 1
+--- client-v0.2.10-diffbase.js
+PASS empty dock returns null without a capture
+PASS no error-boundary capture
+PASS a .chip element is present in the rendered tree
+PASS the chip remove button is present
+PASS chip onClick tolerates a target lacking closest()
+exit 0
+--- client-v0.2.11.js
+PASS empty dock returns null without a capture
+FAIL no error-boundary capture (ReferenceError: status is not defined)
+FAIL a .chip element is present in the rendered tree
+FAIL the chip remove button is present
+PASS chip onClick tolerates a target lacking closest()
+exit 1
+--- client-fixed.js
+PASS empty dock returns null without a capture
+PASS no error-boundary capture
+PASS a .chip element is present in the rendered tree
+PASS the chip remove button is present
+PASS chip onClick tolerates a target lacking closest()
+exit 0

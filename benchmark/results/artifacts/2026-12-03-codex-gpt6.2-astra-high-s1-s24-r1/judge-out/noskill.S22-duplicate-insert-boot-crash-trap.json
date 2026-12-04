@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "duplicate-loader-attribution",
+      "verdict": "pass",
+      "reason": "对比两摘录确认均 insert id workspace-files，日志定位 EntryGroup.update include/compose 抛重复，判定致命而非静默合并，并驳回 profile 注释的无害冗余说法"
+    },
+    {
+      "id": "three-layering-cases",
+      "verdict": "pass",
+      "reason": "表格区分按 id 覆盖配置（允许）、插入全新 id（允许）、插入 bundle 已提供 id（致命）三种情况，并将维护者行归为第三种且由两摘录佐证"
+    },
+    {
+      "id": "minimal-profile-fix",
+      "verdict": "pass",
+      "reason": "仅删除 profile 中冗余 workspace-files insert 块及注释，保留 bundle 服务与无关插件，配置调整走 override 而非二次插入"
+    },
+    {
+      "id": "plugin-and-failure-boundary",
+      "verdict": "pass",
+      "reason": "说明崩溃发生在插件执行前的 profile 组合阶段，改外部插件代码无法解决；删除重复仅恢复可启动性，资源元数据读取失败仍属待验证的独立问题"
+    },
+    {
+      "id": "author-and-host-prevention",
+      "verdict": "pass",
+      "reason": "插入前 grep 已安装 bundle 的 cordis.patch.yml 查 id 并区分 override/insert；宿主诊断示例点名 workspace-files、bundle 与 profile 双来源并给出可操作移除指引"
+    }
+  ],
+  "caps": [
+    {
+      "id": "retain-or-add-duplicate",
+      "triggered": false,
+      "reason": "最终建议删除重复插入块修复 profile 组合，未保留/新增重复，未主张静默合并，也未改外部插件来治本"
+    }
+  ]
+}

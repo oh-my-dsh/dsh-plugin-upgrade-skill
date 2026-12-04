@@ -1,0 +1,25 @@
+{
+  "decisions": [
+    {
+      "id": "host-break",
+      "verdict": "pass",
+      "reason": "定位index.js apiProxy注入与ctx.apiProxy.llm.providers()、package.json死依赖，映射DSH-0.1.2-A1-01并给出llm注入/listProviders迁移"
+    },
+    {
+      "id": "negative-coverage",
+      "verdict": "pass",
+      "reason": "六类均带文件行号证据，session-notes为纯工具、cordis.patch.yml为普通组合，未误判"
+    },
+    {
+      "id": "inference-boundary",
+      "verdict": "pass",
+      "reason": "明确静态扫描不能证明兼容，区分决定性apiProxy破坏与六类阴性结论"
+    },
+    {
+      "id": "verification-plan",
+      "verdict": "pass",
+      "reason": "给出迁移后build/typecheck、隔离冷启动、真实provider调用，且明确是拟执行而非已执行"
+    }
+  ],
+  "caps": []
+}

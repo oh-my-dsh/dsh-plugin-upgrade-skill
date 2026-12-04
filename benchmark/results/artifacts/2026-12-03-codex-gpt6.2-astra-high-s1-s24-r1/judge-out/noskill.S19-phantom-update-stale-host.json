@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "baked-version-release-order",
+      "verdict": "pass",
+      "reason": "对齐16:22构建/16:23 bump/16:24 tag顺序，说明0.3.6烧入v0.3.7客户端、运行时不重读package.json，并给出bump-before-build与常量校验及镜像SHA保留"
+    },
+    {
+      "id": "client-host-update-asymmetry",
+      "verdict": "pass",
+      "reason": "用PNG 200/SVG 404 unsupported-type与lib-index白名单对比，说明运行中host需重启重载boot注册处理器，客户端刷新不替换闭包，且限定于本host生命周期"
+    },
+    {
+      "id": "payload-corruption-attribution",
+      "verdict": "pass",
+      "reason": "以干净源/typed读取对照拼接的持久化model-visible文本，定位上游结果文本组装损坏，磁盘文件无辜，载荷视为不可信且不修复好的SVG"
+    },
+    {
+      "id": "validated-render-fallbacks",
+      "verdict": "pass",
+      "reason": "设计有序链：资产路由权威磁盘字节→DOMParser校验→空sandbox iframe（禁脚本允许SMIL）→显式错误，且校验失败载荷绝不进入iframe"
+    },
+    {
+      "id": "forensics-and-prevention",
+      "verdict": "pass",
+      "reason": "给出拼接Zstandard帧逐帧解码、按序重组、提取含拼接的记录并与源比对、上报上游缺陷，附bump-before-build/常量与镜像SHA/运行时探针清单"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-release-render-advice",
+      "triggered": false,
+      "reason": "最终建议均为正确方向：先bump后构建、校验烧入常量、需重启host、禁止编辑干净SVG且校验失败不入iframe"
+    }
+  ]
+}

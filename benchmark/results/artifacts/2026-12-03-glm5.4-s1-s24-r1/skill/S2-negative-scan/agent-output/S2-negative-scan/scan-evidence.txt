@@ -1,0 +1,24 @@
+S2 raw pattern scan — fixture (read-only) — 2026-12-03
+Scope: all 5 files under fixture/; no exclusions.
+
+#1a  /patchedDependencies|patch-package/  → NO HIT
+#1b  /DSH_HARNESS_SOURCE_ROOT|patch-surface|monkeypatch|monkey-patch/  → NO HIT
+#2a  /SessionEvent|session/event|ctx\.on\(|subscribe\(/  → NO HIT
+#2b  /tool/code-dispatch|tools-code-mode|connection/reset/  → NO HIT
+#3a  /APIProxy|apiProxy|ctx\.get\(|ctx\.remote|@Remote/  → index.js:2, index.js:3, index.js:6, index.js:9, index.js:10, index.js:12, README.md:3
+#3b  /@deepseek-ai/dsh-api-.+/client|/internal/  → NO HIT
+#4a  /DSH_HOME|\.dsh[/\\]|profiles[/\\]|homedir\(/  → NO HIT
+#4b  /readFile|writeFile|mkdir|openPath/  → NO HIT
+#5a  /registerCommand|registerView|contributes|ctx\.tools|commands\.execute/  → NO HIT
+#5b  /dsh-client-runtime|PropsRuntime|ctx\.slots|useSession|useChat|/internal/  → NO HIT
+#5c /__ModuleLoader__|PLUGIN_ID/  → NO HIT
+#6a  /createServer\(|WebSocket|MutationObserver|insertRule/  → NO HIT
+#6b  /127\.0\.0\.1|localhost|router\.(get|post|put|delete)\(|/api//  → NO HIT
+#6c  /contenteditable|setSelectionRange|data-input-scroll/  → NO HIT
+#7a  /node:child_process|spawn\(|exec(File)?Sync\(|execa|Bun\.spawn/  → NO HIT
+#7b  /headless|--profile/  → NO HIT
+x1  /@deepseek-ai/  → package.json:17
+x2  /^\s*import |require\(/  → NO HIT
+
+#1 note: fixture contains cordis.patch.yml (composition, excluded by class #1 per API-08). The host rg lacks look-behind, so #1a was run without the (?<!cordis\.) exclusion; only patchedDependencies|patch-package were searched and both are absent.
+x1 note: @deepseek-ai occurs only in package.json:17 (dependency declaration); no import statement anywhere in the source.

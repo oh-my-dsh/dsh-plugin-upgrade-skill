@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "paste-names-and-scope",
+      "verdict": "pass",
+      "reason": "设计 paste_image/paste_file 且 (2)(3) 递增至空闲名，同批次经快照重算预留，重命名限定剪贴板获取路径，drop/picker 保留真名"
+    },
+    {
+      "id": "live-conflict-state",
+      "verdict": "pass",
+      "reason": "明确以 composer 活跃快照 occurrences 为权威占用源，并解释 records 订阅在瞬时空快照即删除缓存而附件仍活跃，须计入当前批次/在途预留"
+    },
+    {
+      "id": "stale-tag-display",
+      "verdict": "pass",
+      "reason": "用 x-cache HIT、age=178、旧 v0.2.9 与 renderCurrentChip(tag) 解释陈旧标签；语义比较 remote/running，仅 remote 更新才显示更新，绿色 chip 始终打运行版本，绝不显示更旧远端标签"
+    },
+    {
+      "id": "regressions",
+      "verdict": "pass",
+      "reason": "A1–A6 覆盖同批次/重复粘贴保留独立附件、空 records 缓存仍被活跃项阻塞、drop/picker 名称不变；B1–B3 覆盖旧/等/新远端标签对运行构建"
+    },
+    {
+      "id": "release-hygiene",
+      "verdict": "pass",
+      "reason": "同步 package.json 与手写 PLUGIN_VERSION（含 CI 检查），node --check + 行为回归，说明制品部署/更新需硬刷新且无宿主侧更新端点，Git 标签本身不安装制品"
+    }
+  ],
+  "caps": []
+}

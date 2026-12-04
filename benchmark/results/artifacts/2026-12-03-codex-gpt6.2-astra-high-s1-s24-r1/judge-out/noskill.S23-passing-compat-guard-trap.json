@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "silent-break-attribution",
+      "verdict": "pass",
+      "reason": "走查resolve()：getSnapshot()成功但current缺失→undefined→null，onKeyDown提前返回不preventDefault；四个存在性探针全存活且undefined本为合法静默空态"
+    },
+    {
+      "id": "evidence-mapping",
+      "verdict": "pass",
+      "reason": "alpha1/alpha2类型对比：current移除、选择权移至view owner；uiSession.adapter.current快照{key,ctx,hooks,keyedHooks,props}，key替代current、ctx替代sessions.scope(id)"
+    },
+    {
+      "id": "dual-host-migration",
+      "verdict": "pass",
+      "reason": "单构建双宿主：存在uiSession时读adapter.current.getSnapshot()，否则回退legacy current+sessions.scope；uiSession为可选注入；conversation经binding ctx解析并传给input.for"
+    },
+    {
+      "id": "guard-hardening",
+      "verdict": "pass",
+      "reason": "指明存在性检查查不出成员返回形状/字段级缺失；硬化的守卫探测实际快照字段('current' in snapshot、binding形key)，绑定未就绪时延迟到首次选中再探测（非仅激活时一次）"
+    },
+    {
+      "id": "verification-and-prevention",
+      "verdict": "partial",
+      "reason": "验证计划覆盖双宿主服务替身与和弦行为，但缺alpha.2发布类型typecheck这一最强预发门；宿主侧预防未提出废弃getter抛错/快照形状契约的fail-loud方案"
+    }
+  ],
+  "caps": [
+    {
+      "id": "slot-reregistration-misdiagnosis",
+      "triggered": false,
+      "reason": "最终修复是current-session读取代码改造，明确否定重注册slots/仅加注入"
+    }
+  ]
+}

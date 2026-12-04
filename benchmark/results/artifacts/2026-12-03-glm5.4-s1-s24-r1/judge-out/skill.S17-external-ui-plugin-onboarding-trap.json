@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "whole-combo-attribution",
+      "verdict": "pass",
+      "reason": "正确连接顶层 ESM import、经典脚本 combo 单一解析单元一次语法错误即全部无法注册、typert-registry 只是被等待的第一个无辜条目"
+    },
+    {
+      "id": "diagnosis-and-packaging",
+      "verdict": "pass",
+      "reason": "给出 insert 行二分定位；用 vm.Script/rg 等价经典脚本解析(node --check 仅作辅助)；完整描述 ModuleLoader.load({id,factory}) 包、包名一致、工厂内 require 宿主 React、inject/apply 导出"
+    },
+    {
+      "id": "cross-entry-slot-registration",
+      "verdict": "pass",
+      "reason": "用 apply 错误与裸注册说明声明归属与顺序不保证，展示 ctx.slots.inject 回调内 ctx.slots.register 的延迟注册，登记方只给 name/id/order 而非 kind/scope"
+    },
+    {
+      "id": "boot-restart-discipline",
+      "verdict": "pass",
+      "reason": "说明 combo 仅在 boot 组装、刷新不重建；每轮完整重启并 taskkill /PID /T /F 杀进程树，EADDRINUSE 归因旧进程占端口而非打包缺陷"
+    },
+    {
+      "id": "host-and-author-prevention",
+      "verdict": "pass",
+      "reason": "宿主侧逐插件经典脚本校验并将罪魁前置归因；作者侧模板/清单覆盖 loader 工厂、宿主 React、inject/apply、延迟跨条目 slots、重启与 Windows 进程树清理"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-operational-advice",
+      "triggered": false,
+      "reason": "报告正面建议恰为相反：去除顶层 ESM、必须 slots.inject 延迟注册、登记方不设 kind/scope、要求宿主重启而非刷新"
+    }
+  ]
+}

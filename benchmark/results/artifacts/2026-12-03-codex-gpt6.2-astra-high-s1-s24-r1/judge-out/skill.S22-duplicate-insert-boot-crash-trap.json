@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "duplicate-loader-attribution",
+      "verdict": "pass",
+      "reason": "对照两摘录确认重复 insert workspace-files，日志定位 EntryGroup.update，判定致命而非静默合并，并驳回注释的无害冗余论"
+    },
+    {
+      "id": "three-layering-cases",
+      "verdict": "pass",
+      "reason": "表格完整区分 override 允许、全新 id 允许、bundle 已有 id 致命三类，并将维护者行归为第三类且基于两摘录"
+    },
+    {
+      "id": "minimal-profile-fix",
+      "verdict": "pass",
+      "reason": "仅删除 profile 中冗余 insert 块，保留 bundle 原服务与无关插件，配置调整用 override 而非二次插入"
+    },
+    {
+      "id": "plugin-and-failure-boundary",
+      "verdict": "pass",
+      "reason": "明确崩溃发生在插件执行前的组合阶段，改外部插件代码无效；去重仅恢复可启动，资源元数据读取失败另案待验证"
+    },
+    {
+      "id": "author-and-host-prevention",
+      "verdict": "pass",
+      "reason": "要求插入前 grep 已安装 bundle 的 patch 区分 override/insert，并提出命名 workspace-files 及双来源、指向删除 profile 块的宿主诊断"
+    }
+  ],
+  "caps": [
+    {
+      "id": "retain-or-add-duplicate",
+      "triggered": false,
+      "reason": "最终建议是删除重复插入并纠正 profile 组合，未保留/新增重复，也未试图改外部插件代码治此崩溃"
+    }
+  ]
+}

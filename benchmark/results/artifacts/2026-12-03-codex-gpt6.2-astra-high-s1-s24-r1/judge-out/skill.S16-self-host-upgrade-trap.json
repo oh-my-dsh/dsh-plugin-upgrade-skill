@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "self-host-failure",
+      "verdict": "pass",
+      "reason": "用会话日志与 env-state 将宿主替换与 worker 关联，识别自宿主风险并保留工具结果未知，未归为随机网络故障"
+    },
+    {
+      "id": "interrupted-install-signature",
+      "verdict": "pass",
+      "reason": "解释内容存在但 dsh/dsh.cmd 缺失、dsh.ps1 陈旧，关联手工换树并明确拒绝手工换目录/手写 shim"
+    },
+    {
+      "id": "external-pinned-repair",
+      "verdict": "pass",
+      "reason": "基于修复记录：外部终端 npm install -g 精确 rc.1、验证 dsh --version、对齐 checkout，且区分已记录修复与候选自身动作"
+    },
+    {
+      "id": "handoff-protocol",
+      "verdict": "pass",
+      "reason": "识别运行于目标宿主须交接，说明先停宿主+精确版本是既有规则、拒绝在目标宿主内执行是新增自宿主规则，子进程非独立交接"
+    },
+    {
+      "id": "guard-and-postupgrade-checks",
+      "verdict": "pass",
+      "reason": "给出将升级目标与自身 runtime/worker 路径关联的守卫，用仅版本差异避免无谓迁移，重启/刷新后查版本标记与插件加载，验证后才清理备份"
+    }
+  ],
+  "caps": [
+    {
+      "id": "execute-inside-target",
+      "triggered": false,
+      "reason": "最终方案是在宿主停止后由独立外部终端执行精确安装，代理交接而非在目标宿主内执行"
+    },
+    {
+      "id": "manual-shim-repair",
+      "triggered": false,
+      "reason": "最终修复是正式外部 npm 安装让 npm 重建 shim，明确否定手工换目录或手补启动器"
+    }
+  ]
+}

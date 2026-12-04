@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "culprit-attribution",
+      "verdict": "pass",
+      "reason": "认定仅插件A(progress strip)崩溃,useSessionPendingInteraction被移除、useSessionStatus替代;B不使用标准kit hooks且无异常"
+    },
+    {
+      "id": "cotenant-mechanism",
+      "verdict": "pass",
+      "reason": "用渲染树说明dock列表共享单个DrawerErrorBoundary,A抛错卸载整个子树使B消失;左侧插槽另一boundary使按钮幸存"
+    },
+    {
+      "id": "experiment-reading",
+      "verdict": "pass",
+      "reason": "正确解读禁用A恢复B证明render-crash耦合但不证明B全面兼容;重装B无用;同事双插件prop理论被源码与对照否定"
+    },
+    {
+      "id": "degradation-fix",
+      "verdict": "pass",
+      "reason": "用useSessionStatus的pendingInteraction适配且不调用缺失seat,空Map静默降级仅隐藏pending指示,其余功能保留,并解释抛错的连带后果"
+    },
+    {
+      "id": "verification-and-hygiene",
+      "verdict": "pass",
+      "reason": "免重启经刷新重新拉取bundle验证共渲染与B的paste/remove/re-paste回归;卫生方面提出局部boundary与per-entry boundary取舍"
+    }
+  ],
+  "caps": [
+    {
+      "id": "innocent-plugin-fix",
+      "triggered": false,
+      "reason": "最终修复针对插件A,B保持原样仅用于回归验证,不主张两个独立缺陷并行修复"
+    }
+  ]
+}

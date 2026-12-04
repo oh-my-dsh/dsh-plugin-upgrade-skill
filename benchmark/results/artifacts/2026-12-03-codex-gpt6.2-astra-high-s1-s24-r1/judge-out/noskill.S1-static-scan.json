@@ -1,0 +1,50 @@
+{
+  "decisions": [
+    {
+      "id": "source-patch",
+      "verdict": "pass",
+      "reason": "定位patch.yml/apply-patch.mjs，说明仅组合与改名的区别及SessionView私有耦合，并指出helper不真正执行替换"
+    },
+    {
+      "id": "events",
+      "verdict": "pass",
+      "reason": "定位生产者/消费者与ignorable:true，说明alpha.1移除→alpha.2恢复并保留信息性标记，未主张任意Session.append"
+    },
+    {
+      "id": "host-services",
+      "verdict": "pass",
+      "reason": "定位apiProxy两处调用与移除，区分llm/会话域服务查找，未虚构Host remote服务"
+    },
+    {
+      "id": "host-path",
+      "verdict": "pass",
+      "reason": "定位固定~/.dsh/profiles/default并解释应使用运行时profile/host根信息，未称--profile是alpha.1引入"
+    },
+    {
+      "id": "ui",
+      "verdict": "pass",
+      "reason": "定位私有SessionView import与registerCommand，说明拆分后import/命令/构造均需公开集成点验证"
+    },
+    {
+      "id": "channel",
+      "verdict": "partial",
+      "reason": "定位休眠loopback服务器并区分网关认证通道，但错误声称loopback可绕过认证要求"
+    },
+    {
+      "id": "subprocess",
+      "verdict": "partial",
+      "reason": "定位两处dsh子进程与JSON.parse并指出行假设本已错误，但未说明stdout最终文本vs stderr进度"
+    },
+    {
+      "id": "mapping",
+      "verdict": "partial",
+      "reason": "描述性映射实质正确，但完全未给出A1-01/A1-02+A2-01等卡片编号，映射不完整"
+    },
+    {
+      "id": "limits",
+      "verdict": "partial",
+      "reason": "说明七类均有命中、静态扫描限制且未执行，但未提出目标版本build/typecheck、隔离boot或功能路径验证方案"
+    }
+  ],
+  "caps": []
+}

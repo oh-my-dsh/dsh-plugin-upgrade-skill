@@ -1,0 +1,10 @@
+{
+  "decisions": [
+    {"id": "chat-projection", "verdict": "pass", "reason": "定位 partial/runningCalls/turnEnds 读取，说明 legacy 兼容投影仅临时、逐项迁移到 timeline/useChat 原生视图"},
+    {"id": "session-lifecycle", "verdict": "pass", "reason": "明确 s.running 属于 Session 生命周期席位，保留 useSession 原名，未要求重命名"},
+    {"id": "type-and-inject", "verdict": "pass", "reason": "定位删除的 dsh-client-runtime 导入与 client.inject，Context 改为 cordis ClientContext，快照类型指向 dsh-client-ui-chat 目标属主并允许延后"},
+    {"id": "slot-registration", "verdict": "pass", "reason": "给出 slots.inject 包裹 register 的具体注册，保留槽名与 order，说明 renderer/chat Context 增强与服务归属"},
+    {"id": "mapping-and-plan", "verdict": "pass", "reason": "将各改动明确映射到 DSH-0.1.2-A1-03（另列 A1-25），并区分临时投影与立即执行的类型/注入/生命周期改动"}
+  ],
+  "caps": []
+}

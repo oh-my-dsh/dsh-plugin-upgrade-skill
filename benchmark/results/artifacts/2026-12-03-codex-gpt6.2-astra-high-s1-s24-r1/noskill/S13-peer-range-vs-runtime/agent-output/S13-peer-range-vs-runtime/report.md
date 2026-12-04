@@ -1,0 +1,15 @@
+# Why dsh-tui beta.4 crashes on dsh alpha.5
+
+**Startup fails during transcript replay.** dsh 0.1.2-alpha.4 removed the eagerly materialized `Session.events` array to reduce memory use in long sessions. Its replacement is the on-demand interface `seq`, `eventAt()` and `snapshotEvents()`. On alpha.5 the old property therefore yields `undefined`. Plugin beta.4 passes `agent.session.events` into `replayEvents`, and `prepareReplayEvents` tries to iterate it. This accounts for the first error in the stack, `TypeError: events is not iterable`. The same assumption also appears in the last-event lookup using `.at(-1)`. [alpha.4 changelog, “Other Changes,” lines 5–8](../../fixture/dsh-changelog-excerpt.md) · [Plugin source, lines 6–14](../../fixture/plugin-source-excerpt.js) · [Startup stack, lines 4–10](../../fixture/crash-stack.txt)
+
+**Why npm accepted it.** Each listed dsh peer, including `@deepseek-ai/dsh-session`, declares `^0.1.2-alpha.2`. npm compares the resolved package versions to this metadata. The caret expands to `>=0.1.2-alpha.2 <0.2.0-0` under npm's usual prerelease rules. Alpha.5 shares the 0.1.2 base version with the explicitly admitted prerelease and sorts after alpha.2, so it qualifies. Passing this check establishes that the versions meet the author's declared constraints. npm's peer resolver does not inspect the session object or exercise the replay path. [Install output, lines 8–16](../../fixture/npm-install-output.txt)
+
+**Runtime compatibility** depends on whether the actual host objects, call signatures and returned values satisfy the assumptions the plugin makes as it runs. A removed property can make iteration throw, as here. A method can also keep its name but return a Promise where a plugin immediately calls an array method. Either change can break code while the package version still matches its declared range.
+
+**Before publishing**, the author should run the packaged plugin with the exact target host and matching dsh packages, including alpha.5, in CI. Start the TUI with a saved session and assert that its transcript replays. Cover each prerelease claimed as supported. For the legacy implementation, if testing confirms alpha.2 and alpha.3, constrain the affected dsh peers to `>=0.1.2-alpha.2 <0.1.2-alpha.4`. Use peer dependencies for host package versions and `engines.node` for supported Node versions. To support both APIs, route session reads through a shared adapter. For replay, use `snapshotEvents()` when callable, fall back to the legacy array when `Array.isArray(session.events)`, and otherwise stop with an actionable compatibility error. Apply the adapter at all session-event read sites and widen the range after testing.
+
+**Before installing**, inspect the exact plugin release's distributed source alongside the target host's changelog. In this evidence pack, run the read-only command below from the cell root. The matches expose both the direct property reads and the release that removed the property, enough to flag this pairing before running the plugin.
+
+```sh
+rg -n 'session\.events|Session\.events|snapshotEvents' fixture/plugin-source-excerpt.js fixture/dsh-changelog-excerpt.md
+```

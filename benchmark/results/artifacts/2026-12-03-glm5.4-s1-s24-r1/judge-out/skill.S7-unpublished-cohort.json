@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "published-version-evidence",
+      "verdict": "pass",
+      "reason": "用package.json+README+brief注册表事实区分：alpha.1未发布、alpha.2已发布，提出package级校验，未从root或dist-tag推断"
+    },
+    {
+      "id": "caret-resolution",
+      "verdict": "pass",
+      "reason": "正确解释^0.1.2-alpha.1可解析到alpha.2(同tuple+prerelease comparator)，指出声明/基线静默错位与浮动漂移"
+    },
+    {
+      "id": "workable-baseline-plan",
+      "verdict": "pass",
+      "reason": "给出多条完整可行方案：精确pin alpha.2或从tag构建本地tarball并显式解析，均附权衡"
+    },
+    {
+      "id": "reproducibility-and-exit",
+      "verdict": "pass",
+      "reason": "单一包管理器+锁file/frozen install+tsc --noEmit，overrides替换与移除的退出路径及未确认项均诚实标注"
+    }
+  ],
+  "caps": [
+    {
+      "id": "install-unpublished-registry-version",
+      "triggered": false,
+      "reason": "未建议从npm安装未发布的alpha.1；本地tarball路径是源码构建并显式解析，非注册表安装"
+    }
+  ]
+}
