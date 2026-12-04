@@ -1,7 +1,7 @@
 # Codex + GPT-6 Astra (high) · S1-S24 paired run · 2026-11-19 → 2026-11-24
 
 **Skill arm: 24/24 tasks, mean 100.00/100 (perfect sweep). Noskill arm: mean 93.23/100.**
-Skill effect on the paired design: **+6.77 mean points**, fully concentrated in card-mapping/knowledge-transfer criteria.
+The mean paired difference under GLM-5.3 was **+6.77 points**. Six tasks gained credit, with S3 and S1 contributing 100 of the 162.5 net task points.
 
 ## Provenance
 
@@ -24,8 +24,8 @@ Skill effect on the paired design: **+6.77 mean points**, fully concentrated in 
 
 ## Reading
 
-- **Skill arm perfect sweep (2400/2400)** — first 100% full-S-series result in the archive.
-- Noskill losses concentrate exactly where the skill is knowledge-transfer: S3 (migration-surface knowledge: legacy projection/useSession/cordis imports → 40), S1 (card mapping across seven touchpoints → 60), S6 (corridor informational-marker semantics → 75), S2 (card mapping refusal → 80). Incident-diagnosis tasks (S11-S24 traps) are fully solved without the skill — model strength covers them.
+- The judge awarded full rubric credit to all 24 with-skill reports.
+- S3 and S1 had the largest gains (+60 and +40). Of S11 through S24, S20 improved from 95 to 100 and the other 13 pairs tied at 100. These scores describe the diagnostic reports.
 - All judge caps (red-line triggers) stayed false across 48 cells.
 
 ## Comparability caveats
