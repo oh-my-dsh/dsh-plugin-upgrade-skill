@@ -1,4 +1,7 @@
 # references/ · reference material loaded on demand
+| 36 | [v0.2.3-alpha.4.md](v0.2.3-alpha.4.md) | `dsh-v0.2.3-alpha.3` | `dsh-v0.2.3-alpha.4` | 4 | draft / curated (**dsh-session 拆包至 dsh-session-store/dsh-session-data,Session.create 与 /surface 子路径移除**——session 相关插件导入即挂,better-sidebar 0.34.0-alpha.1 一手复现+注入式迁移配方;新增 Environment(SSH)/会话续跑实验插件;session log 不再发往未允许的第三方网关;无效工具参数改重试+PTC 异步异常变量保全+子智能体失败原因上报;npm11 allow-scripts 拦截四个包的安装脚本在 Windows 实测无害) |
+| 35 | [v0.2.3-alpha.3.md](v0.2.3-alpha.3.md) | `dsh-v0.2.3-alpha.2` | `dsh-v0.2.3-alpha.3` | 4 | draft / curated (client React 19 — React-18-peer plugins load and run, widen peer ranges at next re-release; ui-slots/ui-primitives/ui-dockkit become plugin packages + opt-in per-package JS/style isolation; tool executor becomes a composable Native/PTC registry — pre-rework manifest tools still register and execute, dsh-vision view_image first-hand; apply_patch file editing + FS writeBytes + below-permission sandbox fix; 10-plugin link fleet crossed zero-adaptation, first-hand 2026-11-29) |
+| 34 | [v0.2.3-alpha.2.md](v0.2.3-alpha.2.md) | \`dsh-v0.2.2-rc.5\` | \`dsh-v0.2.3-alpha.2\` | 2 | draft / curated (**0.2.3-alpha.1 is DOA — skip it entirely**: dsh-app-boot named-imports 4 unpublished cordis-plugin-loader exports; ledgers jump rc.x → alpha.2) |
 
 > `SKILL.md` keeps only the decision flow; version facts and scan patterns live here and load on demand.
 
