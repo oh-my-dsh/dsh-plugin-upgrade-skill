@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-256-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-261-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
 
 **教 AI 帮你升级 DSH 插件的 skill 集合**，社区共建。
 
@@ -12,7 +12,7 @@
 
 ## 这个仓库里有什么
 
-- **256 张升级说明卡**：每张卡记录一个真实的坑——什么坏了、为什么坏、怎么修、信息来自哪个版本。按版本走廊排好序，覆盖 0.1.0-rc.8 → 0.2.1-rc.5，并在 rc.4 处分出 0.2.2-alpha.2 一支（其中 0.1.7-rc.1 → 0.1.7-rc.2 一段尚未成卡），每条边的卡数与状态见下方[覆盖表](#升级卡覆盖到哪个版本了)。
+- **261 张升级说明卡**：每张卡记录一个真实的坑——什么坏了、为什么坏、怎么修、信息来自哪个版本。按版本走廊排好序，覆盖 0.1.0-rc.8 → 0.2.1-rc.5，并在 rc.4 处分出 0.2.2-alpha.2 一支（其中 0.1.7-rc.1 → 0.1.7-rc.2 一段尚未成卡），每条边的卡数与状态见下方[覆盖表](#升级卡覆盖到哪个版本了)。
 - **13 条通用对策**：与具体版本无关的坑（先备份、新旧共存、启动卡死怎么办等），集中在一份清单里。
 - **12 个 skill**：统一工作流负责选择与编排，另外十个分别负责查升级、直连官方升级指南做快速适配、写插件、测插件、发插件、对比两个版本、排查运行时故障、接入重依赖、宿主升级后巡检整批已装插件、把升级经验提取成考题；还有一个不含 DSH 专有知识的通用迁移方法论，用作对照实验的控制组。
 - **65 道自动判分的考题（benchmark）**：27 道笔试（读代码给答案）、38 道实操（真装 dsh 真跑插件），其中包含 dsh-web 与 dsh-data-agent 两次真实迁移。
@@ -111,7 +111,7 @@ Claude Code 中按名字调用 skill（插件安装后带命名空间）：
 先检查这个 DSH 插件，让我选择要不要升级、测试、查云端命名或发布
 我需要把插件从 0.1.1 升级到 0.1.2，有哪些破坏性变更？
 帮我把 dsh-ads 这个插件升级到 dsh-v0.1.2-alpha.2
-校验这个插件的命名并查询中央注册表；保留索引 URL 和 SHA-256，不要提交注册
+校验这个插件的命名并查询中央注册表；保留索引 URL 和 SHA-261，不要提交注册
 ```
 
 `naming-registry` 默认执行离线命名校验和只读中央查询；中央注册仍是单独的外部发布步骤。
@@ -179,6 +179,7 @@ Claude Code 中按名字调用 skill（插件安装后带命名空间）：
 | 0.2.2-rc.5 → 0.2.3-alpha.2（跳过 alpha.1） | 📝 草稿 | [v0.2.3-alpha.2.md](skills/plugin-upgrade/references/v0.2.3-alpha.2.md) | 2 张草稿卡（**alpha.1 发布即坏**：dsh-app-boot 引用 4 个未发布的 cordis-plugin-loader 导出，启动即崩，兼容账本直接跳到 alpha.2） |
 | 0.2.3-alpha.2 → 0.2.3-alpha.3 | 📝 草稿 | [v0.2.3-alpha.3.md](skills/plugin-upgrade/references/v0.2.3-alpha.3.md) | 4 张草稿卡（客户端升 React 19——声明 React 18 peer 的插件实测可加载可运行，下个声明性版本放宽 peer；ui-slots/ui-primitives/ui-dockkit 转为插件包+按包实验性 JS/样式隔离；工具执行器改为可组合 Native/PTC 注册表——旧接口清单工具实测仍注册仍可执行（dsh-vision view_image 一手验证）；apply_patch 文件编辑+FS writeBytes+低于当前沙箱权限的工具调用不再被拒；十插件 link 舰队零适配过界，2026-11-29 一手） |
 | 0.2.3-alpha.3 → 0.2.3-alpha.4 | 📝 草稿 | [v0.2.3-alpha.4.md](skills/plugin-upgrade/references/v0.2.3-alpha.4.md) | 4 张草稿卡(**dsh-session 拆包至 dsh-session-store/dsh-session-data,Session.create 与 /surface 子路径移除**——session 相关插件导入即挂;better-sidebar 0.34.0-alpha.1 一手复现+注入式迁移配方(客户端纯度门禁与 node_modules 类型剥离双约束);新增 Environment(SSH 远端工具)与会话续跑实验插件;session log 不再发往未允许的第三方网关;无效工具参数改重试+PTC 异步异常变量保全+子智能体失败原因上报+启动/会话加载提速;npm 11 allow-scripts 拦截四个包的安装脚本,Windows 实测无害,2026-12-05/06 一手) |
+| 0.2.3-alpha.4 → 0.3.0-alpha.1 | 📝 草稿 | [v0.3.0-alpha.1.md](skills/plugin-upgrade/references/v0.3.0-alpha.1.md) | 5 张草稿卡(**0.3.0 大版本线首 alpha**:agent-loop 工厂与声明式 agents 配置移除+session-projection 状态拆至 SessionData,两条官宣破坏十插件舰队实测零命中;**大版本线版本门槛**——peer 上限 <0.3.0-0 的插件被静默拒载(ds-harness-remote 0.6.9 一手复现,宿主提供精确版本豁免通道);DeepSeek 会话导入聊天模式+远程设备管理;配置热重载修复/worktree diff 误算/run_code 超时取消传导/启动与检索提速;升装两坑:EBUSY 需 taskkill 常驻 cua shared-server、allow-scripts 拦四包原生构建需 --allow-scripts 重跑;2026-12-12 一手) |
 | 0.2.1-alpha.5 ⇒ 0.2.2-alpha.2（jump） | 📝 草稿 | [jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md](skills/plugin-upgrade/references/jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md) | 6 张 jump 卡（不是走廊边，而是从 0.2.1-alpha.5 直接跳到 0.2.2-alpha.2 的合并视图：兼容清单门槛、依赖感知的插件生命周期、模型与 Web 面、README 详情页、新 Web 客户端、舰队验证记录；与逐边文件共享 34 篇未成卡的上游指南缺口） |
 
 ## 考题（benchmark）

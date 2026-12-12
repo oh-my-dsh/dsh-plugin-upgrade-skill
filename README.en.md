@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-256-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-261-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
 
 **Agent skills that teach AI to upgrade your DSH plugins.** Community-built.
 
@@ -12,7 +12,7 @@
 
 ## What's in this repo
 
-- **256 upgrade cards**: each records one real pitfall: what breaks, why, how to fix it, and which version the evidence comes from. Cards are ordered along the version corridor from 0.1.0-rc.8 to 0.2.1-rc.5, with a 0.2.2-alpha.2 branch from rc.4 (the 0.1.7-rc.1 → 0.1.7-rc.2 edge is not yet carded); per-edge counts and status are in the [coverage table](#which-versions-are-covered).
+- **261 upgrade cards**: each records one real pitfall: what breaks, why, how to fix it, and which version the evidence comes from. Cards are ordered along the version corridor from 0.1.0-rc.8 to 0.2.1-rc.5, with a 0.2.2-alpha.2 branch from rc.4 (the 0.1.7-rc.1 → 0.1.7-rc.2 edge is not yet carded); per-edge counts and status are in the [coverage table](#which-versions-are-covered).
 - **13 general-purpose countermeasures**: version-independent problems (back up first, run old and new side by side, what to do when startup hangs) collected in one checklist.
 - **12 skills**: a unified workflow selects and coordinates stages; ten skills check upgrades, fast-adapt plugins straight from the official upgrade guides, write, test, and release plugins, diff two DSH versions, debug runtime failures, integrate heavy dependencies, sweep the installed plugin fleet after a host upgrade, and turn upgrade experience into benchmark tasks; one framework-agnostic migration methodology without DSH-specific facts serves as the control arm for comparative experiments.
 - **65 auto-graded benchmark tasks**: 27 written exams (read the code, produce the answer) and 38 hands-on tasks (actually install dsh and run the plugin), including two real migrations (dsh-web and dsh-data-agent).
@@ -108,7 +108,7 @@ You can also ask directly in the conversation (any agent); the skill triggers on
 Inspect this DSH plugin and let me choose upgrade, testing, cloud naming, and release stages.
 What breaking changes are there for upgrading my plugin from 0.1.1 to 0.1.2?
 Upgrade the dsh-ads plugin to dsh-v0.1.2-alpha.2
-Validate this plugin's names and query the central registry; preserve the index URL and SHA-256 without submitting a registration.
+Validate this plugin's names and query the central registry; preserve the index URL and SHA-261 without submitting a registration.
 ```
 
 `naming-registry` runs offline naming validation and a read-only central query by default; central
@@ -177,6 +177,7 @@ environment variables. A failed, oversized, or invalid-v2 query is unknown/not c
 | 0.2.2-rc.5 → 0.2.3-alpha.2 (skip alpha.1) | 📝 draft | [v0.2.3-alpha.2.md](skills/plugin-upgrade/references/v0.2.3-alpha.2.md) | 2 draft cards (**alpha.1 is DOA**: dsh-app-boot imports 4 unpublished cordis-plugin-loader exports — crashes at startup; ledgers jump straight to alpha.2) |
 | 0.2.3-alpha.2 → 0.2.3-alpha.3 | 📝 draft | [v0.2.3-alpha.3.md](skills/plugin-upgrade/references/v0.2.3-alpha.3.md) | 4 draft cards (client upgraded to React 19 — plugins with React 18 peers load and run first-hand, widen peer ranges next re-release; ui-slots/ui-primitives/ui-dockkit become plugin packages + opt-in per-package JS/style isolation; tool executor becomes a composable Native/PTC registry — pre-rework manifest tools still register and execute (dsh-vision view_image first-hand); apply_patch file editing + FS writeBytes + below-permission sandbox fix; 10-plugin link fleet crossed zero-adaptation, first-hand 2026-11-29) |
 | 0.2.3-alpha.3 → 0.2.3-alpha.4 | 📝 draft | [v0.2.3-alpha.4.md](skills/plugin-upgrade/references/v0.2.3-alpha.4.md) | 4 draft cards (**dsh-session implementation split into dsh-session-store / dsh-session-data; Session.create and the /surface subpath removed** — session-touching plugins fail to import; first-hand break plus injection-style migration recipe for the client-purity / node_modules type-stripping double bind; new experimental Environment (SSH remote tools) and session auto-resume plugins; session logs no longer sent to non-allowed third-party gateways; invalid tool-arg retry, PTC async-exception variable preservation, subagent failure reasons, startup/session-load speedups; npm 11 allow-scripts blocked four install scripts — verified benign on Windows; first-hand 2026-12-05/06) |
+| 0.2.3-alpha.4 → 0.3.0-alpha.1 | 📝 draft | [v0.3.0-alpha.1.md](skills/plugin-upgrade/references/v0.3.0-alpha.1.md) | 5 draft cards (**first alpha of the 0.3.0 major line**: agent-loop factory and declarative agents config removed + session-projection state split to SessionData — both declared breaking changes hit zero fleet plugins in first-hand testing; **major-line version gate** — plugins with peers capped <0.3.0-0 are silently refused at load (ds-harness-remote 0.6.9 first-hand, host offers an exact-version exemption); imported DeepSeek conversations with chat mode + remote-device management; config hot-reload fix, worktree diff miscounting, run_code timeout cancellation, speedups; two install pitfalls: EBUSY resident cua shared-server needs taskkill, allow-scripts blocks four native builds; first-hand 2026-12-12) |
 | 0.2.1-alpha.5 ⇒ 0.2.2-alpha.2 (jump) | 📝 Draft | [jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md](skills/plugin-upgrade/references/jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md) | 6 jump cards — not a corridor edge, but a merged view for a deployment jumping from 0.2.1-alpha.5 straight to 0.2.2-alpha.2: the compatibility-ledger gate, the dependency-aware plugin lifecycle, model and web surfaces, README detail pages, the new Web Client, the fleet verification record; shares the per-edge file's gap of 34 uncarded upstream guides |
 
 ## Benchmark
