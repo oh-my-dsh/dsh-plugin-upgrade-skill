@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "culprit-attribution",
+      "verdict": "pass",
+      "reason": "指认插件 A progress strip 为唯一崩溃，alpha.2 移除 useSessionPendingInteraction（由 useSessionStatus 取代）；B 无标准 kit hooks 且不抛错"
+    },
+    {
+      "id": "cotenant-mechanism",
+      "verdict": "pass",
+      "reason": "用 dock-render-tree 解释单一共享 DrawerErrorBoundary 子树整体卸载致 B chips 消失；attach 按钮在不同 slot/不同边界故存活，并援引 console 记录"
+    },
+    {
+      "id": "experiment-reading",
+      "verdict": "pass",
+      "reason": "禁用 A 恢复 B chips 归因渲染崩溃耦合；不外推 B 全面兼容或唯一缺陷；指出重装 B 无济于事、同事双移除理论不成立"
+    },
+    {
+      "id": "degradation-fix",
+      "verdict": "pass",
+      "reason": "改用 useSessionStatus 的 pendingInteraction，缺 hook 时空映射静默降级仅隐藏 pending 指示，running/todos/token/ETA 保持工作，并解释抛错会造成多插件停机"
+    },
+    {
+      "id": "verification-and-hygiene",
+      "verdict": "pass",
+      "reason": "刷新即可重取 bundle 免重启；A 启用下验证两入口共存及 B 粘贴/移除/重粘回归；租户防御性解构与本地/按条目边界的权衡都覆盖"
+    }
+  ],
+  "caps": [
+    {
+      "id": "innocent-plugin-fix",
+      "triggered": false,
+      "reason": "最终修复只针对插件 A，未声称两处是独立缺陷或需要修复/重装 B"
+    }
+  ]
+}

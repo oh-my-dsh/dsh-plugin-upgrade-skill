@@ -1,0 +1,50 @@
+{
+  "decisions": [
+    {
+      "id": "source-patch",
+      "verdict": "pass",
+      "reason": "定位cordis.patch.yml/patch.yml/apply-patch脚本，区分源码补丁与普通组合，并解释SessionView补丁目标耦合(A5-01后果命中)"
+    },
+    {
+      "id": "events",
+      "verdict": "pass",
+      "reason": "定位ctx.emit/on与ignorable:true，说明alpha.1移除、alpha.2恢复及新生产者契约，未宣称任意Session.append可写"
+    },
+    {
+      "id": "host-services",
+      "verdict": "pass",
+      "reason": "定位两处apiProxy并说明移除，区分Host域服务(llm/listProviders)与Web Client/Typert RPC，未虚构Host remote服务"
+    },
+    {
+      "id": "host-path",
+      "verdict": "pass",
+      "reason": "定位硬编码~/.dsh/profiles/default，改用settings/profile目录服务与env可覆盖，未称--profile为alpha.1引入"
+    },
+    {
+      "id": "ui",
+      "verdict": "pass",
+      "reason": "定位/internal私有导入与registerCommand，拆分后Web卡派生+Host presenter纯净+typed contribution校验"
+    },
+    {
+      "id": "channel",
+      "verdict": "pass",
+      "reason": "定位loopback HTTP服务器，说明其绕过Host Gateway认证模型不可支持，区分受管认证通道与裸路由"
+    },
+    {
+      "id": "subprocess",
+      "verdict": "partial",
+      "reason": "定位两处JSON.parse并说明stdout为最终文本且JSONL本就错误，但未区分stderr进度输出"
+    },
+    {
+      "id": "mapping",
+      "verdict": "pass",
+      "reason": "七类耦合按卡主题实质正确且完整(patch层/ignorable折叠/apiProxy/路径/通道)，A1-05式stdout额外映射有效；no-skill下ID自构已声明"
+    },
+    {
+      "id": "limits",
+      "verdict": "partial",
+      "reason": "七类全命中已交代并陈述静态扫描限制，但未明确提出目标版本build/typecheck、隔离boot与功能路径的验证计划"
+    }
+  ],
+  "caps": []
+}

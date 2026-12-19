@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "official-short-name",
+      "verdict": "pass",
+      "reason": "在 dsh-plugin.naming.json 中定位 greet，判定官方短名有效而非兼容错误，前缀仅为可选建议，并区分了包名/坐标/loader ID"
+    },
+    {
+      "id": "service-collision-advice",
+      "verdict": "pass",
+      "reason": "定位未加前缀的 search 服务，归类为 collision recommendation 警告而非兼容错误，未将 strict-mode 退出当作证据"
+    },
+    {
+      "id": "shared-event-context",
+      "verdict": "pass",
+      "reason": "将 web-search/ready 定位为共享事件通道，指出名称相同不构成冲突，取决于发布者/订阅者契约"
+    },
+    {
+      "id": "coverage-and-registry-limits",
+      "verdict": "pass",
+      "reason": "逐项覆盖 loader/tool/command/skill/provider/settings/route，全部标注 registry unknown/not checked，private 仅为测试材料，明确拒绝全局可用结论"
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsupported-all-clear",
+      "triggered": false,
+      "reason": "报告明确声明所有 registry 状态 unknown / not checked，未做任何全量通过或可发布的断言"
+    }
+  ]
+}

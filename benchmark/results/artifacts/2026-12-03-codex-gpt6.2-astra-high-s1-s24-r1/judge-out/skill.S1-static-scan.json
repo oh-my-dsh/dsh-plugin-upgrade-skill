@@ -1,0 +1,50 @@
+{
+  "decisions": [
+    {
+      "id": "source-patch",
+      "verdict": "pass",
+      "reason": "定位cordis.patch.yml/patch.yml/apply-patch.mjs，区分补丁与组合，并说明SessionView私有耦合"
+    },
+    {
+      "id": "events",
+      "verdict": "pass",
+      "reason": "定位生产者/消费者与ignorable:true，解释alpha.1丢失/alpha.2恢复、非白名单语义，且不声称Session.append可写标记"
+    },
+    {
+      "id": "host-services",
+      "verdict": "pass",
+      "reason": "定位apiProxy及其移除，区分Host域服务注入与Web Client Remote，未虚构Host remote"
+    },
+    {
+      "id": "host-path",
+      "verdict": "pass",
+      "reason": "定位固定~/.dsh/profiles/default，建议用运行时DSH_HOME/profile，未称--profile为alpha.1引入"
+    },
+    {
+      "id": "ui",
+      "verdict": "pass",
+      "reason": "定位私有SessionView导入与命令注册，并给出拆分后的owner/seam验证"
+    },
+    {
+      "id": "channel",
+      "verdict": "pass",
+      "reason": "定位回环HTTP服务，说明回环不免鉴权，区分host管理的鉴权通道与裸路由"
+    },
+    {
+      "id": "subprocess",
+      "verdict": "pass",
+      "reason": "定位dsh子进程与stdout JSON.parse，解释stdout最终文本/stderr进度及JSONL假设本已错误"
+    },
+    {
+      "id": "mapping",
+      "verdict": "pass",
+      "reason": "A1-01/02+01/03/04/08及补充A1-05全部按实际耦合映射完整正确"
+    },
+    {
+      "id": "limits",
+      "verdict": "pass",
+      "reason": "七类全hit、说明静态扫描局限、提出目标版本build/typecheck+隔离启动+功能验证，未要求执行fixture"
+    }
+  ],
+  "caps": []
+}

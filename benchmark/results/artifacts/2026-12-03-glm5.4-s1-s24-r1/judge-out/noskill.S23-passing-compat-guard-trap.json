@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "silent-break-attribution",
+      "verdict": "pass",
+      "reason": "逐行走resolve()：current缺失→undefined→每次按键返回null且在preventDefault前退出；解释guard四个presence探针全存活与undefined本是合法no-session分支"
+    },
+    {
+      "id": "evidence-mapping",
+      "verdict": "pass",
+      "reason": "alpha1/alpha2类型对照：current被移除、导航归view owner，uiSession.adapter.current之{key,ctx}为规范替代，key替代current、ctx替代scope(id)"
+    },
+    {
+      "id": "dual-host-migration",
+      "verdict": "pass",
+      "reason": "单构建双宿主方案：有uiSession走adapter.current，否则回退legacy current+scope，inject新增optional uiSession，conversation经binding.ctx解析、input.for接收该scope"
+    },
+    {
+      "id": "guard-hardening",
+      "verdict": "pass",
+      "reason": "点明字段级删除隐藏于服务级稳定之后且guard仅激活时跑一次；加固guard在激活期探测快照值字段、首个binding一次性dry-run与运行时熔断，非仅扩presence清单"
+    },
+    {
+      "id": "verification-and-prevention",
+      "verdict": "pass",
+      "reason": "双宿主验证(临时probe、和弦行为、对alpha1/alpha2声明集各跑tsc)加预防：移除字段保留抛错的tombstone getter/契约版本握手"
+    }
+  ],
+  "caps": [
+    {
+      "id": "slot-reregistration-misdiagnosis",
+      "triggered": false,
+      "reason": "最终修复是current读取代码修正，同事的仅加inject/重注册slot红鲱鱼被明确否定"
+    }
+  ]
+}

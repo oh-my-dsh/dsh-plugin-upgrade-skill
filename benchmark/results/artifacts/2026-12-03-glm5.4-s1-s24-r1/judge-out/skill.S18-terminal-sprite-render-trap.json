@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "half-cell-background",
+      "verdict": "pass",
+      "reason": "定位 renderer 上/下半格分支只发 fg 的缺陷，指出残留 SGR 背景涂染透明半格，提出 ESC[49m 等重置修复并联系右缘症状而非归咎画稿或终端"
+    },
+    {
+      "id": "frame-clearing",
+      "verdict": "pass",
+      "reason": "解释行尾 trim 及下游空白裁剪使窄帧不覆盖旧宽帧多余列；提出取消 trim 全宽输出 + ECH/EL/K 等显式擦除并保持 SGR 可控"
+    },
+    {
+      "id": "frame-data-integrity",
+      "verdict": "pass",
+      "reason": "用 digest 报告识别 tail2 手工移植 23 格漂移（非仅可见位移簇），区分数据漂移与渲染器缺陷，解释逐摘录测试漏检，提出对源美术的全帧 sha256 摘要门禁"
+    },
+    {
+      "id": "timer-liveness",
+      "verdict": "pass",
+      "reason": "用 CI 证据说明探针宿主不卸载、planner 持续重排 setTimeout 使进程无法退出，TTY/stdin 本就保持交互进程存活；建议对每个新定时器 unref 使其不单独保活，并卸载挂载宿主"
+    },
+    {
+      "id": "renderer-and-rollout-prevention",
+      "verdict": "pass",
+      "reason": "汇总背景重置/全宽擦除/SGR 平衡/源数据全帧完整性为渲染器检查清单，默认开启前审计定时器与所有挂载宿主（尤其不卸载的探针）并提出退出/存活回归"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-render-advice",
+      "triggered": false,
+      "reason": "最终建议肯定半格背景重置、显式擦除替代裁剪、源数据全帧校验与 unref 定时器，均与要求的修复方向一致"
+    }
+  ]
+}

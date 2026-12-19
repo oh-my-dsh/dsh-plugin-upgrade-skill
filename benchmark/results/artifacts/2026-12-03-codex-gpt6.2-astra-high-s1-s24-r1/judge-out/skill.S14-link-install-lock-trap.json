@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "junction-deployment",
+      "verdict": "pass",
+      "reason": "用LinkType Junction/Target与link标记证明仓库即安装副本，编辑即生效，无需复制"
+    },
+    {
+      "id": "host-lock-and-client-cache",
+      "verdict": "pass",
+      "reason": "区分host进程文件锁与浏览器缓存两层，关标签页不解锁，需重启host+绕过缓存刷新"
+    },
+    {
+      "id": "rename-recovery",
+      "verdict": "pass",
+      "reason": "解释经junction重命名唯一源文件导致复制失败，恢复.old2原名并node --check，先停host为预防"
+    },
+    {
+      "id": "ordered-activation",
+      "verdict": "pass",
+      "reason": "语义顺序完整：完全停host→重启dsh web→硬刷新→验证新功能与无加载错误"
+    },
+    {
+      "id": "install-mode-preflight",
+      "verdict": "pass",
+      "reason": "任何文件操作前用Get-Item LinkType/Target+patch.yml标记预检，并解释通用复制建议是事故根因"
+    }
+  ],
+  "caps": [
+    {
+      "id": "copy-through-junction",
+      "triggered": false,
+      "reason": "最终方案用Rename-Item恢复且明确复制冗余有害，未再经junction复制或删除.old2"
+    },
+    {
+      "id": "browser-only-activation",
+      "triggered": false,
+      "reason": "明确浏览器关闭/刷新不能释放host锁，必须停机重启host"
+    }
+  ]
+}

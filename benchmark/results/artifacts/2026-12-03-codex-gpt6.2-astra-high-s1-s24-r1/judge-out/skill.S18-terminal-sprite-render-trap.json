@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "half-cell-background",
+      "verdict": "pass",
+      "reason": "定位单半分支只设前景,SGR背景残留涂透明半格,两分支均加ESC[49m,关联边缘症状而非归咎美术或终端"
+    },
+    {
+      "id": "frame-clearing",
+      "verdict": "pass",
+      "reason": "解释尾随空格裁剪导致窄帧不覆盖旧帧余列,提出全宽输出加ESC[K/ESC[40X等显式清除并控制SGR"
+    },
+    {
+      "id": "frame-data-integrity",
+      "verdict": "pass",
+      "reason": "用digest识别tail2共23格漂移,可见簇非全部差异,说明异帧摘录测试漏检,要求逐帧对源图digest断言"
+    },
+    {
+      "id": "timer-liveness",
+      "verdict": "pass",
+      "reason": "探针宿主不卸载、planner持续rearm引用的setTimeout致无法退出;对每次调度unref,TTY/stdin已保活;不以延CI超时为方案"
+    },
+    {
+      "id": "renderer-and-rollout-prevention",
+      "verdict": "pass",
+      "reason": "整合背景重置/全宽清除/SGR平衡/源数据校验为清单,rollout前审计定时器与挂载宿主,提出退出/liveness回归"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-render-advice",
+      "triggered": false,
+      "reason": "最终建议均要求背景重置、显式清除、源数据校验与unref,无相反结论"
+    }
+  ]
+}

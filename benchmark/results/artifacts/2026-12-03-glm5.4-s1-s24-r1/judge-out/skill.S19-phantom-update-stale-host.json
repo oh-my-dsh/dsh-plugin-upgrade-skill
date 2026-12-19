@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "baked-version-release-order",
+      "verdict": "pass",
+      "reason": "对比release-log与bundle：build先于bump把0.3.6烤进v0.3.7，newerTag自比自；解释运行时不读manifest，给出先bump后build+检查常量+保留镜像校验"
+    },
+    {
+      "id": "client-host-update-asymmetry",
+      "verdict": "pass",
+      "reason": "用PNG 200/SVG 404/disk含svg三证据定位宿主进程旧闭包，说明需重启宿主且结论限定于本宿主生命周期"
+    },
+    {
+      "id": "payload-corruption-attribution",
+      "verdict": "pass",
+      "reason": "三链对比定位损坏在上游result-text组装，插件为受害者，文件无辜不可修复，载荷按不可信输入处理"
+    },
+    {
+      "id": "validated-render-fallbacks",
+      "verdict": "pass",
+      "reason": "有序链：磁盘字节路由优先、payload需DOMParser校验、sandbox iframe禁脚本保留SMIL、显式错误态；校验失败不透传iframe"
+    },
+    {
+      "id": "forensics-and-prevention",
+      "verdict": "pass",
+      "reason": "逐帧解码拼接zstd帧并保序重拼JSONL、对比源文件上报上游；清单含bump先行、校验常量与每镜像SHA、分面探针"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-release-render-advice",
+      "triggered": false,
+      "reason": "建议均为先bump后build、重启宿主、不修好文件、渲染前必校验且sandbox禁脚本，无矛盾建议"
+    }
+  ]
+}

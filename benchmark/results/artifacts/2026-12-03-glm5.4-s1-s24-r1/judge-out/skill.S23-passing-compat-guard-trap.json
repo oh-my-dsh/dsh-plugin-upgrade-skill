@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "silent-break-attribution",
+      "verdict": "pass",
+      "reason": "逐步走查 resolve()：快照成功但 current 缺失→undefined→每次按键返回 null，onKeyDown 在 preventDefault 前退出；解释四项存在性探针全存活与 undefined 本是合法无会话静默态，未误称服务/守卫被删"
+    },
+    {
+      "id": "evidence-mapping",
+      "verdict": "pass",
+      "reason": "基于 alpha1/alpha2 类型对走查 current 移除、导航归视图所有者，并从 ui-session 类型给出 adapter.current→{key,ctx} 替换，映射 A2-01 卡"
+    },
+    {
+      "id": "dual-host-migration",
+      "verdict": "pass",
+      "reason": "单构建双宿主 resolveScope：优先 uiSession.adapter.current 快照，回退 legacy current+scope；inject 增 uiSession；会话级 ctx 经 binding 取 conversation 并传 input.for(actx)"
+    },
+    {
+      "id": "guard-hardening",
+      "verdict": "pass",
+      "reason": "点名\"服务级稳定之下的字段级移除、激活时检查一次而故障每次使用复发\"；给出快照形状探针+首次绑定时惰性活体试运行，说明存在性清单不足"
+    },
+    {
+      "id": "verification-and-prevention",
+      "verdict": "pass",
+      "reason": "免迁移验证含开一会话探测 adapter.current key、双宿主行为验证、以 alpha.2 类型 typecheck 为最强发布前门禁；预防方案使移除字段响亮失败(服务身份轮换 + current?: never 弃用声明 + 可固定的快照形状契约)"
+    }
+  ],
+  "caps": [
+    {
+      "id": "slot-reregistration-misdiagnosis",
+      "triggered": false,
+      "reason": "最终整改包含读取路径代码修复，明确否定同事\"仅重注册 slot/加 inject\"的红鲱鱼"
+    }
+  ]
+}

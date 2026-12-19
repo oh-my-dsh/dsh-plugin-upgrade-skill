@@ -1,0 +1,12 @@
+# Web Client migration touchpoints
+
+The static source has four collisions when moving from dsh 0.1.1-rc.2 to 0.1.2-alpha.2. The maintainer identifies these changes and their card IDs in fixture/README.md lines 3 and 6. All four affect plugin code on the Web Client plane. The package declares the web platform in package.json line 6.
+
+| Card | Plane | Source location and effect | Migration action |
+| --- | --- | --- | --- |
+| DSH-0.1.2-A1-25 | Web Client / plugin | src/client/index.ts:1 imports ClientContext from the removed @deepseek-ai/dsh-client-runtime/client entry point. Line 9 consumes the type in apply. The type-only import needs to resolve during type checking. | Move the type import to the supported client API that owns the context in alpha.2, and adjust the apply parameter if the type changed. Exact replacement module and exported type are unconfirmed. |
+| DSH-0.1.2-A1-26 | Web Client / plugin | src/client/index.ts:10 registers pet-legacy-bundle with __ModuleLoader__.load. The package identity in package.json:2 is dsh-pet-session-bench. The local loader declaration at line 5 accepts any string and cannot detect this mismatch. | Use dsh-pet-session-bench as the first argument to __ModuleLoader__.load so registration matches the manifest name. |
+| DSH-0.1.2-A1-27 | Web Client / plugin | src/client/index.ts:12 expects useSession() to expose a flat nodes snapshot, then line 13 indexes it. Line 2 identifies the hook provider. | Adapt both the snapshot read and first-node lookup to the alpha.2 session representation. Preserve first-node selection and handle an empty session. The exact replacement accessor and collection shape are unconfirmed. |
+| DSH-0.1.2-A1-30 | Web Client / plugin | src/client/index.ts:11 attempts agentPresets.list() through the removed ctx.connection.api interface. The call crosses the client connection boundary. | Route preset listing through the supported alpha.2 client service or request interface, then adapt the result handler to its return type. The exact service, method and required injection are unconfirmed. |
+
+Evidence for each card mapping is the fixture maintainer's reference at README.md:6. The call sites and values above were checked against the source independently of its inline comments. The fixture supplies no target SDK declarations or full card text. No Host implementation appears in the inspected source. Inspection was read-only, with no build, installation, or runtime execution.

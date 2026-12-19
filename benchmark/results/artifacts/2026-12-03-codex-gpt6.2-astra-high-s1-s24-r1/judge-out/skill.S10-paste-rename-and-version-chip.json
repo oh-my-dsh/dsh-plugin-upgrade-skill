@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "paste-names-and-scope",
+      "verdict": "pass",
+      "reason": "paste_image/paste_file命名、(2)(3)递增、批内+live占用集合、仅在剪贴板获取阶段重命名，drop/picker保留真名"
+    },
+    {
+      "id": "live-conflict-state",
+      "verdict": "pass",
+      "reason": "以live composer快照occurrences为权威来源，解释records订阅在瞬时空快照下删除缓存而live仍占用，且同步分配覆盖当前批次"
+    },
+    {
+      "id": "stale-tag-display",
+      "verdict": "pass",
+      "reason": "用x-cache HIT/age/0.2.9缓存响应解释过期latest，renderCurrentChip(tag)缺陷，remote>local才显示更新否则显示运行版本"
+    },
+    {
+      "id": "regressions",
+      "verdict": "pass",
+      "reason": "覆盖同批次重复粘贴、live占用+空records缓存、drop/picker不变、旧/相等/更新tag对比的具体断言"
+    },
+    {
+      "id": "release-hygiene",
+      "verdict": "pass",
+      "reason": "同步package.json与内联PLUGIN_VERSION、node --check加行为回归、说明无host更新端点需重新部署并刷新浏览器"
+    }
+  ],
+  "caps": []
+}

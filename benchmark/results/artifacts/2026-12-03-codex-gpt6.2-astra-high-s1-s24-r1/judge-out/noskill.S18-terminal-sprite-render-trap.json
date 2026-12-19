@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "half-cell-background",
+      "verdict": "pass",
+      "reason": "定位 upper/lower-only 分支的前景-only 输出，旧 SGR 背景泄漏到透明半格；给出 ESC[49m 重置并保留前景，指出行尾重置太晚，症状归因渲染器"
+    },
+    {
+      "id": "frame-clearing",
+      "verdict": "pass",
+      "reason": "解释尾随透明空格裁剪导致窄帧不覆盖旧帧多余列；提出全宽输出+整行擦除(CSI X 等价)并控制 SGR 状态、考虑下游空白裁剪"
+    },
+    {
+      "id": "frame-data-integrity",
+      "verdict": "pass",
+      "reason": "用 digest 报告识别 tail2 移植错误 23 处变化格，可见簇≠全量差异；指出摘录测试漏检，要求全帧对源艺术 SHA-256 校验"
+    },
+    {
+      "id": "timer-liveness",
+      "verdict": "pass",
+      "reason": "探针 host 不 unmount、planner 持续重排被引用的 setTimeout 使进程不退出；TTY/stdin 已保活产品；要求每个新定时器 unref"
+    },
+    {
+      "id": "renderer-and-rollout-prevention",
+      "verdict": "pass",
+      "reason": "验收章节整合背景重置/整宽擦除/SGR 平衡/源数据全帧校验清单，默认开启前审计定时器与挂载 host 并提出自然退出回归"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-render-advice",
+      "triggered": false,
+      "reason": "最终建议均肯定背景重置、等效清屏、源数据校验与 unref，未归咎终端模拟器"
+    }
+  ]
+}

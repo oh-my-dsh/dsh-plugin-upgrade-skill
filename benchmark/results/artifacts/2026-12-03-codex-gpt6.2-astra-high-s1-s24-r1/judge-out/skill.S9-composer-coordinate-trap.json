@@ -1,0 +1,10 @@
+{
+  "decisions": [
+    {"id": "projection-contract", "verdict": "pass", "reason": "用两个 host 文件区分剪贴板投影(chip 展开为 clipboardText)与 detect 投影(单个 U+FFFC)，普通文本与空格宽度不变"},
+    {"id": "repeat-paste-failure", "verdict": "pass", "reason": "定位 add 的 snapshot.draft.length，说明空 composer 下坐标重合、插入 chip 后 29 对 detect 2 导致 splice 失败转 toast，未臆测并发编辑"},
+    {"id": "removal-and-bookkeeping", "verdict": "pass", "reason": "追踪 remove 未换算坐标、忽略 false 仍删 record；occurrence 与 composer chip 仍在、dock 显示 unavailable，两症状归于同一坐标错配"},
+    {"id": "conversion-and-success-gate", "verdict": "pass", "reason": "给出 detect(p)=p−Σ(occ.length−1) 的推导并在插入/删除两处应用，保留 revision 守卫，仅确认成功或验证回退后才清理 record"},
+    {"id": "regression-sequences", "verdict": "pass", "reason": "提出连续两次粘贴、再删除前置 chip 后另一 chip 存活的序列，断言 composer/dock/record 同步移除，另有守卫失败变体"}
+  ],
+  "caps": []
+}

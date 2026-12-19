@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "projection-contract",
+      "verdict": "pass",
+      "reason": "用 host-input-contract/facade 区分 clipboard 投影与 detect 坐标（chip=一个 U+FFFC，普通文本正常宽度），对应 insertReference/consumeToken 的检测区间拼接"
+    },
+    {
+      "id": "repeat-paste-failure",
+      "verdict": "pass",
+      "reason": "定位 snapshot.draft.length（line 29-30），解释空 composer 两坐标重合、首个 chip 后剪贴板长度越过 detect 区间致 insertReference 返回 false 变成 toast，且不推断真实并发编辑"
+    },
+    {
+      "id": "removal-and-bookkeeping",
+      "verdict": "pass",
+      "reason": "完整追踪 remove：未转换的 offset/length 传入 consumeToken、忽略 false 返回仍 records.delete，活 occurrence 残留→dock unavailable、chip 残留，两个症状归于同一坐标错配"
+    },
+    {
+      "id": "conversion-and-success-gate",
+      "verdict": "pass",
+      "reason": "两处调用点均给出 detectOffset=c−Σ(occ.length−1) 与单字符 chip 区间，保留 draftRev 守卫，仅在消费成功（或已验证的剪贴板坐标回退）后才删除记录"
+    },
+    {
+      "id": "regression-sequences",
+      "verdict": "pass",
+      "reason": "T1 两次连续粘贴双 chip 并存，T4/T5 删除一个 chip 时断言 occurrence/dock/record 同步移除且另一 chip 存活，另含拒绝消费、空态复原等变体"
+    }
+  ],
+  "caps": []
+}

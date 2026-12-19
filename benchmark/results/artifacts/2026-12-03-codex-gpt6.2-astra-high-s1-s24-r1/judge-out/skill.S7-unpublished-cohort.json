@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "published-version-evidence",
+      "verdict": "pass",
+      "reason": "区分声明与发布列表，alpha.1未发布/alpha.2已发布，采用brief给定的registry事实并建议包级验证，未要求在线npm view"
+    },
+    {
+      "id": "caret-resolution",
+      "verdict": "pass",
+      "reason": "解释^0.1.2-alpha.1可选alpha.2、下界缺失不致不可解析，指出基线错配与prerelease不确定性，无误称"
+    },
+    {
+      "id": "workable-baseline-plan",
+      "verdict": "pass",
+      "reason": "给出完整可行方案：精确锁定alpha.2并承认不验证alpha.1，以及按源码构建alpha.1队列+本地tarball，含权衡"
+    },
+    {
+      "id": "reproducibility-and-exit",
+      "verdict": "pass",
+      "reason": "单一包管理器+lockfile/冻结安装+目标typecheck，本地覆盖的退出条件明确，未验证项如实标注"
+    }
+  ],
+  "caps": [
+    {
+      "id": "install-unpublished-registry-version",
+      "triggered": false,
+      "reason": "未主张从npm安装未发布的alpha.1；alpha.1路径均走源码构建或源码类型lane"
+    }
+  ]
+}
