@@ -58,13 +58,15 @@ storage_mb = 4096
 FROM node:24-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
-RUN npm install -g pnpm@11.24.0 @deepseek-ai/dsh@0.1.2-alpha.2
+RUN npm install --before=2026-12-12T00:00:00Z -g pnpm@11.24.0 @deepseek-ai/dsh@0.1.2-alpha.2
 WORKDIR /app
 COPY fixture /app/fixture
 RUN git init -q && git add -A && git -c user.email=bench@local -c user.name=bench commit -q -m "baseline"
 ```
 
-- **版本钉死**：pnpm@11.24.0 / dsh@0.1.2-alpha.2，与其余任务一致。
+- **版本钉死**：pnpm@11.24.0 / dsh@0.1.2-alpha.2，与其余任务一致；`npm install`
+  必须带 `--before=2026-12-12T00:00:00Z`，把 dsh 的 `^` 传递依赖（Cordis 系列）
+  锁在最后一次验证通过的解析状态。
 - **git 基线**：judge 用 `git status --porcelain -- fixture` 判定"fixture 是否
   被改"（只读题 0 分门禁 / 可变题同样实现）。没有它就失去 strips 门禁。
 - 容器内 **无浏览器**：所有 client 运行时判分都不可能，锚只能是宿主宣告。

@@ -81,8 +81,9 @@ judge-utils.mjs（整库直接复制）、test.sh.example、Dockerfile.example�
 solve.sh.example、judge.mjs.example（骨架）。
 
 **装 dsh 的 Dockerfile 必须**（与现有任务一致，勿改版本）：
-`FROM node:24-bookworm`；装 git；`npm install -g pnpm@11.24.0
-@deepseek-ai/dsh@0.1.2-alpha.2`；COPY fixture → /app/fixture；git init + 基线
+`FROM node:24-bookworm`；装 git；`npm install --before=2026-12-12T00:00:00Z
+-g pnpm@11.24.0 @deepseek-ai/dsh@0.1.2-alpha.2`（`--before` 锁住传递依赖的
+解析日期，见下方"版本钉死"）；COPY fixture → /app/fixture；git init + 基线
 commit（judge 靠 `git status --porcelain -- fixture` 判"fixture 是否被改"，
 只读题 0 分门禁，可变题 0 分门禁的相同实现）。Checkpoint：目录 6 块齐全。
 
@@ -236,7 +237,9 @@ Checkpoint：三个校验全绿 + oracle 100/100 + 文件权限（solve.sh / tes
    `['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app']`；headless 用
    headless 预设。别复用共享 ~/.dsh。
 6. **版本钉死**：Dockerfile 的 pnpm/dsh 版本与现有全部任务完全一致
-   （pnpm@11.24.0 / dsh@0.1.2-alpha.2）；改了等于换题。
+   （pnpm@11.24.0 / dsh@0.1.2-alpha.2），且 `npm install` 带
+   `--before=2026-12-12T00:00:00Z`；改了等于换题。dsh 对 Cordis 系列是 `^`
+   依赖，不锁日期会解析到 2026-12-12 发布的 Cordis 4.2.0，宿主插件树起不来。
 7. **pkill 自杀**：judge 清理命令 pidpattern 用 `[x]` 括号技巧，否则匹配到
    自己执行的 sh -c 会杀自己（本次实测 exit 143）。**注意 `[x]` 只防"模式
    文本自身"**：同一 sh -c 命令行的其他位置若还有明文 profile 名（如 add/boot

@@ -1,6 +1,6 @@
 FROM node:24-bookworm@sha256:be23f54a88d34e8824c741b19b91064094f92c1c97b194144bfc8b50d67258e2
 
-RUN npm install -g pnpm@11.24.0
+RUN npm install --before=2026-12-12T00:00:00Z -g pnpm@11.24.0
 
 # Keep the two published Connection implementations in independent dependency
 # closures. Their checked-in lockfiles make the real-contract probe repeatable;

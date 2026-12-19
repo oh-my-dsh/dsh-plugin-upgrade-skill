@@ -4,7 +4,7 @@
 # 迁移目标 cohort 预热进 pnpm store，避免 trial 内 agent/judge 阶段再依赖网络。
 FROM node:24-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
-RUN npm install -g pnpm@11.24.0 @deepseek-ai/dsh@0.1.2-alpha.2
+RUN npm install --before=2026-12-12T00:00:00Z -g pnpm@11.24.0 @deepseek-ai/dsh@0.1.2-alpha.2
 WORKDIR /app
 COPY fixture /app/fixture
 RUN cd /app/fixture && pnpm install --frozen-lockfile
