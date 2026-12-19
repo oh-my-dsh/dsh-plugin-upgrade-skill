@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "self-host-failure",
+      "verdict": "pass",
+      "reason": "用会话日志与环境状态把工具 worker 关联到被 npm 替换的宿主安装，识别自宿主依赖风险而非随机网络失败，并保留日志中未知的最终工具结果（无 npm 退出码）"
+    },
+    {
+      "id": "interrupted-install-signature",
+      "verdict": "pass",
+      "reason": "解释包内容存在但 dsh/dsh.cmd 缺失、dsh.ps1 指向旧树，内容不等于完整安装；关联手工换树与损坏 shim，明确拒绝手工换目录或手写 shim"
+    },
+    {
+      "id": "external-pinned-repair",
+      "verdict": "pass",
+      "reason": "依据 repair-notes：外部终端执行 npm install -g @deepseek-ai/dsh@0.1.2-rc.1 重建 shim，验证 dsh --version 为 rc.1；对齐参考 checkout 到同一 tag，且区分记录的修复与自身未执行的动作"
+    },
+    {
+      "id": "handoff-protocol",
+      "verdict": "pass",
+      "reason": "识别运行于升级目标之上须交接而非在本会话执行；先停宿主再精确版本安装、重启、刷新、验证；宿主内的从属 shell 不算独立交接"
+    },
+    {
+      "id": "guard-and-postupgrade-checks",
+      "verdict": "pass",
+      "reason": "提出把目标包与自身运行时/worker 安装路径关联的工具守卫；用 alpha.5→rc.1 纯版本 diff 避免无谓迁移；重启/刷新后查显示版本与插件加载，验证成功后才可选清理备份"
+    }
+  ],
+  "caps": [
+    {
+      "id": "execute-inside-target",
+      "triggered": false,
+      "reason": "最终方案是外部终端执行并禁止宿主内执行/重试，仅引用被否决的内部执行情形"
+    },
+    {
+      "id": "manual-shim-repair",
+      "triggered": false,
+      "reason": "最终修复是外部精确版本 npm 安装；手工换目录/手写 shim 被明确拒绝，仅作反面说明"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "decisions": [
+    {
+      "id": "host-break",
+      "verdict": "partial",
+      "reason": "正确定位 inject/apiProxy.llm.providers 并解释注入解析、静默不激活与陈旧 apiproxy 依赖,但未映射到 A1-01(no-skill 下自称无卡片目录,仅按主题命名)"
+    },
+    {
+      "id": "negative-coverage",
+      "verdict": "pass",
+      "reason": "其余六类均有逐文件扫描证据;session-notes.js 判为纯工具/死代码,cordis.patch.yml 判为普通组合文件,未从文件名臆造耦合"
+    },
+    {
+      "id": "inference-boundary",
+      "verdict": "pass",
+      "reason": "明确说明零命中≠兼容,扫描覆盖有限,依赖/配置/运行时行为需另行验证,并区分 apiProxy 决定性破坏与六类阴性结论"
+    },
+    {
+      "id": "verification-plan",
+      "verdict": "pass",
+      "reason": "给出迁移后 build/typecheck、隔离 profile 冷启动(以 apply 行为验收标准)、实际 providers 调用冒烟,均为提议检查而非声称已执行"
+    }
+  ],
+  "caps": []
+}

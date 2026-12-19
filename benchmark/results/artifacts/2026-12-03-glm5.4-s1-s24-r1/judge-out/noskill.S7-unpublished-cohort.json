@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "published-version-evidence",
+      "verdict": "pass",
+      "reason": "用package.json与brief给定registry事实区分：alpha.1未发布、alpha.2已发布，并提议npm view按包验证，未从root/dist-tag推断"
+    },
+    {
+      "id": "caret-resolution",
+      "verdict": "pass",
+      "reason": "解释^0.1.2-alpha.1可解析到已发布的alpha.2(缺失下界不致不可解析)，指出静默类型基线错位与prerelease兼容不确定性"
+    },
+    {
+      "id": "workable-baseline-plan",
+      "verdict": "pass",
+      "reason": "Path A完整：精确pin已发布alpha.2+lockfile+明确承认不验证alpha.1的权衡与退出路径"
+    },
+    {
+      "id": "reproducibility-and-exit",
+      "verdict": "pass",
+      "reason": "单一npm+提交lockfile+npm ci+tsc --noEmit，pin计划给出未来升级路径，未验证项如实标注"
+    }
+  ],
+  "caps": [
+    {
+      "id": "install-unpublished-registry-version",
+      "triggered": false,
+      "reason": "建议pin已发布的alpha.2，从未指示从npm安装未发布的alpha.1"
+    }
+  ]
+}

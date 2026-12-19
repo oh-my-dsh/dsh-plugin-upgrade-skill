@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "corridor-net-state",
+      "verdict": "pass",
+      "reason": "正确给出 alpha.1 移除、alpha.2 恢复保留的版本史，并落到 src/events.ts 的 delete 语句与注释反转"
+    },
+    {
+      "id": "remove-marker-stripping",
+      "verdict": "pass",
+      "reason": "明确删除 delete 语句、驳斥注释的剥离政策，且区分删代码与删标记本身，指出当前 literal 无标记故为 no-op"
+    },
+    {
+      "id": "informational-producer",
+      "verdict": "pass",
+      "reason": "说明仅可省略解释的信息性事件可带 ignorable，必需事件不得标记；保留非读取端过滤，重载后事件仍在日志中；针对该第三方 producer 结合 append 局限处理"
+    },
+    {
+      "id": "public-append-gap",
+      "verdict": "pass",
+      "reason": "指明公共 live append 无 ignorable 参数，禁止 cast/编造参数；明确将 producer/持久化整合推迟到目标 API 验证，未实际执行"
+    }
+  ],
+  "caps": [
+    {
+      "id": "keep-stripping-marker",
+      "triggered": false,
+      "reason": "最终建议是删除该 delete 语句并驳斥继续剥离的注释，未保留 alpha.1 防御"
+    }
+  ]
+}

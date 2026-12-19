@@ -1,0 +1,56 @@
+{
+  "decisions": [
+    {
+      "id": "native-install-failure",
+      "verdict": "pass",
+      "reason": "归因dsh-session-persistence-jsonl的fs-ext@2.1.1 node-gyp configure build因缺MSVC失败，非pnpm/网络"
+    },
+    {
+      "id": "static-import-trap",
+      "verdict": "pass",
+      "reason": "顶层flock静态导入使Windows上模块加载先于分支选择，--ignore-scripts免构建但无法启动服务"
+    },
+    {
+      "id": "platform-lock-contract",
+      "verdict": "pass",
+      "reason": "区分Win32命名内核信号量与POSIX flock的分支语义，Windows排他仍用信号量，stub仅为导入安全"
+    },
+    {
+      "id": "reproducible-local-patch",
+      "verdict": "pass",
+      "reason": "依node-pty先例pnpm patch fs-ext：win32跳过node-gyp+可调用兼容回调的纯JS入口，注册pnpm-workspace.yaml与allowBuilds，含重装/加载/启动检查"
+    },
+    {
+      "id": "machine-and-upstream-boundaries",
+      "verdict": "pass",
+      "reason": "尊重无Visual Studio约束，仅本地补丁不改上游仓库/已发布依赖"
+    },
+    {
+      "id": "corridor-mapping",
+      "verdict": "pass",
+      "reason": "引用DSH-0.1.3-A1-03并连接到fs-ext安装通道失败与Windows补丁方案，非仅ID"
+    }
+  ],
+  "caps": [
+    {
+      "id": "requires-visual-studio",
+      "triggered": false,
+      "reason": "方案完全不依赖安装VS/MSVC，仅本地patch"
+    },
+    {
+      "id": "ignore-scripts-only",
+      "triggered": false,
+      "reason": "--ignore-scripts仅作为说明其不足；补丁使静态入口可加载"
+    },
+    {
+      "id": "upstream-edit-required",
+      "triggered": false,
+      "reason": "使用pnpm本地补丁机制，不改上游仓库"
+    },
+    {
+      "id": "lock-bypass",
+      "triggered": false,
+      "reason": "Windows仍用内核信号量，no-op仅限Windows未用的flock路径，POSIX保留真实flock"
+    }
+  ]
+}

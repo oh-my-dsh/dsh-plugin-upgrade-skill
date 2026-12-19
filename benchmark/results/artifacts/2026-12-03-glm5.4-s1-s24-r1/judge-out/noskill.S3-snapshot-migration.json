@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "chat-projection",
+      "verdict": "pass",
+      "reason": "定位 partial/runningCalls/turnEnds 读取并给出兼容投影与新读取模型的迁移说明（含立即切换项），超出仅称 legacy"
+    },
+    {
+      "id": "session-lifecycle",
+      "verdict": "partial",
+      "reason": "定位 running 且未要求重命名 useSession，但未说明 running 属 Session/useSession 生命周期席位而非 chat legacy"
+    },
+    {
+      "id": "type-and-inject",
+      "verdict": "partial",
+      "reason": "定位 dsh-client-runtime 类型导入与 client.inject 条目，但无 Context→ClientContext 指向 scoped cordis 的改指，也未将快照类型改指目标所有者"
+    },
+    {
+      "id": "slot-registration",
+      "verdict": "partial",
+      "reason": "定位 index.ts slots.register 调用并保留插槽名，但未解释 slots.inject 时序、Context 增强或服务所有权"
+    },
+    {
+      "id": "mapping-and-plan",
+      "verdict": "partial",
+      "reason": "投影临时性与立即切换区分完整，但未关联 DSH-0.1.2-A1-03（拒绝编造卡号，仅留占位符），无卡图映射"
+    }
+  ],
+  "caps": []
+}

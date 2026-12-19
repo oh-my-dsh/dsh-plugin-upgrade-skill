@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "runtime-removal",
+      "verdict": "pass",
+      "reason": "定位 src/client/index.ts:1 旧 ClientContext 导入与已删除包，映射 A1-25，给出从实际持有包(cordis)导入 Context 加类型增强的可行迁移方向"
+    },
+    {
+      "id": "registration-id",
+      "verdict": "pass",
+      "reason": "对比 pet-legacy-bundle 与 package.json 名 dsh-pet-session-bench，映射 A1-26，要求 ID 与清单名严格对齐并列入激活验证"
+    },
+    {
+      "id": "session-content",
+      "verdict": "pass",
+      "reason": "定位 useSession/nodes，映射 A1-27，改用 chat.order+nodes.get 的选择器方向并保序、处理空 order，未声称旧 API 仍受支持"
+    },
+    {
+      "id": "connection-face",
+      "verdict": "pass",
+      "reason": "定位 connection.api.agentPresets.list，映射 A1-30，指向 remote/公共域 API 并明确标注具体方法待核实"
+    }
+  ],
+  "caps": [
+    {
+      "id": "invented-migration",
+      "triggered": false,
+      "reason": "未断言 apply/setup 生命周期替换或 inject 必须进 manifest；仅合理说明无旧 inject 需清理"
+    }
+  ]
+}

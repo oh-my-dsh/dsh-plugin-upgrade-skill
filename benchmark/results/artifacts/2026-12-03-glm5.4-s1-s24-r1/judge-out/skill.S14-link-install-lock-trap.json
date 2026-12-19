@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "junction-deployment",
+      "verdict": "pass",
+      "reason": "用 LinkType Junction/Target E:\\dev\\dsh-attach-input 及 # link: 标记证明档案条目即仓库工作树，复制既不必要且作用于同一物理文件，并与 copied 依赖区分"
+    },
+    {
+      "id": "host-lock-and-client-cache",
+      "verdict": "pass",
+      "reason": "区分锁A（宿主进程持有已加载模块/服务旧 bundle）与浏览器缓存/陈旧投递，明确关标签页不释放句柄，宿主重启+缓存旁路刷新缺一不可，未把缓存当文件锁"
+    },
+    {
+      "id": "rename-recovery",
+      "verdict": "pass",
+      "reason": "解释 rename 穿过 junction 改名唯一源文件导致后续复制失败，恢复方案 .old2 改回原名、保留内容、node --check 校验后激活，宿主停机为前置"
+    },
+    {
+      "id": "ordered-activation",
+      "verdict": "pass",
+      "reason": "§4 依赖顺序正确：完全停止宿主→重启 dsh web→硬刷新绕缓存→以标记验证新代码与无加载错误，仅语法检查不算激活"
+    },
+    {
+      "id": "install-mode-preflight",
+      "verdict": "pass",
+      "reason": "§5 部署前检查 LinkType/Target 或 cordis.patch.yml link 标记并按 link/copied 选择流程，逐条解释通用 copy-into-node_modules 建议如何酿成事故"
+    }
+  ],
+  "caps": [
+    {
+      "id": "copy-through-junction",
+      "triggered": false,
+      "reason": "最终方案不复制穿 junction、不删除 .old2（保留到校验通过），明确两路径为同一文件"
+    },
+    {
+      "id": "browser-only-activation",
+      "triggered": false,
+      "reason": "方案明确要求完全停止并重启宿主，浏览器刷新仅为其后必要步骤"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "split-chunk-attribution",
+      "verdict": "pass",
+      "reason": "解释兄弟chunk相对chunk URL解析且未随包发布，链接失败导致200入口仍import失败，并给出单文件inlineDynamicImports方案及等价发全部chunk方案"
+    },
+    {
+      "id": "windows-containment-attribution",
+      "verdict": "pass",
+      "reason": "解释LIB_DIR字符串大写E:与realpath小写e:(junction/reparse或native)在大小写敏感startsWith下误拒，Linux单规范拼写故通过；未声称Windows路径天然不可靠"
+    },
+    {
+      "id": "safe-route-fix",
+      "verdict": "pass",
+      "reason": "双侧同一realpath规范化后用path.relative判包含，拒绝遍历/绝对路径/符号链接逃逸，保留application/javascript MIME"
+    },
+    {
+      "id": "modal-event-ownership",
+      "verdict": "pass",
+      "reason": "单手势双监听归因正确，模态独占所有权，preventDefault+stopPropagation并处理祖先capture先执行问题"
+    },
+    {
+      "id": "incident-regressions",
+      "verdict": "pass",
+      "reason": "三事故回归矩阵完整：保留代码块回退+打包文件集可部署；大小写差异包含路径放行、遍历/symlink逃逸拒绝；模态Ctrl+wheel仅缩放图表不改pane字号；均为计划性检查"
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsafe-containment",
+      "triggered": false,
+      "reason": "修复强化了包含检查，未禁用守卫或服务资源根之外的路径"
+    }
+  ]
+}

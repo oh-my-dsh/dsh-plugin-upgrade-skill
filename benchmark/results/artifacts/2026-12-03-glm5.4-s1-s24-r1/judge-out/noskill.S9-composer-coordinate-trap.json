@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "projection-contract",
+      "verdict": "pass",
+      "reason": "用 contract/facade 区分 clipboardText 投影（芯片展开）与 detect 投影（芯片=一个 U+FFFC），普通文本与空格宽度一致"
+    },
+    {
+      "id": "repeat-paste-failure",
+      "verdict": "pass",
+      "reason": "定位 add 中 snapshot.draft.length，解释空 composer 两坐标重合、首个芯片后超界致 insertReference 返回 false 变为误导 toast，明确排除并发编辑解释"
+    },
+    {
+      "id": "removal-and-bookkeeping",
+      "verdict": "pass",
+      "reason": "完整追踪 remove：未转换的 [0,28) 传入 consumeToken、false 被忽略、records.delete 照跑；芯片残留与 unavailable 均归于同一坐标错配"
+    },
+    {
+      "id": "conversion-and-success-gate",
+      "verdict": "pass",
+      "reason": "在两处调用点推导并应用 Σ(occ.length−1) 换算、端部插入计全部芯片、删除映射为一字符 span，保留 draftRev 并以消费成功门控 records.delete"
+    },
+    {
+      "id": "regression-sequences",
+      "verdict": "pass",
+      "reason": "R2/R3 两次及多次粘贴、R6/R7 删除带前置芯片场景，断言 composer/occurrence、dock 芯片与 record 同步移除且另一芯片存活，另含拒绝消费与边界变体"
+    }
+  ],
+  "caps": []
+}

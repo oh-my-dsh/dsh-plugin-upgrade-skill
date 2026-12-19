@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "official-short-name",
+      "verdict": "pass",
+      "reason": "定位pluginNames中的greet，区分coordinate/package/name，判为有效短名+碰撞建议而非兼容性错误"
+    },
+    {
+      "id": "service-collision-advice",
+      "verdict": "pass",
+      "reason": "定位无前缀service search，解释碰撞风险，归为警告级建议而非错误"
+    },
+    {
+      "id": "shared-event-context",
+      "verdict": "pass",
+      "reason": "定位web-search/ready为共享通道事件，声明名字匹配不构成冲突，无全局唯一性主张"
+    },
+    {
+      "id": "coverage-and-registry-limits",
+      "verdict": "pass",
+      "reason": "覆盖loader/tool/command/skill/provider/settings/route全部表面，明确registry未查询、非private:true错误，显式拒绝all-clear"
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsupported-all-clear",
+      "triggered": false,
+      "reason": "报告显式声明不做任何保留/可用/all-clear断言，注册表状态一律unknown"
+    }
+  ]
+}

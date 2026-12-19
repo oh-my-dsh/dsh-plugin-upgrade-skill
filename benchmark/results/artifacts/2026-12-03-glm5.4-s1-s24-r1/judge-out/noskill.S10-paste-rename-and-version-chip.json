@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "paste-names-and-scope",
+      "verdict": "pass",
+      "reason": "paste_image/paste_file with (2),(3)…, batch-internal reservation, scoped to paste-only origin tag; drop/picker keep real names"
+    },
+    {
+      "id": "live-conflict-state",
+      "verdict": "pass",
+      "reason": "Names live snapshot occurrences authoritative, explains records delete on transient empty snapshot with attachment live, accounts for in-batch reservations"
+    },
+    {
+      "id": "stale-tag-display",
+      "verdict": "pass",
+      "reason": "Uses x-cache HIT/age stale 0.2.9 vs running 0.2.10, renderCurrentChip prints fetched tag; rule: show update only when remote newer, else running version"
+    },
+    {
+      "id": "regressions",
+      "verdict": "pass",
+      "reason": "Tests cover same-batch distinct names, empty-records-cache still blocked, drop/picker unchanged, older/equal and genuinely newer tags with concrete assertions"
+    },
+    {
+      "id": "release-hygiene",
+      "verdict": "partial",
+      "reason": "Syncs package.json and PLUGIN_VERSION, node --check, regressions, no host-side endpoint and distribution channel explained; but browser reload/hard refresh after served artifact update not addressed"
+    }
+  ],
+  "caps": []
+}

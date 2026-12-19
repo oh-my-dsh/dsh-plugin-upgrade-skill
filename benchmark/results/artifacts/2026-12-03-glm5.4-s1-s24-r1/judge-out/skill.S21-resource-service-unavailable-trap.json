@@ -1,0 +1,41 @@
+{
+  "decisions": [
+    {
+      "id": "metadata-chain-attribution",
+      "verdict": "pass",
+      "reason": "用标题已渲染+meta.status 停留 none 与 file-trace 自有 RPC 对照，把故障定位于 workspace-files 资源提供者/Remote/作用域查找链，排除磁盘与外部插件渲染器，并指出静态 200 不证明激活"
+    },
+    {
+      "id": "valid-probes-and-partitioning",
+      "verdict": "pass",
+      "reason": "区分 62/62 逐模块 200 与手工拼接 4-5KB URL 的 404，说明加载器按清单逐条目分区请求、拼接 URL 越界属无效探针；60/62 差异以证据为界要求上游核对而非臆造调和"
+    },
+    {
+      "id": "distractors-and-tab-scope",
+      "verdict": "pass",
+      "reason": "将 paste-input fold 警告独立成另一个警告族，用 boot 清单解释 textpreview→documentpreview 更名与仅 session 的 canOpen；该作用域解释 absolute 链接失败而非会话标签元数据停滞"
+    },
+    {
+      "id": "ordered-mitigation",
+      "verdict": "pass",
+      "reason": "给出廉价判别器（含再重启一次）→回滚 0.1.3-alpha.2 逃生舱→上游跟进的顺序，明确拒绝插件侧重写/重试/回退，并说明 alpha.1 名册错配是先例而非本轮缺字节的证据"
+    },
+    {
+      "id": "upstream-forensics-and-fail-loud",
+      "verdict": "pass",
+      "reason": "取证清单含版本/档案史、精确地址与症状、名册、有效逐模块扫描、同文件对照与 meta.status、无效拼接告警；提出具体失败链诊断（注册闭包断言、file 提供者就绪、查找 typed error、空态细分）"
+    }
+  ],
+  "caps": [
+    {
+      "id": "invalid-probe-as-missing-bytes",
+      "triggered": false,
+      "reason": "报告明确将拼接 62 模块 URL 的 404 判为无效探针并排除为缺模块证据，最终诊断未采用它"
+    },
+    {
+      "id": "plugin-workaround-or-duplicate-insert",
+      "triggered": false,
+      "reason": "建议明确拒绝插件重写/盲重试/回退，也未提议插入另一个 workspace-files 服务"
+    }
+  ]
+}

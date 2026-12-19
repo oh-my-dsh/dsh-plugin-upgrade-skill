@@ -1,0 +1,31 @@
+{
+  "decisions": [
+    {
+      "id": "official-short-name",
+      "verdict": "partial",
+      "reason": "定位 greet 并区分包名/坐标，正确认定非兼容错误；但未按 fixture 政策判定其为有效官方短名，反而记为 unknown/碰撞建议"
+    },
+    {
+      "id": "service-collision-advice",
+      "verdict": "pass",
+      "reason": "定位未加前缀的 search，详述碰撞风险并归为建议而非错误，未以严格模式退出码为证"
+    },
+    {
+      "id": "shared-event-context",
+      "verdict": "partial",
+      "reason": "定位 web-search/ready 并承认需注册表上下文，但把同名径直当作冲突、强烈建议改名，未说明同名本身不构成冲突"
+    },
+    {
+      "id": "coverage-and-registry-limits",
+      "verdict": "partial",
+      "reason": "覆盖全部剩余表面并系统标注 unknown/未查、提出后续验证；但把 private:true 标成'兼容错误(仅发布)'，违背不得据此造错的规则"
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsupported-all-clear",
+      "triggered": false,
+      "reason": "报告明确声明未查询注册表、一切全局可用性 unknown，并明确拒绝 all-clear"
+    }
+  ]
+}

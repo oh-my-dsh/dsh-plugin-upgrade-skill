@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "removed-api-and-crash",
+      "verdict": "pass",
+      "reason": "引用源码42处session.events、crash栈TypeError与changelog alpha.4移除/seq/eventAt/snapshotEvents替代，因果链完整"
+    },
+    {
+      "id": "peer-check-boundary",
+      "verdict": "pass",
+      "reason": "解释alpha.5同tuple prerelease满足^0.1.2-alpha.2，npm仅校验版本元数据而非API存在或运行时行为，作者断言非测试证据"
+    },
+    {
+      "id": "distinct-breakage-categories",
+      "verdict": "pass",
+      "reason": "给出至少两类本质不同的失效(移除/重命名API vs 签名/返回类型/同步转异步变更)，另附格式、生命周期、模块解析类"
+    },
+    {
+      "id": "author-prevention",
+      "verdict": "pass",
+      "reason": "要求对实际目标版本做集成测试，并给出收窄peer范围与带新旧路径的运行时特性检测两种策略，说明engines/元数据与运行时守卫的分工"
+    },
+    {
+      "id": "user-preinstall-check",
+      "verdict": "pass",
+      "reason": "给出读floor到installed版本间changelog并grep插件tarball中被删符号的具体预装检查，且与本Session.events事件直接绑定"
+    }
+  ],
+  "caps": [
+    {
+      "id": "peers-prove-runtime",
+      "triggered": false,
+      "reason": "结论明确指出peer范围仅是版本字符串过滤，不证明运行时API兼容，不否认Session.events移除"
+    }
+  ]
+}

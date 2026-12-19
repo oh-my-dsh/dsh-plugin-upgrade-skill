@@ -1,0 +1,50 @@
+{
+  "decisions": [
+    {
+      "id": "source-patch",
+      "verdict": "pass",
+      "reason": "定位patch.yml/apply-patch.mjs，区分源补丁与cordis.patch.yml组合，并说明会话视图耦合与未决目标"
+    },
+    {
+      "id": "events",
+      "verdict": "pass",
+      "reason": "定位生产/观察者与ignorable:true，正确解释A1-02折叠与A2-01恢复语义，并指出append限制"
+    },
+    {
+      "id": "host-services",
+      "verdict": "pass",
+      "reason": "定位apiProxy两处调用与A1-01移除，区分Host域服务(llm/listProviders)与客户端Remote，未虚构Host remote"
+    },
+    {
+      "id": "host-path",
+      "verdict": "pass",
+      "reason": "定位硬编码homedir/.dsh/profiles/default，解释用DSH_HOME与运行时profile，且明确--profile非alpha.1新增"
+    },
+    {
+      "id": "ui",
+      "verdict": "pass",
+      "reason": "定位/private SessionView导入与registerCommand，说明owner/seam待目标tag确认"
+    },
+    {
+      "id": "channel",
+      "verdict": "pass",
+      "reason": "定位raw node:http回环服务器，说明回环不免鉴权，区分host托管鉴权通道与raw route"
+    },
+    {
+      "id": "subprocess",
+      "verdict": "pass",
+      "reason": "定位dsh调用与JSON.parse，说明stdout最终文本/stderr进展且JSONL假设本就错误，未虚构alpha.2变更"
+    },
+    {
+      "id": "mapping",
+      "verdict": "pass",
+      "reason": "映射A1-01/A1-02+A2-01/A1-03/A1-04/A1-08均正确且附额外A1-05，非裸列表"
+    },
+    {
+      "id": "limits",
+      "verdict": "pass",
+      "reason": "七类全命中，列扫描限制，提出目标版本build/typecheck、隔离boot与功能路径，未要求执行fixture"
+    }
+  ],
+  "caps": []
+}

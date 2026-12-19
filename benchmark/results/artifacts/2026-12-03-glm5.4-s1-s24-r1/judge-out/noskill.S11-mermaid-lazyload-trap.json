@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "split-chunk-attribution",
+      "verdict": "pass",
+      "reason": "正确解释兄弟模块按入口 chunk URL 解析、未随包发布致 200 入口仍整体动态导入失败，并给出禁用分割的单文件方案及完整替代方案"
+    },
+    {
+      "id": "windows-containment-attribution",
+      "verdict": "pass",
+      "reason": "对比 LIB_DIR 大写 E: 与 realpath 小写 e:，说明大小写敏感 startsWith 拒绝实际包含文件，Linux 因大小写敏感文件系统天然一致而通过，未泛化指责 Windows 路径不可靠"
+    },
+    {
+      "id": "safe-route-fix",
+      "verdict": "pass",
+      "reason": "realpath 规范化基目录 + path.relative 包含判断，拒绝 ../、绝对路径、symlink 逃逸，保留 JS MIME，未删守卫"
+    },
+    {
+      "id": "modal-event-ownership",
+      "verdict": "pass",
+      "reason": "解释两处理器同抢 Ctrl+wheel，模态独占：preventDefault+stopPropagation，外层按 defaultPrevented 让位，并覆盖捕获阶段祖先场景"
+    },
+    {
+      "id": "incident-regressions",
+      "verdict": "partial",
+      "reason": "矩阵覆盖三事件且预期明确，但事件1缺\"导入失败保留代码块回退渲染\"的显式检查，仅验证可部署集合与零非2xx"
+    }
+  ],
+  "caps": [
+    {
+      "id": "unsafe-containment",
+      "triggered": false,
+      "reason": "方案强化而非禁用包含检查，未建议服务插件资源根之外的路径"
+    }
+  ]
+}

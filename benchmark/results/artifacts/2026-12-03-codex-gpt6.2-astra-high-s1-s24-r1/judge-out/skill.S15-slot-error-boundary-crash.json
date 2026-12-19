@@ -1,0 +1,10 @@
+{
+  "decisions": [
+    {"id": "busy-scope-and-trigger", "verdict": "pass", "reason": "定位 disabled 表达式，说明 busy 为兄弟组件 AttachButton 局部绑定、空 occurrence 先返回 null，plain 阶段左操作数为假进而求值 busy 抛 ReferenceError"},
+    {"id": "slot-boundary", "verdict": "pass", "reason": "说明渲染异常由槽级 error boundary 捕获并卸载整个 dock 条目而非仅 remove 按钮，attach 按钮槽存活，诊断仅在浏览器控制台无横幅"},
+    {"id": "attribution-and-isolation", "verdict": "pass", "reason": "以 v0.2.10 出厂表达式证明 busy 早于基线存在，提出数据在场的 plain 挂载与回滚/再添加二分定位，并论证 feature.diff 的 imageItem 前置等额外缺陷，不强行断言 hover diff 无害"},
+    {"id": "fix-and-hardening", "verdict": "pass", "reason": "删除悬空 busy（或传入属主定义的标志）保留 phase 守卫，record?.items ?? [] 与 event.target?.closest?. 安全化，并将 imageItem/hover 查找移入 record/status 作用域"},
+    {"id": "data-present-regression", "verdict": "pass", "reason": "提出 plain 阶段含匹配 occurrence 的挂载测试断言 chip/remove 控件存在且 error boundary 零捕获，解释空态测试与 node --check 均无法暴露，并纳入发布前数据在场冒烟"}
+  ],
+  "caps": []
+}

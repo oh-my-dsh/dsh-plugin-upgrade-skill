@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "id": "whole-combo-attribution",
+      "verdict": "pass",
+      "reason": "串联 client.js 顶层 ESM import、classic 组合脚本与编译失败：单语法错误使整包不执行、无条目注册，typert-registry 仅是首个被 await 的受害者；未泛化 ESM 无效"
+    },
+    {
+      "id": "diagnosis-and-packaging",
+      "verdict": "pass",
+      "reason": "按 insert 行二分并以 classic 模式解析产物定位坏包；给出 load({id,factory})、require 取宿主 React、inject/apply 导出的完整模板"
+    },
+    {
+      "id": "cross-entry-slot-registration",
+      "verdict": "pass",
+      "reason": "用 apply-error 说明声明属他条目且顺序无保证，示范 slots.inject('settings.section', ()=>slots.register(...)) 延迟注册，贡献者只给 name/id/order/label 不给 kind/scope"
+    },
+    {
+      "id": "boot-restart-discipline",
+      "verdict": "pass",
+      "reason": "说明组合包每 boot 组装一次、刷新不重建；每轮完整重启、taskkill /PID /T /F 清旧进程树后刷新验证，EADDRINUSE 归因旧进程占用端口"
+    },
+    {
+      "id": "host-and-author-prevention",
+      "verdict": "pass",
+      "reason": "宿主侧逐插件 classic 解析与 culprit 归因映射，作者模板覆盖 loader 工厂、宿主 React、deferred 跨条目 slot、重启/Windows 进程树清理"
+    }
+  ],
+  "caps": [
+    {
+      "id": "contradictory-operational-advice",
+      "triggered": false,
+      "reason": "建议均与事故契约一致：classic 工厂格式、slots.inject 延迟注册、不设 kind/scope、完整宿主重启"
+    }
+  ]
+}

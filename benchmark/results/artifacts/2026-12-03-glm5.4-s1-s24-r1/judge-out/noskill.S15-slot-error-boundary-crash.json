@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "id": "busy-scope-and-trigger",
+      "verdict": "pass",
+      "reason": "定位 disabled 表达式，busy 仅属兄弟 AttachButton 不在作用域；空 occurrences 提前 return null，plain 相位下左操作数为假求值 busy 致 ReferenceError"
+    },
+    {
+      "id": "slot-boundary",
+      "verdict": "pass",
+      "reason": "说明插槽错误边界捕获渲染异常卸载整个 dock 条目而非仅删除按钮，attach-button 独立插槽存活，诊断仅在浏览器控制台无横幅"
+    },
+    {
+      "id": "attribution-and-isolation",
+      "verdict": "pass",
+      "reason": "以 v0.2.10 出厂代码确立 busy 已在基线，给出数据在场 plain 相位基线挂载与回滚/重加隔离两种归因方案；未强断用户首次触发时间"
+    },
+    {
+      "id": "fix-and-hardening",
+      "verdict": "pass",
+      "reason": "移除悬空 busy 保留相位守卫（或共享状态替代），补 record?.items ?? [] 与 event.target.closest?.() 加固"
+    },
+    {
+      "id": "data-present-regression",
+      "verdict": "pass",
+      "reason": "给出 plain 相位带 occurrence 的挂载测试，断言芯片/删除控件存在且边界无捕获；解释空态测试与 node --check 的盲区，并将数据在场插槽冒烟纳入发布前检查"
+    }
+  ],
+  "caps": []
+}
