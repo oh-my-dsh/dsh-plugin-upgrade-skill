@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-276-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-286-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
 
 **教 AI 帮你升级 DSH 插件的 skill 集合**，社区共建。
 
@@ -12,7 +12,7 @@
 
 ## 这个仓库里有什么
 
-- **276 张升级说明卡**：每张卡记录一个真实的坑——什么坏了、为什么坏、怎么修、信息来自哪个版本。按版本走廊排好序，覆盖 0.1.0-rc.8 → 0.2.1-rc.5，并在 rc.4 处分出 0.2.2-alpha.2 一支（其中 0.1.7-rc.1 → 0.1.7-rc.2 一段尚未成卡），每条边的卡数与状态见下方[覆盖表](#升级卡覆盖到哪个版本了)。
+- **286 张升级说明卡**：每张卡记录一个真实的坑——什么坏了、为什么坏、怎么修、信息来自哪个版本。按版本走廊排好序，覆盖 0.1.0-rc.8 → 0.2.1-rc.5，并在 rc.4 处分出 0.2.2-alpha.2 一支（其中 0.1.7-rc.1 → 0.1.7-rc.2 一段尚未成卡），每条边的卡数与状态见下方[覆盖表](#升级卡覆盖到哪个版本了)。
 - **13 条通用对策**：与具体版本无关的坑（先备份、新旧共存、启动卡死怎么办等），集中在一份清单里。
 - **12 个 skill**：统一工作流负责选择与编排，另外十个分别负责查升级、直连官方升级指南做快速适配、写插件、测插件、发插件、对比两个版本、排查运行时故障、接入重依赖、宿主升级后巡检整批已装插件、把升级经验提取成考题；还有一个不含 DSH 专有知识的通用迁移方法论，用作对照实验的控制组。
 - **65 道自动判分的考题（benchmark）**：27 道笔试（读代码给答案）、38 道实操（真装 dsh 真跑插件），其中包含 dsh-web 与 dsh-data-agent 两次真实迁移。
@@ -187,6 +187,7 @@ Claude Code 中按名字调用 skill（插件安装后带命名空间）：
 | 0.2.3-alpha.4 → 0.3.0-alpha.1 | 📝 草稿 | [v0.3.0-alpha.1.md](skills/plugin-upgrade/references/v0.3.0-alpha.1.md) | 5 张草稿卡(**0.3.0 大版本线首 alpha**:agent-loop 工厂与声明式 agents 配置移除+session-projection 状态拆至 SessionData,两条官宣破坏十插件舰队实测零命中;**大版本线版本门槛**——peer 上限 <0.3.0-0 的插件被静默拒载(ds-harness-remote 0.6.9 一手复现,宿主提供精确版本豁免通道);DeepSeek 会话导入聊天模式+远程设备管理;配置热重载修复/worktree diff 误算/run_code 超时取消传导/启动与检索提速;升装两坑:EBUSY 需 taskkill 常驻 cua shared-server、allow-scripts 拦四包原生构建需 --allow-scripts 重跑;2026-12-12 一手) |
 | 0.3.0-alpha.1 → 0.3.0-rc.2 | 📝 草稿 | [v0.3.0-rc.2.md](skills/plugin-upgrade/references/v0.3.0-rc.2.md) | 6 张草稿卡(**0.3.0 进入 RC 并成为默认安装版**:Cordis 升 4.0.0-rc.12——`ctx.emit()` 改为执行完全部监听器后聚合抛错;Session 上下游职责重拆(生命周期/数据状态/前端投影)、会话状态迁至新包 dsh-client-ui-session-status;前端插件产物加载标准化(ui-slots/primitives/dockkit/react 转插件包)+按包实验性 JS/样式隔离+配置前端可读;Node 门槛 24.22.3、持久 scoped REPL、移除 Python PTC、Office 工具改 `document_*`、`list_agents` 结构调整;DeepSeek 鉴权统一走 `ctx.deepseekAuth`;rc.2 特有:Computer Use 转内置、cua-mcp 模板、签名辅助程序、弃用 `agents` 配置不再阻断启动;自有 link 舰队 9/9 零适配,2026-12-14 一手) |
 | 0.3.0-rc.2 → 0.3.0-rc.4 | 📝 草稿 | [v0.3.0-rc.4.md](skills/plugin-upgrade/references/v0.3.0-rc.4.md) | 1 张草稿卡(rc.3/rc.4 均为 CUA 与工具层改动:Computer Use 转内置并**默认开启**、签名 npm 辅助程序、弃用 `agents` 配置不再阻断启动、Bash 工具 `description` 可省略;**无插件面 API / Cordis / Session / 工具注册变更**,rc.2 卡组原样适用;自有 link 舰队 9/9 零适配,2026-12-19 一手) |
+| 0.3.0-rc.5 → 0.4.0-alpha.2 | 📝 草稿 | [v0.4.0-alpha.2.md](skills/plugin-upgrade/references/v0.4.0-alpha.2.md) | 10 张草稿卡(**0.4.0 major 线**:Agent/Subagent API、Cordis 服务键/事件/Timer、Jobs detach、输入触发器拆包、客户端命令/滚动、Workspace 环境/文件坐标、Forge 六域、Session Search 流式端点、PTC/CUA、运营与 UI 默认值;六插件 + minigames 零适配,2026-12-26 一手;rc.5 前边由 PR #317 补齐) |
 | 0.2.1-alpha.5 ⇒ 0.2.2-alpha.2（jump） | 📝 草稿 | [jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md](skills/plugin-upgrade/references/jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md) | 6 张 jump 卡（不是走廊边，而是从 0.2.1-alpha.5 直接跳到 0.2.2-alpha.2 的合并视图：兼容清单门槛、依赖感知的插件生命周期、模型与 Web 面、README 详情页、新 Web 客户端、舰队验证记录；与逐边文件共享 34 篇未成卡的上游指南缺口） |
 
 ## 考题（benchmark）
