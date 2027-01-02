@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-288-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.30120-b31b1b.svg)](https://arxiv.org/abs/2609.30120) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Skills](https://img.shields.io/badge/skills-12-blue) ![Upgrade cards](https://img.shields.io/badge/upgrade%20cards-289-blue) ![Benchmark](https://img.shields.io/badge/benchmark-65%20tasks-blue)
 
 **Agent skills that teach AI to upgrade your DSH plugins.** Community-built.
 
@@ -12,7 +12,7 @@
 
 ## What's in this repo
 
-- **288 upgrade cards**: each records one real pitfall: what breaks, why, how to fix it, and which version the evidence comes from. Cards are ordered along the version corridor from 0.1.0-rc.8 to 0.2.1-rc.5, with a 0.2.2-alpha.2 branch from rc.4 (the 0.1.7-rc.1 → 0.1.7-rc.2 edge is not yet carded); per-edge counts and status are in the [coverage table](#which-versions-are-covered).
+- **289 upgrade cards**: each records one real pitfall: what breaks, why, how to fix it, and which version the evidence comes from. Cards are ordered along the version corridor from 0.1.0-rc.8 to 0.2.1-rc.5, with a 0.2.2-alpha.2 branch from rc.4 (the 0.1.7-rc.1 → 0.1.7-rc.2 edge is not yet carded); per-edge counts and status are in the [coverage table](#which-versions-are-covered).
 - **13 general-purpose countermeasures**: version-independent problems (back up first, run old and new side by side, what to do when startup hangs) collected in one checklist.
 - **12 skills**: a unified workflow selects and coordinates stages; ten skills check upgrades, fast-adapt plugins straight from the official upgrade guides, write, test, and release plugins, diff two DSH versions, debug runtime failures, integrate heavy dependencies, sweep the installed plugin fleet after a host upgrade, and turn upgrade experience into benchmark tasks; one framework-agnostic migration methodology without DSH-specific facts serves as the control arm for comparative experiments.
 - **65 auto-graded benchmark tasks**: 27 written exams (read the code, produce the answer) and 38 hands-on tasks (actually install dsh and run the plugin), including two real migrations (dsh-web and dsh-data-agent).
@@ -187,6 +187,7 @@ environment variables. A failed, oversized, or invalid-v2 query is unknown/not c
 | 0.3.0-rc.2 → 0.3.0-rc.4 | 📝 draft | [v0.3.0-rc.4.md](skills/plugin-upgrade/references/v0.3.0-rc.4.md) | 1 draft card (rc.3/rc.4 are CUA- and tool-layer-only: Computer Use builtin and **enabled by default**, signed npm helper, deprecated `agents` config no longer breaks boot, Bash tool `description` optional; **no plugin-facing API / Cordis / Session / tool-registration change**, the rc.2 card set applies verbatim; owned link fleet 9/9 zero-adaptation, first-hand 2026-12-19) |
 | 0.3.0-rc.5 → 0.4.0-alpha.2 | 📝 draft | [v0.4.0-alpha.2.md](skills/plugin-upgrade/references/v0.4.0-alpha.2.md) | 10 draft cards (**0.4.0 major line**: Agent/Subagent APIs, Cordis service keys/events/Timer, Jobs detach, input-trigger split, client commands/scroll marks, Workspace environment/file coordinates, Forge domains, Session Search streaming, PTC/CUA, operational and UI defaults; six plugins + minigames zero-adaptation, first-hand 2026-12-26; the preceding rc.5 edge is supplied by PR #317) |
 | 0.4.0-alpha.2 → 0.4.0-rc.1 | 📝 draft | [v0.4.0-rc.1.md](skills/plugin-upgrade/references/v0.4.0-rc.1.md) | 2 draft cards (**first 0.4.0 release candidate**: LLM map declarations move to `@deepseek-ai/dsh-llm/types`, transcript content stops inheriting the two content-width variables; nine link plugins zero-adaptation, first-hand 2026-12-31; the rc.1 notes restate the whole line, see the alpha.2 set for the rest) |
+| 0.4.0-rc.1 → 0.4.0-rc.2 | 📝 draft | [v0.4.0-rc.2.md](skills/plugin-upgrade/references/v0.4.0-rc.2.md) | 1 draft card (new files request mode 0644 on POSIX; branch-button fix with no public client type change; nine link plugins zero-adaptation, first-hand 2027-01-02) |
 | 0.2.1-alpha.5 ⇒ 0.2.2-alpha.2 (jump) | 📝 Draft | [jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md](skills/plugin-upgrade/references/jump-0.2.1-alpha.5-to-0.2.2-alpha.2.md) | 6 jump cards — not a corridor edge, but a merged view for a deployment jumping from 0.2.1-alpha.5 straight to 0.2.2-alpha.2: the compatibility-ledger gate, the dependency-aware plugin lifecycle, model and web surfaces, README detail pages, the new Web Client, the fleet verification record; shares the per-edge file's gap of 34 uncarded upstream guides |
 
 ## Benchmark
